@@ -4,11 +4,16 @@ execute store result storage mobnet:tmp g.id int 1 run scoreboard players get #n
 
 summon marker ~ ~ ~ {Tags:["mobnet.grave","mobnet.new","mobnet.grave_data"]}
 summon interaction ~ ~ ~ {Tags:["mobnet.grave","mobnet.new"],width:0.9f,height:1.05f,response:true}
-summon block_display ~ ~ ~ {Tags:["mobnet.grave","mobnet.new"],block_state:"minecraft:mossy_cobblestone",transformation:{translation:[-0.4375f,0f,-0.3125f],left_rotation:[0f,0f,0f,1f],scale:[0.875f,0.1875f,0.625f],right_rotation:[0f,0f,0f,1f]}}
-summon block_display ~ ~ ~ {Tags:["mobnet.grave","mobnet.new"],block_state:"minecraft:stone_bricks",transformation:{translation:[-0.3125f,0.1875f,-0.15625f],left_rotation:[0f,0f,0f,1f],scale:[0.625f,0.6875f,0.1875f],right_rotation:[0f,0f,0f,1f]}}
-summon block_display ~ ~ ~ {Tags:["mobnet.grave","mobnet.new"],block_state:"minecraft:stone_bricks",transformation:{translation:[-0.25f,0.875f,-0.15625f],left_rotation:[0f,0f,0f,1f],scale:[0.5f,0.0625f,0.1875f],right_rotation:[0f,0f,0f,1f]}}
-summon block_display ~ ~ ~ {Tags:["mobnet.grave","mobnet.new"],block_state:"minecraft:stone_bricks",transformation:{translation:[-0.15625f,0.9375f,-0.15625f],left_rotation:[0f,0f,0f,1f],scale:[0.3125f,0.0625f,0.1875f],right_rotation:[0f,0f,0f,1f]}}
-summon block_display ~ ~ ~ {Tags:["mobnet.grave","mobnet.new"],block_state:"minecraft:chiseled_stone_bricks",transformation:{translation:[-0.1875f,0.375f,0.03125f],left_rotation:[0f,0f,0f,1f],scale:[0.375f,0.375f,0.03125f],right_rotation:[0f,0f,0f,1f]}}
+summon item_display ~ ~ ~ {Tags:["mobnet.grave","mobnet.new","mobnet.grave_model"],item:{id:"minecraft:stone_brick_wall",components:{"minecraft:item_model":"mobnet:gravestone"}},transformation:{translation:[0f,0.5f,0f],left_rotation:[0f,0f,0f,1f],scale:[1f,1f,1f],right_rotation:[0f,0f,0f,1f]}}
+# face the way the player was looking, snapped to N/E/S/W (item displays render turned 180 degrees)
+execute store result score #yaw mobnet.tmp run data get entity @s Rotation[0]
+scoreboard players add #yaw mobnet.tmp 405
+scoreboard players set #c mobnet.tmp 90
+scoreboard players operation #yaw mobnet.tmp /= #c mobnet.tmp
+scoreboard players add #yaw mobnet.tmp 2
+scoreboard players set #c mobnet.tmp 4
+scoreboard players operation #yaw mobnet.tmp %= #c mobnet.tmp
+execute store result entity @e[type=item_display,tag=mobnet.new,limit=1] Rotation[0] float 90 run scoreboard players get #yaw mobnet.tmp
 summon text_display ~ ~1.3 ~ {Tags:["mobnet.grave","mobnet.new","mobnet.grave_label"],billboard:"center",text:"Grave"}
 scoreboard players operation @e[tag=mobnet.new] mobnet.grave = #next mobnet.grave
 

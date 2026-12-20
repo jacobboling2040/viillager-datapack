@@ -22,8 +22,8 @@ Players get the sprites automatically when the server points at the public resou
 In `server.properties`:
 
 ```properties
-resource-pack=https://github.com/jacobboling2040/viillager-datapack/releases/download/v1.1.0/mobnet-resourcepack.zip
-resource-pack-sha1=dafc55cab627484024ee822b72942e8213a71493
+resource-pack=https://github.com/jacobboling2040/viillager-datapack/releases/download/v1.3.0/mobnet-resourcepack.zip
+resource-pack-sha1=8aee9eb4b49ce39f4071a34017e386dec220469f
 require-resource-pack=true
 resource-pack-prompt=Mob Net textures
 ```
@@ -72,7 +72,9 @@ To cover items added by a future update, rerun `tools/build_upgrade_recipes.py`
 ## Gravestones
 
 When you die, nothing drops. Your whole inventory, your armor, your offhand item and all
-of your XP go into a gravestone where you died, with your name over it.
+of your XP go into a gravestone where you died, with your name over it. The gravestone is
+a 3D model from the resource pack: a mossy base and a headstone with a carved cross,
+turned to face the way you were looking.
 
 - You respawn holding a **Grave Compass** that points to the grave, and chat tells you its
   coordinates. Type `/trigger mobnet.graves` any time to list where all your graves are.
@@ -110,8 +112,8 @@ Only living entities can be caught: no boats, minecarts or item frames.
 - Leads attached to a caught mob are lost.
 - Gravestones: a `deathCount` score spots the death on the same tick. With `keep_inventory`
   on, the dead player still holds everything, so `Inventory`, `equipment` and XP are copied
-  into a marker entity and the player is cleared. The grave is built from block displays,
-  and an interaction entity records the punch; `execute on attacker` finds the player.
+  into a marker entity and the player is cleared. The grave is an item display showing
+  the `mobnet:gravestone` model, and an interaction entity records the punch; `execute on attacker` finds the player.
   Items go back through a temporary item display with `item replace ... from entity`.
 
 ## Editing the sprites
@@ -121,6 +123,7 @@ mob type, plus colours). After changing them, rebuild the resource pack:
 
 ```sh
 uv run --with pillow python tools/build_resourcepack.py
+uv run --with pillow python tools/draw_gravestone.py   # gravestone model + textures
 python3 tools/package.py   # zips both packs into dist/ and prints the SHA-1s
 ```
 
