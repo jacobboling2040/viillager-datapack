@@ -1,6 +1,6 @@
 <img src="assets/icon.svg" width="64" height="64" alt="">
 
-# Mob Net (Java Edition 26.3 datapack)
+# Mob Net + Unbreakable Upgrade (Java Edition 26.3 datapack)
 
 Catch a mob with a net, carry it in your inventory, and let it out somewhere else.
 Villagers keep their profession, level, trades and XP. Pets keep their owner.
@@ -22,8 +22,8 @@ Players get the sprites automatically when the server points at the public resou
 In `server.properties`:
 
 ```properties
-resource-pack=https://github.com/jacobboling2040/viillager-datapack/releases/download/v1.0.0/mobnet-resourcepack.zip
-resource-pack-sha1=4497fb95061bfbedd94e4e3a8f5b7a987ca55334
+resource-pack=https://github.com/jacobboling2040/viillager-datapack/releases/download/v1.1.0/mobnet-resourcepack.zip
+resource-pack-sha1=dafc55cab627484024ee822b72942e8213a71493
 require-resource-pack=true
 resource-pack-prompt=Mob Net textures
 ```
@@ -44,6 +44,30 @@ Targets Minecraft Java Edition **26.3** (data pack format 121.0, resource pack f
   (up to 5 blocks away) and drops to the floor.
 
 The net holds one mob. It works from either hand; the main hand goes first.
+
+## Unbreakable Upgrade
+
+Makes any item with durability unbreakable: tools, swords, spears, armor, elytra, shields,
+bows, tridents, maces, wolf armor and the rest (all 84 in 26.3).
+
+1. **Craft the upgrade:** 6 netherite ingots on the sides, 3 emerald blocks down the middle.
+
+   ```
+   N E N
+   N E N      N = netherite ingot, E = block of emerald
+   N E N
+   ```
+
+   Or `/function mobnet:give_upgrade`.
+2. **Smithing table:** the upgrade in the template slot, your item in the next slot.
+   The item comes out unbreakable and keeps its enchantments, name, dye and trims.
+   The upgrade is used up.
+
+Wear is frozen where it is, not repaired. The smithing table can't tell an item that is
+already unbreakable (or a Mob Net) apart, so don't waste an upgrade on one.
+
+To cover items added by a future update, rerun `tools/build_upgrade_recipes.py`
+(instructions are at the top of the file).
 
 ## Cannot be caught
 
