@@ -1,0 +1,36 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    "minecraft:string",
+    "minecraft:string",
+    "minecraft:string",
+    "minecraft:stick"
+  ],
+  "result": {
+    "id": "minecraft:carrot_on_a_stick",
+    "components": {
+      "minecraft:custom_data": {
+        "mobnet": {
+          "tool": true
+        }
+      },
+      "minecraft:item_model": "mobnet:net",
+      "minecraft:item_name": "Mob Net",
+      "minecraft:lore": [
+        {
+          "text": "Right-click a mob to catch it",
+          "color": "gray",
+          "italic": false
+        }
+      ],
+      "minecraft:rarity": "uncommon",
+      "minecraft:unbreakable": {},
+      "minecraft:tooltip_display": {
+        "hidden_components": [
+          "minecraft:unbreakable"
+        ]
+      }
+    }
+  }
+}

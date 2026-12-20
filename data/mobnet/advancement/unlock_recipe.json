@@ -1,0 +1,13 @@
+{
+  "criteria": {
+    "has_string": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [{ "items": "minecraft:string" }]
+      }
+    }
+  },
+  "rewards": {
+    "recipes": ["mobnet:mob_net"]
+  }
+}

@@ -1,0 +1,601 @@
+{
+  "model": {
+    "type": "minecraft:select",
+    "property": "minecraft:custom_model_data",
+    "index": 0,
+    "cases": [
+      {
+        "when": "minecraft:allay",
+        "model": {
+          "type": "minecraft:model",
+          "model": "mobnet:item/net_full/allay"
+        }
+      },
+      {
+        "when": "minecraft:armadillo",
+        "model": {
+          "type": "minecraft:model",
+          "model": "mobnet:item/net_full/armadillo"
+        }
+      },
+      {
+        "when": "minecraft:axolotl",
+        "model": {
+          "type": "minecraft:model",
+          "model": "mobnet:item/net_full/axolotl"
+        }
+      },
+      {
+        "when": "minecraft:bat",
+        "model": {
+          "type": "minecraft:model",
+          "model": "mobnet:item/net_full/bat"
+        }
+      },
+      {
+        "when": "minecraft:bee",
+        "model": {
+          "type": "minecraft:model",
+          "model": "mobnet:item/net_full/bee"
+        }
+      },
+      {
+        "when": "minecraft:blaze",
+        "model": {
+          "type": "minecraft:model",
+          "model": "mobnet:item/net_full/blaze"
+        }
+      },
+      {
+        "when": "minecraft:bogged",
+        "model": {
+          "type": "minecraft:model",
+          "model": "mobnet:item/net_full/bogged"
+        }
+      },
+      {
+        "when": "minecraft:breeze",
+        "model": {
+          "type": "minecraft:model",
+          "model": "mobnet:item/net_full/breeze"
+        }
+      },
+      {
+        "when": "minecraft:camel",
+        "model": {
+          "type": "minecraft:model",
+          "model": "mobnet:item/net_full/camel"
+        }
+      },
+      {
+        "when": "minecraft:camel_husk",
+        "model": {
+          "type": "minecraft:model",
+          "model": "mobnet:item/net_full/camel_husk"
+        }
+      },
+      {
+        "when": "minecraft:cat",
+        "model": {
+          "type": "minecraft:model",
+          "model": "mobnet:item/net_full/cat"
+        }
+      },
+      {
+        "when": "minecraft:cave_spider",
+        "model": {
+          "type": "minecraft:model",
+          "model": "mobnet:item/net_full/cave_spider"
+        }
+      },
+      {
+        "when": "minecraft:chicken",
+        "model": {
+          "type": "minecraft:model",
+          "model": "mobnet:item/net_full/chicken"
+        }
+      },
+      {
+        "when": "minecraft:cod",
+        "model": {
+          "type": "minecraft:model",
+          "model": "mobnet:item/net_full/cod"
+        }
+      },
+      {
+        "when": "minecraft:copper_golem",
+        "model": {
+          "type": "minecraft:model",
+          "model": "mobnet:item/net_full/copper_golem"
+        }
+      },
+      {
+        "when": "minecraft:cow",
+        "model": {
+          "type": "minecraft:model",
+          "model": "mobnet:item/net_full/cow"
+        }
+      },
+      {
+        "when": "minecraft:creeper",
+        "model": {
+          "type": "minecraft:model",
+          "model": "mobnet:item/net_full/creeper"
+        }
+      },
+      {
+        "when": "minecraft:dolphin",
+        "model": {
+          "type": "minecraft:model",
+          "model": "mobnet:item/net_full/dolphin"
+        }
+      },
+      {
+        "when": "minecraft:donkey",
+        "model": {
+          "type": "minecraft:model",
+          "model": "mobnet:item/net_full/donkey"
+        }
+      },
+      {
+        "when": "minecraft:drowned",
+        "model": {
+          "type": "minecraft:model",
+          "model": "mobnet:item/net_full/drowned"
+        }
+      },
+      {
+        "when": "minecraft:enderman",
+        "model": {
+          "type": "minecraft:model",
+          "model": "mobnet:item/net_full/enderman"
+        }
+      },
+      {
+        "when": "minecraft:endermite",
+        "model": {
+          "type": "minecraft:model",
+          "model": "mobnet:item/net_full/endermite"
+        }
+      },
+      {
+        "when": "minecraft:evoker",
+        "model": {
+          "type": "minecraft:model",
+          "model": "mobnet:item/net_full/evoker"
+        }
+      },
+      {
+        "when": "minecraft:fox",
+        "model": {
+          "type": "minecraft:model",
+          "model": "mobnet:item/net_full/fox"
+        }
+      },
+      {
+        "when": "minecraft:frog",
+        "model": {
+          "type": "minecraft:model",
+          "model": "mobnet:item/net_full/frog"
+        }
+      },
+      {
+        "when": "minecraft:ghast",
+        "model": {
+          "type": "minecraft:model",
+          "model": "mobnet:item/net_full/ghast"
+        }
+      },
+      {
+        "when": "minecraft:glow_squid",
+        "model": {
+          "type": "minecraft:model",
+          "model": "mobnet:item/net_full/glow_squid"
+        }
+      },
+      {
+        "when": "minecraft:goat",
+        "model": {
+          "type": "minecraft:model",
+          "model": "mobnet:item/net_full/goat"
+        }
+      },
+      {
+        "when": "minecraft:guardian",
+        "model": {
+          "type": "minecraft:model",
+          "model": "mobnet:item/net_full/guardian"
+        }
+      },
+      {
+        "when": "minecraft:happy_ghast",
+        "model": {
+          "type": "minecraft:model",
+          "model": "mobnet:item/net_full/happy_ghast"
+        }
+      },
+      {
+        "when": "minecraft:hoglin",
+        "model": {
+          "type": "minecraft:model",
+          "model": "mobnet:item/net_full/hoglin"
+        }
+      },
+      {
+        "when": "minecraft:horse",
+        "model": {
+          "type": "minecraft:model",
+          "model": "mobnet:item/net_full/horse"
+        }
+      },
+      {
+        "when": "minecraft:husk",
+        "model": {
+          "type": "minecraft:model",
+          "model": "mobnet:item/net_full/husk"
+        }
+      },
+      {
+        "when": "minecraft:illusioner",
+        "model": {
+          "type": "minecraft:model",
+          "model": "mobnet:item/net_full/illusioner"
+        }
+      },
+      {
+        "when": "minecraft:iron_golem",
+        "model": {
+          "type": "minecraft:model",
+          "model": "mobnet:item/net_full/iron_golem"
+        }
+      },
+      {
+        "when": "minecraft:llama",
+        "model": {
+          "type": "minecraft:model",
+          "model": "mobnet:item/net_full/llama"
+        }
+      },
+      {
+        "when": "minecraft:magma_cube",
+        "model": {
+          "type": "minecraft:model",
+          "model": "mobnet:item/net_full/magma_cube"
+        }
+      },
+      {
+        "when": "minecraft:mooshroom",
+        "model": {
+          "type": "minecraft:model",
+          "model": "mobnet:item/net_full/mooshroom"
+        }
+      },
+      {
+        "when": "minecraft:mule",
+        "model": {
+          "type": "minecraft:model",
+          "model": "mobnet:item/net_full/mule"
+        }
+      },
+      {
+        "when": "minecraft:nautilus",
+        "model": {
+          "type": "minecraft:model",
+          "model": "mobnet:item/net_full/nautilus"
+        }
+      },
+      {
+        "when": "minecraft:ocelot",
+        "model": {
+          "type": "minecraft:model",
+          "model": "mobnet:item/net_full/ocelot"
+        }
+      },
+      {
+        "when": "minecraft:panda",
+        "model": {
+          "type": "minecraft:model",
+          "model": "mobnet:item/net_full/panda"
+        }
+      },
+      {
+        "when": "minecraft:parched",
+        "model": {
+          "type": "minecraft:model",
+          "model": "mobnet:item/net_full/parched"
+        }
+      },
+      {
+        "when": "minecraft:parrot",
+        "model": {
+          "type": "minecraft:model",
+          "model": "mobnet:item/net_full/parrot"
+        }
+      },
+      {
+        "when": "minecraft:phantom",
+        "model": {
+          "type": "minecraft:model",
+          "model": "mobnet:item/net_full/phantom"
+        }
+      },
+      {
+        "when": "minecraft:pig",
+        "model": {
+          "type": "minecraft:model",
+          "model": "mobnet:item/net_full/pig"
+        }
+      },
+      {
+        "when": "minecraft:piglin",
+        "model": {
+          "type": "minecraft:model",
+          "model": "mobnet:item/net_full/piglin"
+        }
+      },
+      {
+        "when": "minecraft:piglin_brute",
+        "model": {
+          "type": "minecraft:model",
+          "model": "mobnet:item/net_full/piglin_brute"
+        }
+      },
+      {
+        "when": "minecraft:pillager",
+        "model": {
+          "type": "minecraft:model",
+          "model": "mobnet:item/net_full/pillager"
+        }
+      },
+      {
+        "when": "minecraft:polar_bear",
+        "model": {
+          "type": "minecraft:model",
+          "model": "mobnet:item/net_full/polar_bear"
+        }
+      },
+      {
+        "when": "minecraft:pufferfish",
+        "model": {
+          "type": "minecraft:model",
+          "model": "mobnet:item/net_full/pufferfish"
+        }
+      },
+      {
+        "when": "minecraft:rabbit",
+        "model": {
+          "type": "minecraft:model",
+          "model": "mobnet:item/net_full/rabbit"
+        }
+      },
+      {
+        "when": "minecraft:ravager",
+        "model": {
+          "type": "minecraft:model",
+          "model": "mobnet:item/net_full/ravager"
+        }
+      },
+      {
+        "when": "minecraft:salmon",
+        "model": {
+          "type": "minecraft:model",
+          "model": "mobnet:item/net_full/salmon"
+        }
+      },
+      {
+        "when": "minecraft:sheep",
+        "model": {
+          "type": "minecraft:model",
+          "model": "mobnet:item/net_full/sheep"
+        }
+      },
+      {
+        "when": "minecraft:shulker",
+        "model": {
+          "type": "minecraft:model",
+          "model": "mobnet:item/net_full/shulker"
+        }
+      },
+      {
+        "when": "minecraft:silverfish",
+        "model": {
+          "type": "minecraft:model",
+          "model": "mobnet:item/net_full/silverfish"
+        }
+      },
+      {
+        "when": "minecraft:skeleton",
+        "model": {
+          "type": "minecraft:model",
+          "model": "mobnet:item/net_full/skeleton"
+        }
+      },
+      {
+        "when": "minecraft:skeleton_horse",
+        "model": {
+          "type": "minecraft:model",
+          "model": "mobnet:item/net_full/skeleton_horse"
+        }
+      },
+      {
+        "when": "minecraft:slime",
+        "model": {
+          "type": "minecraft:model",
+          "model": "mobnet:item/net_full/slime"
+        }
+      },
+      {
+        "when": "minecraft:sniffer",
+        "model": {
+          "type": "minecraft:model",
+          "model": "mobnet:item/net_full/sniffer"
+        }
+      },
+      {
+        "when": "minecraft:snow_golem",
+        "model": {
+          "type": "minecraft:model",
+          "model": "mobnet:item/net_full/snow_golem"
+        }
+      },
+      {
+        "when": "minecraft:spider",
+        "model": {
+          "type": "minecraft:model",
+          "model": "mobnet:item/net_full/spider"
+        }
+      },
+      {
+        "when": "minecraft:squid",
+        "model": {
+          "type": "minecraft:model",
+          "model": "mobnet:item/net_full/squid"
+        }
+      },
+      {
+        "when": "minecraft:stray",
+        "model": {
+          "type": "minecraft:model",
+          "model": "mobnet:item/net_full/stray"
+        }
+      },
+      {
+        "when": "minecraft:strider",
+        "model": {
+          "type": "minecraft:model",
+          "model": "mobnet:item/net_full/strider"
+        }
+      },
+      {
+        "when": "minecraft:sulfur_cube",
+        "model": {
+          "type": "minecraft:model",
+          "model": "mobnet:item/net_full/sulfur_cube"
+        }
+      },
+      {
+        "when": "minecraft:tadpole",
+        "model": {
+          "type": "minecraft:model",
+          "model": "mobnet:item/net_full/tadpole"
+        }
+      },
+      {
+        "when": "minecraft:trader_llama",
+        "model": {
+          "type": "minecraft:model",
+          "model": "mobnet:item/net_full/trader_llama"
+        }
+      },
+      {
+        "when": "minecraft:tropical_fish",
+        "model": {
+          "type": "minecraft:model",
+          "model": "mobnet:item/net_full/tropical_fish"
+        }
+      },
+      {
+        "when": "minecraft:turtle",
+        "model": {
+          "type": "minecraft:model",
+          "model": "mobnet:item/net_full/turtle"
+        }
+      },
+      {
+        "when": "minecraft:vex",
+        "model": {
+          "type": "minecraft:model",
+          "model": "mobnet:item/net_full/vex"
+        }
+      },
+      {
+        "when": "minecraft:villager",
+        "model": {
+          "type": "minecraft:model",
+          "model": "mobnet:item/net_full/villager"
+        }
+      },
+      {
+        "when": "minecraft:vindicator",
+        "model": {
+          "type": "minecraft:model",
+          "model": "mobnet:item/net_full/vindicator"
+        }
+      },
+      {
+        "when": "minecraft:wandering_trader",
+        "model": {
+          "type": "minecraft:model",
+          "model": "mobnet:item/net_full/wandering_trader"
+        }
+      },
+      {
+        "when": "minecraft:witch",
+        "model": {
+          "type": "minecraft:model",
+          "model": "mobnet:item/net_full/witch"
+        }
+      },
+      {
+        "when": "minecraft:wither_skeleton",
+        "model": {
+          "type": "minecraft:model",
+          "model": "mobnet:item/net_full/wither_skeleton"
+        }
+      },
+      {
+        "when": "minecraft:wolf",
+        "model": {
+          "type": "minecraft:model",
+          "model": "mobnet:item/net_full/wolf"
+        }
+      },
+      {
+        "when": "minecraft:zoglin",
+        "model": {
+          "type": "minecraft:model",
+          "model": "mobnet:item/net_full/zoglin"
+        }
+      },
+      {
+        "when": "minecraft:zombie",
+        "model": {
+          "type": "minecraft:model",
+          "model": "mobnet:item/net_full/zombie"
+        }
+      },
+      {
+        "when": "minecraft:zombie_horse",
+        "model": {
+          "type": "minecraft:model",
+          "model": "mobnet:item/net_full/zombie_horse"
+        }
+      },
+      {
+        "when": "minecraft:zombie_nautilus",
+        "model": {
+          "type": "minecraft:model",
+          "model": "mobnet:item/net_full/zombie_nautilus"
+        }
+      },
+      {
+        "when": "minecraft:zombie_villager",
+        "model": {
+          "type": "minecraft:model",
+          "model": "mobnet:item/net_full/zombie_villager"
+        }
+      },
+      {
+        "when": "minecraft:zombified_piglin",
+        "model": {
+          "type": "minecraft:model",
+          "model": "mobnet:item/net_full/zombified_piglin"
+        }
+      }
+    ],
+    "fallback": {
+      "type": "minecraft:model",
+      "model": "mobnet:item/net_full"
+    }
+  }
+}

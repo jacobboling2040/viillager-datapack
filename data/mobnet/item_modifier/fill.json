@@ -1,0 +1,54 @@
+{
+  "type": "minecraft:sequence",
+  "functions": [
+    {
+      "type": "minecraft:copy_custom_data",
+      "source": {
+        "type": "minecraft:storage",
+        "source": "mobnet:tmp"
+      },
+      "ops": [
+        {
+          "source": "id",
+          "target": "mobnet.id",
+          "op": "replace"
+        },
+        {
+          "source": "mob",
+          "target": "mobnet.mob",
+          "op": "replace"
+        }
+      ]
+    },
+    {
+      "type": "minecraft:set_custom_data",
+      "tag": "{mobnet:{full:1b}}"
+    },
+    {
+      "type": "minecraft:set_name",
+      "target": "item_name",
+      "entity": "this",
+      "name": [
+        "Mob Net (",
+        {
+          "selector": "@s"
+        },
+        ")"
+      ]
+    },
+    {
+      "type": "minecraft:set_components",
+      "components": {
+        "minecraft:enchantment_glint_override": true,
+        "minecraft:lore": [
+          {
+            "text": "Right-click to release",
+            "color": "gray",
+            "italic": false
+          }
+        ],
+        "minecraft:item_model": "mobnet:net_full"
+      }
+    }
+  ]
+}
