@@ -1,0 +1,3277 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "condition": "minecraft:tool/can_silk_touch",
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:alternatives",
+          "children": [
+            {
+              "type": "minecraft:item",
+              "name": "minecraft:spawner",
+              "condition": {
+                "type": "minecraft:location_check",
+                "predicate": {
+                  "block": {
+                    "blocks": "minecraft:spawner",
+                    "nbt": "{SpawnData:{entity:{id:\"minecraft:allay\"}}}"
+                  }
+                }
+              },
+              "modifier": {
+                "type": "minecraft:set_components",
+                "components": {
+                  "minecraft:custom_data": {
+                    "mobnet": {
+                      "spawner": "minecraft:allay"
+                    }
+                  },
+                  "minecraft:item_name": [
+                    "",
+                    {
+                      "translate": "entity.minecraft.allay"
+                    },
+                    " Spawner"
+                  ],
+                  "minecraft:lore": [
+                    {
+                      "text": "Place it to get a working spawner",
+                      "italic": false,
+                      "color": "gray"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "minecraft:spawner",
+              "condition": {
+                "type": "minecraft:location_check",
+                "predicate": {
+                  "block": {
+                    "blocks": "minecraft:spawner",
+                    "nbt": "{SpawnData:{entity:{id:\"minecraft:armadillo\"}}}"
+                  }
+                }
+              },
+              "modifier": {
+                "type": "minecraft:set_components",
+                "components": {
+                  "minecraft:custom_data": {
+                    "mobnet": {
+                      "spawner": "minecraft:armadillo"
+                    }
+                  },
+                  "minecraft:item_name": [
+                    "",
+                    {
+                      "translate": "entity.minecraft.armadillo"
+                    },
+                    " Spawner"
+                  ],
+                  "minecraft:lore": [
+                    {
+                      "text": "Place it to get a working spawner",
+                      "italic": false,
+                      "color": "gray"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "minecraft:spawner",
+              "condition": {
+                "type": "minecraft:location_check",
+                "predicate": {
+                  "block": {
+                    "blocks": "minecraft:spawner",
+                    "nbt": "{SpawnData:{entity:{id:\"minecraft:axolotl\"}}}"
+                  }
+                }
+              },
+              "modifier": {
+                "type": "minecraft:set_components",
+                "components": {
+                  "minecraft:custom_data": {
+                    "mobnet": {
+                      "spawner": "minecraft:axolotl"
+                    }
+                  },
+                  "minecraft:item_name": [
+                    "",
+                    {
+                      "translate": "entity.minecraft.axolotl"
+                    },
+                    " Spawner"
+                  ],
+                  "minecraft:lore": [
+                    {
+                      "text": "Place it to get a working spawner",
+                      "italic": false,
+                      "color": "gray"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "minecraft:spawner",
+              "condition": {
+                "type": "minecraft:location_check",
+                "predicate": {
+                  "block": {
+                    "blocks": "minecraft:spawner",
+                    "nbt": "{SpawnData:{entity:{id:\"minecraft:bat\"}}}"
+                  }
+                }
+              },
+              "modifier": {
+                "type": "minecraft:set_components",
+                "components": {
+                  "minecraft:custom_data": {
+                    "mobnet": {
+                      "spawner": "minecraft:bat"
+                    }
+                  },
+                  "minecraft:item_name": [
+                    "",
+                    {
+                      "translate": "entity.minecraft.bat"
+                    },
+                    " Spawner"
+                  ],
+                  "minecraft:lore": [
+                    {
+                      "text": "Place it to get a working spawner",
+                      "italic": false,
+                      "color": "gray"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "minecraft:spawner",
+              "condition": {
+                "type": "minecraft:location_check",
+                "predicate": {
+                  "block": {
+                    "blocks": "minecraft:spawner",
+                    "nbt": "{SpawnData:{entity:{id:\"minecraft:bee\"}}}"
+                  }
+                }
+              },
+              "modifier": {
+                "type": "minecraft:set_components",
+                "components": {
+                  "minecraft:custom_data": {
+                    "mobnet": {
+                      "spawner": "minecraft:bee"
+                    }
+                  },
+                  "minecraft:item_name": [
+                    "",
+                    {
+                      "translate": "entity.minecraft.bee"
+                    },
+                    " Spawner"
+                  ],
+                  "minecraft:lore": [
+                    {
+                      "text": "Place it to get a working spawner",
+                      "italic": false,
+                      "color": "gray"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "minecraft:spawner",
+              "condition": {
+                "type": "minecraft:location_check",
+                "predicate": {
+                  "block": {
+                    "blocks": "minecraft:spawner",
+                    "nbt": "{SpawnData:{entity:{id:\"minecraft:blaze\"}}}"
+                  }
+                }
+              },
+              "modifier": {
+                "type": "minecraft:set_components",
+                "components": {
+                  "minecraft:custom_data": {
+                    "mobnet": {
+                      "spawner": "minecraft:blaze"
+                    }
+                  },
+                  "minecraft:item_name": [
+                    "",
+                    {
+                      "translate": "entity.minecraft.blaze"
+                    },
+                    " Spawner"
+                  ],
+                  "minecraft:lore": [
+                    {
+                      "text": "Place it to get a working spawner",
+                      "italic": false,
+                      "color": "gray"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "minecraft:spawner",
+              "condition": {
+                "type": "minecraft:location_check",
+                "predicate": {
+                  "block": {
+                    "blocks": "minecraft:spawner",
+                    "nbt": "{SpawnData:{entity:{id:\"minecraft:bogged\"}}}"
+                  }
+                }
+              },
+              "modifier": {
+                "type": "minecraft:set_components",
+                "components": {
+                  "minecraft:custom_data": {
+                    "mobnet": {
+                      "spawner": "minecraft:bogged"
+                    }
+                  },
+                  "minecraft:item_name": [
+                    "",
+                    {
+                      "translate": "entity.minecraft.bogged"
+                    },
+                    " Spawner"
+                  ],
+                  "minecraft:lore": [
+                    {
+                      "text": "Place it to get a working spawner",
+                      "italic": false,
+                      "color": "gray"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "minecraft:spawner",
+              "condition": {
+                "type": "minecraft:location_check",
+                "predicate": {
+                  "block": {
+                    "blocks": "minecraft:spawner",
+                    "nbt": "{SpawnData:{entity:{id:\"minecraft:breeze\"}}}"
+                  }
+                }
+              },
+              "modifier": {
+                "type": "minecraft:set_components",
+                "components": {
+                  "minecraft:custom_data": {
+                    "mobnet": {
+                      "spawner": "minecraft:breeze"
+                    }
+                  },
+                  "minecraft:item_name": [
+                    "",
+                    {
+                      "translate": "entity.minecraft.breeze"
+                    },
+                    " Spawner"
+                  ],
+                  "minecraft:lore": [
+                    {
+                      "text": "Place it to get a working spawner",
+                      "italic": false,
+                      "color": "gray"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "minecraft:spawner",
+              "condition": {
+                "type": "minecraft:location_check",
+                "predicate": {
+                  "block": {
+                    "blocks": "minecraft:spawner",
+                    "nbt": "{SpawnData:{entity:{id:\"minecraft:camel_husk\"}}}"
+                  }
+                }
+              },
+              "modifier": {
+                "type": "minecraft:set_components",
+                "components": {
+                  "minecraft:custom_data": {
+                    "mobnet": {
+                      "spawner": "minecraft:camel_husk"
+                    }
+                  },
+                  "minecraft:item_name": [
+                    "",
+                    {
+                      "translate": "entity.minecraft.camel_husk"
+                    },
+                    " Spawner"
+                  ],
+                  "minecraft:lore": [
+                    {
+                      "text": "Place it to get a working spawner",
+                      "italic": false,
+                      "color": "gray"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "minecraft:spawner",
+              "condition": {
+                "type": "minecraft:location_check",
+                "predicate": {
+                  "block": {
+                    "blocks": "minecraft:spawner",
+                    "nbt": "{SpawnData:{entity:{id:\"minecraft:camel\"}}}"
+                  }
+                }
+              },
+              "modifier": {
+                "type": "minecraft:set_components",
+                "components": {
+                  "minecraft:custom_data": {
+                    "mobnet": {
+                      "spawner": "minecraft:camel"
+                    }
+                  },
+                  "minecraft:item_name": [
+                    "",
+                    {
+                      "translate": "entity.minecraft.camel"
+                    },
+                    " Spawner"
+                  ],
+                  "minecraft:lore": [
+                    {
+                      "text": "Place it to get a working spawner",
+                      "italic": false,
+                      "color": "gray"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "minecraft:spawner",
+              "condition": {
+                "type": "minecraft:location_check",
+                "predicate": {
+                  "block": {
+                    "blocks": "minecraft:spawner",
+                    "nbt": "{SpawnData:{entity:{id:\"minecraft:cat\"}}}"
+                  }
+                }
+              },
+              "modifier": {
+                "type": "minecraft:set_components",
+                "components": {
+                  "minecraft:custom_data": {
+                    "mobnet": {
+                      "spawner": "minecraft:cat"
+                    }
+                  },
+                  "minecraft:item_name": [
+                    "",
+                    {
+                      "translate": "entity.minecraft.cat"
+                    },
+                    " Spawner"
+                  ],
+                  "minecraft:lore": [
+                    {
+                      "text": "Place it to get a working spawner",
+                      "italic": false,
+                      "color": "gray"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "minecraft:spawner",
+              "condition": {
+                "type": "minecraft:location_check",
+                "predicate": {
+                  "block": {
+                    "blocks": "minecraft:spawner",
+                    "nbt": "{SpawnData:{entity:{id:\"minecraft:cave_spider\"}}}"
+                  }
+                }
+              },
+              "modifier": {
+                "type": "minecraft:set_components",
+                "components": {
+                  "minecraft:custom_data": {
+                    "mobnet": {
+                      "spawner": "minecraft:cave_spider"
+                    }
+                  },
+                  "minecraft:item_name": [
+                    "",
+                    {
+                      "translate": "entity.minecraft.cave_spider"
+                    },
+                    " Spawner"
+                  ],
+                  "minecraft:lore": [
+                    {
+                      "text": "Place it to get a working spawner",
+                      "italic": false,
+                      "color": "gray"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "minecraft:spawner",
+              "condition": {
+                "type": "minecraft:location_check",
+                "predicate": {
+                  "block": {
+                    "blocks": "minecraft:spawner",
+                    "nbt": "{SpawnData:{entity:{id:\"minecraft:chicken\"}}}"
+                  }
+                }
+              },
+              "modifier": {
+                "type": "minecraft:set_components",
+                "components": {
+                  "minecraft:custom_data": {
+                    "mobnet": {
+                      "spawner": "minecraft:chicken"
+                    }
+                  },
+                  "minecraft:item_name": [
+                    "",
+                    {
+                      "translate": "entity.minecraft.chicken"
+                    },
+                    " Spawner"
+                  ],
+                  "minecraft:lore": [
+                    {
+                      "text": "Place it to get a working spawner",
+                      "italic": false,
+                      "color": "gray"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "minecraft:spawner",
+              "condition": {
+                "type": "minecraft:location_check",
+                "predicate": {
+                  "block": {
+                    "blocks": "minecraft:spawner",
+                    "nbt": "{SpawnData:{entity:{id:\"minecraft:cod\"}}}"
+                  }
+                }
+              },
+              "modifier": {
+                "type": "minecraft:set_components",
+                "components": {
+                  "minecraft:custom_data": {
+                    "mobnet": {
+                      "spawner": "minecraft:cod"
+                    }
+                  },
+                  "minecraft:item_name": [
+                    "",
+                    {
+                      "translate": "entity.minecraft.cod"
+                    },
+                    " Spawner"
+                  ],
+                  "minecraft:lore": [
+                    {
+                      "text": "Place it to get a working spawner",
+                      "italic": false,
+                      "color": "gray"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "minecraft:spawner",
+              "condition": {
+                "type": "minecraft:location_check",
+                "predicate": {
+                  "block": {
+                    "blocks": "minecraft:spawner",
+                    "nbt": "{SpawnData:{entity:{id:\"minecraft:copper_golem\"}}}"
+                  }
+                }
+              },
+              "modifier": {
+                "type": "minecraft:set_components",
+                "components": {
+                  "minecraft:custom_data": {
+                    "mobnet": {
+                      "spawner": "minecraft:copper_golem"
+                    }
+                  },
+                  "minecraft:item_name": [
+                    "",
+                    {
+                      "translate": "entity.minecraft.copper_golem"
+                    },
+                    " Spawner"
+                  ],
+                  "minecraft:lore": [
+                    {
+                      "text": "Place it to get a working spawner",
+                      "italic": false,
+                      "color": "gray"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "minecraft:spawner",
+              "condition": {
+                "type": "minecraft:location_check",
+                "predicate": {
+                  "block": {
+                    "blocks": "minecraft:spawner",
+                    "nbt": "{SpawnData:{entity:{id:\"minecraft:cow\"}}}"
+                  }
+                }
+              },
+              "modifier": {
+                "type": "minecraft:set_components",
+                "components": {
+                  "minecraft:custom_data": {
+                    "mobnet": {
+                      "spawner": "minecraft:cow"
+                    }
+                  },
+                  "minecraft:item_name": [
+                    "",
+                    {
+                      "translate": "entity.minecraft.cow"
+                    },
+                    " Spawner"
+                  ],
+                  "minecraft:lore": [
+                    {
+                      "text": "Place it to get a working spawner",
+                      "italic": false,
+                      "color": "gray"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "minecraft:spawner",
+              "condition": {
+                "type": "minecraft:location_check",
+                "predicate": {
+                  "block": {
+                    "blocks": "minecraft:spawner",
+                    "nbt": "{SpawnData:{entity:{id:\"minecraft:creaking\"}}}"
+                  }
+                }
+              },
+              "modifier": {
+                "type": "minecraft:set_components",
+                "components": {
+                  "minecraft:custom_data": {
+                    "mobnet": {
+                      "spawner": "minecraft:creaking"
+                    }
+                  },
+                  "minecraft:item_name": [
+                    "",
+                    {
+                      "translate": "entity.minecraft.creaking"
+                    },
+                    " Spawner"
+                  ],
+                  "minecraft:lore": [
+                    {
+                      "text": "Place it to get a working spawner",
+                      "italic": false,
+                      "color": "gray"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "minecraft:spawner",
+              "condition": {
+                "type": "minecraft:location_check",
+                "predicate": {
+                  "block": {
+                    "blocks": "minecraft:spawner",
+                    "nbt": "{SpawnData:{entity:{id:\"minecraft:creeper\"}}}"
+                  }
+                }
+              },
+              "modifier": {
+                "type": "minecraft:set_components",
+                "components": {
+                  "minecraft:custom_data": {
+                    "mobnet": {
+                      "spawner": "minecraft:creeper"
+                    }
+                  },
+                  "minecraft:item_name": [
+                    "",
+                    {
+                      "translate": "entity.minecraft.creeper"
+                    },
+                    " Spawner"
+                  ],
+                  "minecraft:lore": [
+                    {
+                      "text": "Place it to get a working spawner",
+                      "italic": false,
+                      "color": "gray"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "minecraft:spawner",
+              "condition": {
+                "type": "minecraft:location_check",
+                "predicate": {
+                  "block": {
+                    "blocks": "minecraft:spawner",
+                    "nbt": "{SpawnData:{entity:{id:\"minecraft:dolphin\"}}}"
+                  }
+                }
+              },
+              "modifier": {
+                "type": "minecraft:set_components",
+                "components": {
+                  "minecraft:custom_data": {
+                    "mobnet": {
+                      "spawner": "minecraft:dolphin"
+                    }
+                  },
+                  "minecraft:item_name": [
+                    "",
+                    {
+                      "translate": "entity.minecraft.dolphin"
+                    },
+                    " Spawner"
+                  ],
+                  "minecraft:lore": [
+                    {
+                      "text": "Place it to get a working spawner",
+                      "italic": false,
+                      "color": "gray"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "minecraft:spawner",
+              "condition": {
+                "type": "minecraft:location_check",
+                "predicate": {
+                  "block": {
+                    "blocks": "minecraft:spawner",
+                    "nbt": "{SpawnData:{entity:{id:\"minecraft:donkey\"}}}"
+                  }
+                }
+              },
+              "modifier": {
+                "type": "minecraft:set_components",
+                "components": {
+                  "minecraft:custom_data": {
+                    "mobnet": {
+                      "spawner": "minecraft:donkey"
+                    }
+                  },
+                  "minecraft:item_name": [
+                    "",
+                    {
+                      "translate": "entity.minecraft.donkey"
+                    },
+                    " Spawner"
+                  ],
+                  "minecraft:lore": [
+                    {
+                      "text": "Place it to get a working spawner",
+                      "italic": false,
+                      "color": "gray"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "minecraft:spawner",
+              "condition": {
+                "type": "minecraft:location_check",
+                "predicate": {
+                  "block": {
+                    "blocks": "minecraft:spawner",
+                    "nbt": "{SpawnData:{entity:{id:\"minecraft:drowned\"}}}"
+                  }
+                }
+              },
+              "modifier": {
+                "type": "minecraft:set_components",
+                "components": {
+                  "minecraft:custom_data": {
+                    "mobnet": {
+                      "spawner": "minecraft:drowned"
+                    }
+                  },
+                  "minecraft:item_name": [
+                    "",
+                    {
+                      "translate": "entity.minecraft.drowned"
+                    },
+                    " Spawner"
+                  ],
+                  "minecraft:lore": [
+                    {
+                      "text": "Place it to get a working spawner",
+                      "italic": false,
+                      "color": "gray"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "minecraft:spawner",
+              "condition": {
+                "type": "minecraft:location_check",
+                "predicate": {
+                  "block": {
+                    "blocks": "minecraft:spawner",
+                    "nbt": "{SpawnData:{entity:{id:\"minecraft:elder_guardian\"}}}"
+                  }
+                }
+              },
+              "modifier": {
+                "type": "minecraft:set_components",
+                "components": {
+                  "minecraft:custom_data": {
+                    "mobnet": {
+                      "spawner": "minecraft:elder_guardian"
+                    }
+                  },
+                  "minecraft:item_name": [
+                    "",
+                    {
+                      "translate": "entity.minecraft.elder_guardian"
+                    },
+                    " Spawner"
+                  ],
+                  "minecraft:lore": [
+                    {
+                      "text": "Place it to get a working spawner",
+                      "italic": false,
+                      "color": "gray"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "minecraft:spawner",
+              "condition": {
+                "type": "minecraft:location_check",
+                "predicate": {
+                  "block": {
+                    "blocks": "minecraft:spawner",
+                    "nbt": "{SpawnData:{entity:{id:\"minecraft:ender_dragon\"}}}"
+                  }
+                }
+              },
+              "modifier": {
+                "type": "minecraft:set_components",
+                "components": {
+                  "minecraft:custom_data": {
+                    "mobnet": {
+                      "spawner": "minecraft:ender_dragon"
+                    }
+                  },
+                  "minecraft:item_name": [
+                    "",
+                    {
+                      "translate": "entity.minecraft.ender_dragon"
+                    },
+                    " Spawner"
+                  ],
+                  "minecraft:lore": [
+                    {
+                      "text": "Place it to get a working spawner",
+                      "italic": false,
+                      "color": "gray"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "minecraft:spawner",
+              "condition": {
+                "type": "minecraft:location_check",
+                "predicate": {
+                  "block": {
+                    "blocks": "minecraft:spawner",
+                    "nbt": "{SpawnData:{entity:{id:\"minecraft:enderman\"}}}"
+                  }
+                }
+              },
+              "modifier": {
+                "type": "minecraft:set_components",
+                "components": {
+                  "minecraft:custom_data": {
+                    "mobnet": {
+                      "spawner": "minecraft:enderman"
+                    }
+                  },
+                  "minecraft:item_name": [
+                    "",
+                    {
+                      "translate": "entity.minecraft.enderman"
+                    },
+                    " Spawner"
+                  ],
+                  "minecraft:lore": [
+                    {
+                      "text": "Place it to get a working spawner",
+                      "italic": false,
+                      "color": "gray"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "minecraft:spawner",
+              "condition": {
+                "type": "minecraft:location_check",
+                "predicate": {
+                  "block": {
+                    "blocks": "minecraft:spawner",
+                    "nbt": "{SpawnData:{entity:{id:\"minecraft:endermite\"}}}"
+                  }
+                }
+              },
+              "modifier": {
+                "type": "minecraft:set_components",
+                "components": {
+                  "minecraft:custom_data": {
+                    "mobnet": {
+                      "spawner": "minecraft:endermite"
+                    }
+                  },
+                  "minecraft:item_name": [
+                    "",
+                    {
+                      "translate": "entity.minecraft.endermite"
+                    },
+                    " Spawner"
+                  ],
+                  "minecraft:lore": [
+                    {
+                      "text": "Place it to get a working spawner",
+                      "italic": false,
+                      "color": "gray"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "minecraft:spawner",
+              "condition": {
+                "type": "minecraft:location_check",
+                "predicate": {
+                  "block": {
+                    "blocks": "minecraft:spawner",
+                    "nbt": "{SpawnData:{entity:{id:\"minecraft:evoker\"}}}"
+                  }
+                }
+              },
+              "modifier": {
+                "type": "minecraft:set_components",
+                "components": {
+                  "minecraft:custom_data": {
+                    "mobnet": {
+                      "spawner": "minecraft:evoker"
+                    }
+                  },
+                  "minecraft:item_name": [
+                    "",
+                    {
+                      "translate": "entity.minecraft.evoker"
+                    },
+                    " Spawner"
+                  ],
+                  "minecraft:lore": [
+                    {
+                      "text": "Place it to get a working spawner",
+                      "italic": false,
+                      "color": "gray"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "minecraft:spawner",
+              "condition": {
+                "type": "minecraft:location_check",
+                "predicate": {
+                  "block": {
+                    "blocks": "minecraft:spawner",
+                    "nbt": "{SpawnData:{entity:{id:\"minecraft:fox\"}}}"
+                  }
+                }
+              },
+              "modifier": {
+                "type": "minecraft:set_components",
+                "components": {
+                  "minecraft:custom_data": {
+                    "mobnet": {
+                      "spawner": "minecraft:fox"
+                    }
+                  },
+                  "minecraft:item_name": [
+                    "",
+                    {
+                      "translate": "entity.minecraft.fox"
+                    },
+                    " Spawner"
+                  ],
+                  "minecraft:lore": [
+                    {
+                      "text": "Place it to get a working spawner",
+                      "italic": false,
+                      "color": "gray"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "minecraft:spawner",
+              "condition": {
+                "type": "minecraft:location_check",
+                "predicate": {
+                  "block": {
+                    "blocks": "minecraft:spawner",
+                    "nbt": "{SpawnData:{entity:{id:\"minecraft:frog\"}}}"
+                  }
+                }
+              },
+              "modifier": {
+                "type": "minecraft:set_components",
+                "components": {
+                  "minecraft:custom_data": {
+                    "mobnet": {
+                      "spawner": "minecraft:frog"
+                    }
+                  },
+                  "minecraft:item_name": [
+                    "",
+                    {
+                      "translate": "entity.minecraft.frog"
+                    },
+                    " Spawner"
+                  ],
+                  "minecraft:lore": [
+                    {
+                      "text": "Place it to get a working spawner",
+                      "italic": false,
+                      "color": "gray"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "minecraft:spawner",
+              "condition": {
+                "type": "minecraft:location_check",
+                "predicate": {
+                  "block": {
+                    "blocks": "minecraft:spawner",
+                    "nbt": "{SpawnData:{entity:{id:\"minecraft:ghast\"}}}"
+                  }
+                }
+              },
+              "modifier": {
+                "type": "minecraft:set_components",
+                "components": {
+                  "minecraft:custom_data": {
+                    "mobnet": {
+                      "spawner": "minecraft:ghast"
+                    }
+                  },
+                  "minecraft:item_name": [
+                    "",
+                    {
+                      "translate": "entity.minecraft.ghast"
+                    },
+                    " Spawner"
+                  ],
+                  "minecraft:lore": [
+                    {
+                      "text": "Place it to get a working spawner",
+                      "italic": false,
+                      "color": "gray"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "minecraft:spawner",
+              "condition": {
+                "type": "minecraft:location_check",
+                "predicate": {
+                  "block": {
+                    "blocks": "minecraft:spawner",
+                    "nbt": "{SpawnData:{entity:{id:\"minecraft:glow_squid\"}}}"
+                  }
+                }
+              },
+              "modifier": {
+                "type": "minecraft:set_components",
+                "components": {
+                  "minecraft:custom_data": {
+                    "mobnet": {
+                      "spawner": "minecraft:glow_squid"
+                    }
+                  },
+                  "minecraft:item_name": [
+                    "",
+                    {
+                      "translate": "entity.minecraft.glow_squid"
+                    },
+                    " Spawner"
+                  ],
+                  "minecraft:lore": [
+                    {
+                      "text": "Place it to get a working spawner",
+                      "italic": false,
+                      "color": "gray"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "minecraft:spawner",
+              "condition": {
+                "type": "minecraft:location_check",
+                "predicate": {
+                  "block": {
+                    "blocks": "minecraft:spawner",
+                    "nbt": "{SpawnData:{entity:{id:\"minecraft:goat\"}}}"
+                  }
+                }
+              },
+              "modifier": {
+                "type": "minecraft:set_components",
+                "components": {
+                  "minecraft:custom_data": {
+                    "mobnet": {
+                      "spawner": "minecraft:goat"
+                    }
+                  },
+                  "minecraft:item_name": [
+                    "",
+                    {
+                      "translate": "entity.minecraft.goat"
+                    },
+                    " Spawner"
+                  ],
+                  "minecraft:lore": [
+                    {
+                      "text": "Place it to get a working spawner",
+                      "italic": false,
+                      "color": "gray"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "minecraft:spawner",
+              "condition": {
+                "type": "minecraft:location_check",
+                "predicate": {
+                  "block": {
+                    "blocks": "minecraft:spawner",
+                    "nbt": "{SpawnData:{entity:{id:\"minecraft:guardian\"}}}"
+                  }
+                }
+              },
+              "modifier": {
+                "type": "minecraft:set_components",
+                "components": {
+                  "minecraft:custom_data": {
+                    "mobnet": {
+                      "spawner": "minecraft:guardian"
+                    }
+                  },
+                  "minecraft:item_name": [
+                    "",
+                    {
+                      "translate": "entity.minecraft.guardian"
+                    },
+                    " Spawner"
+                  ],
+                  "minecraft:lore": [
+                    {
+                      "text": "Place it to get a working spawner",
+                      "italic": false,
+                      "color": "gray"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "minecraft:spawner",
+              "condition": {
+                "type": "minecraft:location_check",
+                "predicate": {
+                  "block": {
+                    "blocks": "minecraft:spawner",
+                    "nbt": "{SpawnData:{entity:{id:\"minecraft:happy_ghast\"}}}"
+                  }
+                }
+              },
+              "modifier": {
+                "type": "minecraft:set_components",
+                "components": {
+                  "minecraft:custom_data": {
+                    "mobnet": {
+                      "spawner": "minecraft:happy_ghast"
+                    }
+                  },
+                  "minecraft:item_name": [
+                    "",
+                    {
+                      "translate": "entity.minecraft.happy_ghast"
+                    },
+                    " Spawner"
+                  ],
+                  "minecraft:lore": [
+                    {
+                      "text": "Place it to get a working spawner",
+                      "italic": false,
+                      "color": "gray"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "minecraft:spawner",
+              "condition": {
+                "type": "minecraft:location_check",
+                "predicate": {
+                  "block": {
+                    "blocks": "minecraft:spawner",
+                    "nbt": "{SpawnData:{entity:{id:\"minecraft:hoglin\"}}}"
+                  }
+                }
+              },
+              "modifier": {
+                "type": "minecraft:set_components",
+                "components": {
+                  "minecraft:custom_data": {
+                    "mobnet": {
+                      "spawner": "minecraft:hoglin"
+                    }
+                  },
+                  "minecraft:item_name": [
+                    "",
+                    {
+                      "translate": "entity.minecraft.hoglin"
+                    },
+                    " Spawner"
+                  ],
+                  "minecraft:lore": [
+                    {
+                      "text": "Place it to get a working spawner",
+                      "italic": false,
+                      "color": "gray"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "minecraft:spawner",
+              "condition": {
+                "type": "minecraft:location_check",
+                "predicate": {
+                  "block": {
+                    "blocks": "minecraft:spawner",
+                    "nbt": "{SpawnData:{entity:{id:\"minecraft:horse\"}}}"
+                  }
+                }
+              },
+              "modifier": {
+                "type": "minecraft:set_components",
+                "components": {
+                  "minecraft:custom_data": {
+                    "mobnet": {
+                      "spawner": "minecraft:horse"
+                    }
+                  },
+                  "minecraft:item_name": [
+                    "",
+                    {
+                      "translate": "entity.minecraft.horse"
+                    },
+                    " Spawner"
+                  ],
+                  "minecraft:lore": [
+                    {
+                      "text": "Place it to get a working spawner",
+                      "italic": false,
+                      "color": "gray"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "minecraft:spawner",
+              "condition": {
+                "type": "minecraft:location_check",
+                "predicate": {
+                  "block": {
+                    "blocks": "minecraft:spawner",
+                    "nbt": "{SpawnData:{entity:{id:\"minecraft:husk\"}}}"
+                  }
+                }
+              },
+              "modifier": {
+                "type": "minecraft:set_components",
+                "components": {
+                  "minecraft:custom_data": {
+                    "mobnet": {
+                      "spawner": "minecraft:husk"
+                    }
+                  },
+                  "minecraft:item_name": [
+                    "",
+                    {
+                      "translate": "entity.minecraft.husk"
+                    },
+                    " Spawner"
+                  ],
+                  "minecraft:lore": [
+                    {
+                      "text": "Place it to get a working spawner",
+                      "italic": false,
+                      "color": "gray"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "minecraft:spawner",
+              "condition": {
+                "type": "minecraft:location_check",
+                "predicate": {
+                  "block": {
+                    "blocks": "minecraft:spawner",
+                    "nbt": "{SpawnData:{entity:{id:\"minecraft:iron_golem\"}}}"
+                  }
+                }
+              },
+              "modifier": {
+                "type": "minecraft:set_components",
+                "components": {
+                  "minecraft:custom_data": {
+                    "mobnet": {
+                      "spawner": "minecraft:iron_golem"
+                    }
+                  },
+                  "minecraft:item_name": [
+                    "",
+                    {
+                      "translate": "entity.minecraft.iron_golem"
+                    },
+                    " Spawner"
+                  ],
+                  "minecraft:lore": [
+                    {
+                      "text": "Place it to get a working spawner",
+                      "italic": false,
+                      "color": "gray"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "minecraft:spawner",
+              "condition": {
+                "type": "minecraft:location_check",
+                "predicate": {
+                  "block": {
+                    "blocks": "minecraft:spawner",
+                    "nbt": "{SpawnData:{entity:{id:\"minecraft:llama\"}}}"
+                  }
+                }
+              },
+              "modifier": {
+                "type": "minecraft:set_components",
+                "components": {
+                  "minecraft:custom_data": {
+                    "mobnet": {
+                      "spawner": "minecraft:llama"
+                    }
+                  },
+                  "minecraft:item_name": [
+                    "",
+                    {
+                      "translate": "entity.minecraft.llama"
+                    },
+                    " Spawner"
+                  ],
+                  "minecraft:lore": [
+                    {
+                      "text": "Place it to get a working spawner",
+                      "italic": false,
+                      "color": "gray"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "minecraft:spawner",
+              "condition": {
+                "type": "minecraft:location_check",
+                "predicate": {
+                  "block": {
+                    "blocks": "minecraft:spawner",
+                    "nbt": "{SpawnData:{entity:{id:\"minecraft:magma_cube\"}}}"
+                  }
+                }
+              },
+              "modifier": {
+                "type": "minecraft:set_components",
+                "components": {
+                  "minecraft:custom_data": {
+                    "mobnet": {
+                      "spawner": "minecraft:magma_cube"
+                    }
+                  },
+                  "minecraft:item_name": [
+                    "",
+                    {
+                      "translate": "entity.minecraft.magma_cube"
+                    },
+                    " Spawner"
+                  ],
+                  "minecraft:lore": [
+                    {
+                      "text": "Place it to get a working spawner",
+                      "italic": false,
+                      "color": "gray"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "minecraft:spawner",
+              "condition": {
+                "type": "minecraft:location_check",
+                "predicate": {
+                  "block": {
+                    "blocks": "minecraft:spawner",
+                    "nbt": "{SpawnData:{entity:{id:\"minecraft:mooshroom\"}}}"
+                  }
+                }
+              },
+              "modifier": {
+                "type": "minecraft:set_components",
+                "components": {
+                  "minecraft:custom_data": {
+                    "mobnet": {
+                      "spawner": "minecraft:mooshroom"
+                    }
+                  },
+                  "minecraft:item_name": [
+                    "",
+                    {
+                      "translate": "entity.minecraft.mooshroom"
+                    },
+                    " Spawner"
+                  ],
+                  "minecraft:lore": [
+                    {
+                      "text": "Place it to get a working spawner",
+                      "italic": false,
+                      "color": "gray"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "minecraft:spawner",
+              "condition": {
+                "type": "minecraft:location_check",
+                "predicate": {
+                  "block": {
+                    "blocks": "minecraft:spawner",
+                    "nbt": "{SpawnData:{entity:{id:\"minecraft:mule\"}}}"
+                  }
+                }
+              },
+              "modifier": {
+                "type": "minecraft:set_components",
+                "components": {
+                  "minecraft:custom_data": {
+                    "mobnet": {
+                      "spawner": "minecraft:mule"
+                    }
+                  },
+                  "minecraft:item_name": [
+                    "",
+                    {
+                      "translate": "entity.minecraft.mule"
+                    },
+                    " Spawner"
+                  ],
+                  "minecraft:lore": [
+                    {
+                      "text": "Place it to get a working spawner",
+                      "italic": false,
+                      "color": "gray"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "minecraft:spawner",
+              "condition": {
+                "type": "minecraft:location_check",
+                "predicate": {
+                  "block": {
+                    "blocks": "minecraft:spawner",
+                    "nbt": "{SpawnData:{entity:{id:\"minecraft:nautilus\"}}}"
+                  }
+                }
+              },
+              "modifier": {
+                "type": "minecraft:set_components",
+                "components": {
+                  "minecraft:custom_data": {
+                    "mobnet": {
+                      "spawner": "minecraft:nautilus"
+                    }
+                  },
+                  "minecraft:item_name": [
+                    "",
+                    {
+                      "translate": "entity.minecraft.nautilus"
+                    },
+                    " Spawner"
+                  ],
+                  "minecraft:lore": [
+                    {
+                      "text": "Place it to get a working spawner",
+                      "italic": false,
+                      "color": "gray"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "minecraft:spawner",
+              "condition": {
+                "type": "minecraft:location_check",
+                "predicate": {
+                  "block": {
+                    "blocks": "minecraft:spawner",
+                    "nbt": "{SpawnData:{entity:{id:\"minecraft:ocelot\"}}}"
+                  }
+                }
+              },
+              "modifier": {
+                "type": "minecraft:set_components",
+                "components": {
+                  "minecraft:custom_data": {
+                    "mobnet": {
+                      "spawner": "minecraft:ocelot"
+                    }
+                  },
+                  "minecraft:item_name": [
+                    "",
+                    {
+                      "translate": "entity.minecraft.ocelot"
+                    },
+                    " Spawner"
+                  ],
+                  "minecraft:lore": [
+                    {
+                      "text": "Place it to get a working spawner",
+                      "italic": false,
+                      "color": "gray"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "minecraft:spawner",
+              "condition": {
+                "type": "minecraft:location_check",
+                "predicate": {
+                  "block": {
+                    "blocks": "minecraft:spawner",
+                    "nbt": "{SpawnData:{entity:{id:\"minecraft:panda\"}}}"
+                  }
+                }
+              },
+              "modifier": {
+                "type": "minecraft:set_components",
+                "components": {
+                  "minecraft:custom_data": {
+                    "mobnet": {
+                      "spawner": "minecraft:panda"
+                    }
+                  },
+                  "minecraft:item_name": [
+                    "",
+                    {
+                      "translate": "entity.minecraft.panda"
+                    },
+                    " Spawner"
+                  ],
+                  "minecraft:lore": [
+                    {
+                      "text": "Place it to get a working spawner",
+                      "italic": false,
+                      "color": "gray"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "minecraft:spawner",
+              "condition": {
+                "type": "minecraft:location_check",
+                "predicate": {
+                  "block": {
+                    "blocks": "minecraft:spawner",
+                    "nbt": "{SpawnData:{entity:{id:\"minecraft:parched\"}}}"
+                  }
+                }
+              },
+              "modifier": {
+                "type": "minecraft:set_components",
+                "components": {
+                  "minecraft:custom_data": {
+                    "mobnet": {
+                      "spawner": "minecraft:parched"
+                    }
+                  },
+                  "minecraft:item_name": [
+                    "",
+                    {
+                      "translate": "entity.minecraft.parched"
+                    },
+                    " Spawner"
+                  ],
+                  "minecraft:lore": [
+                    {
+                      "text": "Place it to get a working spawner",
+                      "italic": false,
+                      "color": "gray"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "minecraft:spawner",
+              "condition": {
+                "type": "minecraft:location_check",
+                "predicate": {
+                  "block": {
+                    "blocks": "minecraft:spawner",
+                    "nbt": "{SpawnData:{entity:{id:\"minecraft:parrot\"}}}"
+                  }
+                }
+              },
+              "modifier": {
+                "type": "minecraft:set_components",
+                "components": {
+                  "minecraft:custom_data": {
+                    "mobnet": {
+                      "spawner": "minecraft:parrot"
+                    }
+                  },
+                  "minecraft:item_name": [
+                    "",
+                    {
+                      "translate": "entity.minecraft.parrot"
+                    },
+                    " Spawner"
+                  ],
+                  "minecraft:lore": [
+                    {
+                      "text": "Place it to get a working spawner",
+                      "italic": false,
+                      "color": "gray"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "minecraft:spawner",
+              "condition": {
+                "type": "minecraft:location_check",
+                "predicate": {
+                  "block": {
+                    "blocks": "minecraft:spawner",
+                    "nbt": "{SpawnData:{entity:{id:\"minecraft:phantom\"}}}"
+                  }
+                }
+              },
+              "modifier": {
+                "type": "minecraft:set_components",
+                "components": {
+                  "minecraft:custom_data": {
+                    "mobnet": {
+                      "spawner": "minecraft:phantom"
+                    }
+                  },
+                  "minecraft:item_name": [
+                    "",
+                    {
+                      "translate": "entity.minecraft.phantom"
+                    },
+                    " Spawner"
+                  ],
+                  "minecraft:lore": [
+                    {
+                      "text": "Place it to get a working spawner",
+                      "italic": false,
+                      "color": "gray"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "minecraft:spawner",
+              "condition": {
+                "type": "minecraft:location_check",
+                "predicate": {
+                  "block": {
+                    "blocks": "minecraft:spawner",
+                    "nbt": "{SpawnData:{entity:{id:\"minecraft:pig\"}}}"
+                  }
+                }
+              },
+              "modifier": {
+                "type": "minecraft:set_components",
+                "components": {
+                  "minecraft:custom_data": {
+                    "mobnet": {
+                      "spawner": "minecraft:pig"
+                    }
+                  },
+                  "minecraft:item_name": [
+                    "",
+                    {
+                      "translate": "entity.minecraft.pig"
+                    },
+                    " Spawner"
+                  ],
+                  "minecraft:lore": [
+                    {
+                      "text": "Place it to get a working spawner",
+                      "italic": false,
+                      "color": "gray"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "minecraft:spawner",
+              "condition": {
+                "type": "minecraft:location_check",
+                "predicate": {
+                  "block": {
+                    "blocks": "minecraft:spawner",
+                    "nbt": "{SpawnData:{entity:{id:\"minecraft:piglin_brute\"}}}"
+                  }
+                }
+              },
+              "modifier": {
+                "type": "minecraft:set_components",
+                "components": {
+                  "minecraft:custom_data": {
+                    "mobnet": {
+                      "spawner": "minecraft:piglin_brute"
+                    }
+                  },
+                  "minecraft:item_name": [
+                    "",
+                    {
+                      "translate": "entity.minecraft.piglin_brute"
+                    },
+                    " Spawner"
+                  ],
+                  "minecraft:lore": [
+                    {
+                      "text": "Place it to get a working spawner",
+                      "italic": false,
+                      "color": "gray"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "minecraft:spawner",
+              "condition": {
+                "type": "minecraft:location_check",
+                "predicate": {
+                  "block": {
+                    "blocks": "minecraft:spawner",
+                    "nbt": "{SpawnData:{entity:{id:\"minecraft:piglin\"}}}"
+                  }
+                }
+              },
+              "modifier": {
+                "type": "minecraft:set_components",
+                "components": {
+                  "minecraft:custom_data": {
+                    "mobnet": {
+                      "spawner": "minecraft:piglin"
+                    }
+                  },
+                  "minecraft:item_name": [
+                    "",
+                    {
+                      "translate": "entity.minecraft.piglin"
+                    },
+                    " Spawner"
+                  ],
+                  "minecraft:lore": [
+                    {
+                      "text": "Place it to get a working spawner",
+                      "italic": false,
+                      "color": "gray"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "minecraft:spawner",
+              "condition": {
+                "type": "minecraft:location_check",
+                "predicate": {
+                  "block": {
+                    "blocks": "minecraft:spawner",
+                    "nbt": "{SpawnData:{entity:{id:\"minecraft:pillager\"}}}"
+                  }
+                }
+              },
+              "modifier": {
+                "type": "minecraft:set_components",
+                "components": {
+                  "minecraft:custom_data": {
+                    "mobnet": {
+                      "spawner": "minecraft:pillager"
+                    }
+                  },
+                  "minecraft:item_name": [
+                    "",
+                    {
+                      "translate": "entity.minecraft.pillager"
+                    },
+                    " Spawner"
+                  ],
+                  "minecraft:lore": [
+                    {
+                      "text": "Place it to get a working spawner",
+                      "italic": false,
+                      "color": "gray"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "minecraft:spawner",
+              "condition": {
+                "type": "minecraft:location_check",
+                "predicate": {
+                  "block": {
+                    "blocks": "minecraft:spawner",
+                    "nbt": "{SpawnData:{entity:{id:\"minecraft:polar_bear\"}}}"
+                  }
+                }
+              },
+              "modifier": {
+                "type": "minecraft:set_components",
+                "components": {
+                  "minecraft:custom_data": {
+                    "mobnet": {
+                      "spawner": "minecraft:polar_bear"
+                    }
+                  },
+                  "minecraft:item_name": [
+                    "",
+                    {
+                      "translate": "entity.minecraft.polar_bear"
+                    },
+                    " Spawner"
+                  ],
+                  "minecraft:lore": [
+                    {
+                      "text": "Place it to get a working spawner",
+                      "italic": false,
+                      "color": "gray"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "minecraft:spawner",
+              "condition": {
+                "type": "minecraft:location_check",
+                "predicate": {
+                  "block": {
+                    "blocks": "minecraft:spawner",
+                    "nbt": "{SpawnData:{entity:{id:\"minecraft:pufferfish\"}}}"
+                  }
+                }
+              },
+              "modifier": {
+                "type": "minecraft:set_components",
+                "components": {
+                  "minecraft:custom_data": {
+                    "mobnet": {
+                      "spawner": "minecraft:pufferfish"
+                    }
+                  },
+                  "minecraft:item_name": [
+                    "",
+                    {
+                      "translate": "entity.minecraft.pufferfish"
+                    },
+                    " Spawner"
+                  ],
+                  "minecraft:lore": [
+                    {
+                      "text": "Place it to get a working spawner",
+                      "italic": false,
+                      "color": "gray"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "minecraft:spawner",
+              "condition": {
+                "type": "minecraft:location_check",
+                "predicate": {
+                  "block": {
+                    "blocks": "minecraft:spawner",
+                    "nbt": "{SpawnData:{entity:{id:\"minecraft:rabbit\"}}}"
+                  }
+                }
+              },
+              "modifier": {
+                "type": "minecraft:set_components",
+                "components": {
+                  "minecraft:custom_data": {
+                    "mobnet": {
+                      "spawner": "minecraft:rabbit"
+                    }
+                  },
+                  "minecraft:item_name": [
+                    "",
+                    {
+                      "translate": "entity.minecraft.rabbit"
+                    },
+                    " Spawner"
+                  ],
+                  "minecraft:lore": [
+                    {
+                      "text": "Place it to get a working spawner",
+                      "italic": false,
+                      "color": "gray"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "minecraft:spawner",
+              "condition": {
+                "type": "minecraft:location_check",
+                "predicate": {
+                  "block": {
+                    "blocks": "minecraft:spawner",
+                    "nbt": "{SpawnData:{entity:{id:\"minecraft:ravager\"}}}"
+                  }
+                }
+              },
+              "modifier": {
+                "type": "minecraft:set_components",
+                "components": {
+                  "minecraft:custom_data": {
+                    "mobnet": {
+                      "spawner": "minecraft:ravager"
+                    }
+                  },
+                  "minecraft:item_name": [
+                    "",
+                    {
+                      "translate": "entity.minecraft.ravager"
+                    },
+                    " Spawner"
+                  ],
+                  "minecraft:lore": [
+                    {
+                      "text": "Place it to get a working spawner",
+                      "italic": false,
+                      "color": "gray"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "minecraft:spawner",
+              "condition": {
+                "type": "minecraft:location_check",
+                "predicate": {
+                  "block": {
+                    "blocks": "minecraft:spawner",
+                    "nbt": "{SpawnData:{entity:{id:\"minecraft:salmon\"}}}"
+                  }
+                }
+              },
+              "modifier": {
+                "type": "minecraft:set_components",
+                "components": {
+                  "minecraft:custom_data": {
+                    "mobnet": {
+                      "spawner": "minecraft:salmon"
+                    }
+                  },
+                  "minecraft:item_name": [
+                    "",
+                    {
+                      "translate": "entity.minecraft.salmon"
+                    },
+                    " Spawner"
+                  ],
+                  "minecraft:lore": [
+                    {
+                      "text": "Place it to get a working spawner",
+                      "italic": false,
+                      "color": "gray"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "minecraft:spawner",
+              "condition": {
+                "type": "minecraft:location_check",
+                "predicate": {
+                  "block": {
+                    "blocks": "minecraft:spawner",
+                    "nbt": "{SpawnData:{entity:{id:\"minecraft:sheep\"}}}"
+                  }
+                }
+              },
+              "modifier": {
+                "type": "minecraft:set_components",
+                "components": {
+                  "minecraft:custom_data": {
+                    "mobnet": {
+                      "spawner": "minecraft:sheep"
+                    }
+                  },
+                  "minecraft:item_name": [
+                    "",
+                    {
+                      "translate": "entity.minecraft.sheep"
+                    },
+                    " Spawner"
+                  ],
+                  "minecraft:lore": [
+                    {
+                      "text": "Place it to get a working spawner",
+                      "italic": false,
+                      "color": "gray"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "minecraft:spawner",
+              "condition": {
+                "type": "minecraft:location_check",
+                "predicate": {
+                  "block": {
+                    "blocks": "minecraft:spawner",
+                    "nbt": "{SpawnData:{entity:{id:\"minecraft:shulker\"}}}"
+                  }
+                }
+              },
+              "modifier": {
+                "type": "minecraft:set_components",
+                "components": {
+                  "minecraft:custom_data": {
+                    "mobnet": {
+                      "spawner": "minecraft:shulker"
+                    }
+                  },
+                  "minecraft:item_name": [
+                    "",
+                    {
+                      "translate": "entity.minecraft.shulker"
+                    },
+                    " Spawner"
+                  ],
+                  "minecraft:lore": [
+                    {
+                      "text": "Place it to get a working spawner",
+                      "italic": false,
+                      "color": "gray"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "minecraft:spawner",
+              "condition": {
+                "type": "minecraft:location_check",
+                "predicate": {
+                  "block": {
+                    "blocks": "minecraft:spawner",
+                    "nbt": "{SpawnData:{entity:{id:\"minecraft:silverfish\"}}}"
+                  }
+                }
+              },
+              "modifier": {
+                "type": "minecraft:set_components",
+                "components": {
+                  "minecraft:custom_data": {
+                    "mobnet": {
+                      "spawner": "minecraft:silverfish"
+                    }
+                  },
+                  "minecraft:item_name": [
+                    "",
+                    {
+                      "translate": "entity.minecraft.silverfish"
+                    },
+                    " Spawner"
+                  ],
+                  "minecraft:lore": [
+                    {
+                      "text": "Place it to get a working spawner",
+                      "italic": false,
+                      "color": "gray"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "minecraft:spawner",
+              "condition": {
+                "type": "minecraft:location_check",
+                "predicate": {
+                  "block": {
+                    "blocks": "minecraft:spawner",
+                    "nbt": "{SpawnData:{entity:{id:\"minecraft:skeleton_horse\"}}}"
+                  }
+                }
+              },
+              "modifier": {
+                "type": "minecraft:set_components",
+                "components": {
+                  "minecraft:custom_data": {
+                    "mobnet": {
+                      "spawner": "minecraft:skeleton_horse"
+                    }
+                  },
+                  "minecraft:item_name": [
+                    "",
+                    {
+                      "translate": "entity.minecraft.skeleton_horse"
+                    },
+                    " Spawner"
+                  ],
+                  "minecraft:lore": [
+                    {
+                      "text": "Place it to get a working spawner",
+                      "italic": false,
+                      "color": "gray"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "minecraft:spawner",
+              "condition": {
+                "type": "minecraft:location_check",
+                "predicate": {
+                  "block": {
+                    "blocks": "minecraft:spawner",
+                    "nbt": "{SpawnData:{entity:{id:\"minecraft:skeleton\"}}}"
+                  }
+                }
+              },
+              "modifier": {
+                "type": "minecraft:set_components",
+                "components": {
+                  "minecraft:custom_data": {
+                    "mobnet": {
+                      "spawner": "minecraft:skeleton"
+                    }
+                  },
+                  "minecraft:item_name": [
+                    "",
+                    {
+                      "translate": "entity.minecraft.skeleton"
+                    },
+                    " Spawner"
+                  ],
+                  "minecraft:lore": [
+                    {
+                      "text": "Place it to get a working spawner",
+                      "italic": false,
+                      "color": "gray"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "minecraft:spawner",
+              "condition": {
+                "type": "minecraft:location_check",
+                "predicate": {
+                  "block": {
+                    "blocks": "minecraft:spawner",
+                    "nbt": "{SpawnData:{entity:{id:\"minecraft:slime\"}}}"
+                  }
+                }
+              },
+              "modifier": {
+                "type": "minecraft:set_components",
+                "components": {
+                  "minecraft:custom_data": {
+                    "mobnet": {
+                      "spawner": "minecraft:slime"
+                    }
+                  },
+                  "minecraft:item_name": [
+                    "",
+                    {
+                      "translate": "entity.minecraft.slime"
+                    },
+                    " Spawner"
+                  ],
+                  "minecraft:lore": [
+                    {
+                      "text": "Place it to get a working spawner",
+                      "italic": false,
+                      "color": "gray"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "minecraft:spawner",
+              "condition": {
+                "type": "minecraft:location_check",
+                "predicate": {
+                  "block": {
+                    "blocks": "minecraft:spawner",
+                    "nbt": "{SpawnData:{entity:{id:\"minecraft:sniffer\"}}}"
+                  }
+                }
+              },
+              "modifier": {
+                "type": "minecraft:set_components",
+                "components": {
+                  "minecraft:custom_data": {
+                    "mobnet": {
+                      "spawner": "minecraft:sniffer"
+                    }
+                  },
+                  "minecraft:item_name": [
+                    "",
+                    {
+                      "translate": "entity.minecraft.sniffer"
+                    },
+                    " Spawner"
+                  ],
+                  "minecraft:lore": [
+                    {
+                      "text": "Place it to get a working spawner",
+                      "italic": false,
+                      "color": "gray"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "minecraft:spawner",
+              "condition": {
+                "type": "minecraft:location_check",
+                "predicate": {
+                  "block": {
+                    "blocks": "minecraft:spawner",
+                    "nbt": "{SpawnData:{entity:{id:\"minecraft:snow_golem\"}}}"
+                  }
+                }
+              },
+              "modifier": {
+                "type": "minecraft:set_components",
+                "components": {
+                  "minecraft:custom_data": {
+                    "mobnet": {
+                      "spawner": "minecraft:snow_golem"
+                    }
+                  },
+                  "minecraft:item_name": [
+                    "",
+                    {
+                      "translate": "entity.minecraft.snow_golem"
+                    },
+                    " Spawner"
+                  ],
+                  "minecraft:lore": [
+                    {
+                      "text": "Place it to get a working spawner",
+                      "italic": false,
+                      "color": "gray"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "minecraft:spawner",
+              "condition": {
+                "type": "minecraft:location_check",
+                "predicate": {
+                  "block": {
+                    "blocks": "minecraft:spawner",
+                    "nbt": "{SpawnData:{entity:{id:\"minecraft:spider\"}}}"
+                  }
+                }
+              },
+              "modifier": {
+                "type": "minecraft:set_components",
+                "components": {
+                  "minecraft:custom_data": {
+                    "mobnet": {
+                      "spawner": "minecraft:spider"
+                    }
+                  },
+                  "minecraft:item_name": [
+                    "",
+                    {
+                      "translate": "entity.minecraft.spider"
+                    },
+                    " Spawner"
+                  ],
+                  "minecraft:lore": [
+                    {
+                      "text": "Place it to get a working spawner",
+                      "italic": false,
+                      "color": "gray"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "minecraft:spawner",
+              "condition": {
+                "type": "minecraft:location_check",
+                "predicate": {
+                  "block": {
+                    "blocks": "minecraft:spawner",
+                    "nbt": "{SpawnData:{entity:{id:\"minecraft:squid\"}}}"
+                  }
+                }
+              },
+              "modifier": {
+                "type": "minecraft:set_components",
+                "components": {
+                  "minecraft:custom_data": {
+                    "mobnet": {
+                      "spawner": "minecraft:squid"
+                    }
+                  },
+                  "minecraft:item_name": [
+                    "",
+                    {
+                      "translate": "entity.minecraft.squid"
+                    },
+                    " Spawner"
+                  ],
+                  "minecraft:lore": [
+                    {
+                      "text": "Place it to get a working spawner",
+                      "italic": false,
+                      "color": "gray"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "minecraft:spawner",
+              "condition": {
+                "type": "minecraft:location_check",
+                "predicate": {
+                  "block": {
+                    "blocks": "minecraft:spawner",
+                    "nbt": "{SpawnData:{entity:{id:\"minecraft:stray\"}}}"
+                  }
+                }
+              },
+              "modifier": {
+                "type": "minecraft:set_components",
+                "components": {
+                  "minecraft:custom_data": {
+                    "mobnet": {
+                      "spawner": "minecraft:stray"
+                    }
+                  },
+                  "minecraft:item_name": [
+                    "",
+                    {
+                      "translate": "entity.minecraft.stray"
+                    },
+                    " Spawner"
+                  ],
+                  "minecraft:lore": [
+                    {
+                      "text": "Place it to get a working spawner",
+                      "italic": false,
+                      "color": "gray"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "minecraft:spawner",
+              "condition": {
+                "type": "minecraft:location_check",
+                "predicate": {
+                  "block": {
+                    "blocks": "minecraft:spawner",
+                    "nbt": "{SpawnData:{entity:{id:\"minecraft:strider\"}}}"
+                  }
+                }
+              },
+              "modifier": {
+                "type": "minecraft:set_components",
+                "components": {
+                  "minecraft:custom_data": {
+                    "mobnet": {
+                      "spawner": "minecraft:strider"
+                    }
+                  },
+                  "minecraft:item_name": [
+                    "",
+                    {
+                      "translate": "entity.minecraft.strider"
+                    },
+                    " Spawner"
+                  ],
+                  "minecraft:lore": [
+                    {
+                      "text": "Place it to get a working spawner",
+                      "italic": false,
+                      "color": "gray"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "minecraft:spawner",
+              "condition": {
+                "type": "minecraft:location_check",
+                "predicate": {
+                  "block": {
+                    "blocks": "minecraft:spawner",
+                    "nbt": "{SpawnData:{entity:{id:\"minecraft:sulfur_cube\"}}}"
+                  }
+                }
+              },
+              "modifier": {
+                "type": "minecraft:set_components",
+                "components": {
+                  "minecraft:custom_data": {
+                    "mobnet": {
+                      "spawner": "minecraft:sulfur_cube"
+                    }
+                  },
+                  "minecraft:item_name": [
+                    "",
+                    {
+                      "translate": "entity.minecraft.sulfur_cube"
+                    },
+                    " Spawner"
+                  ],
+                  "minecraft:lore": [
+                    {
+                      "text": "Place it to get a working spawner",
+                      "italic": false,
+                      "color": "gray"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "minecraft:spawner",
+              "condition": {
+                "type": "minecraft:location_check",
+                "predicate": {
+                  "block": {
+                    "blocks": "minecraft:spawner",
+                    "nbt": "{SpawnData:{entity:{id:\"minecraft:tadpole\"}}}"
+                  }
+                }
+              },
+              "modifier": {
+                "type": "minecraft:set_components",
+                "components": {
+                  "minecraft:custom_data": {
+                    "mobnet": {
+                      "spawner": "minecraft:tadpole"
+                    }
+                  },
+                  "minecraft:item_name": [
+                    "",
+                    {
+                      "translate": "entity.minecraft.tadpole"
+                    },
+                    " Spawner"
+                  ],
+                  "minecraft:lore": [
+                    {
+                      "text": "Place it to get a working spawner",
+                      "italic": false,
+                      "color": "gray"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "minecraft:spawner",
+              "condition": {
+                "type": "minecraft:location_check",
+                "predicate": {
+                  "block": {
+                    "blocks": "minecraft:spawner",
+                    "nbt": "{SpawnData:{entity:{id:\"minecraft:trader_llama\"}}}"
+                  }
+                }
+              },
+              "modifier": {
+                "type": "minecraft:set_components",
+                "components": {
+                  "minecraft:custom_data": {
+                    "mobnet": {
+                      "spawner": "minecraft:trader_llama"
+                    }
+                  },
+                  "minecraft:item_name": [
+                    "",
+                    {
+                      "translate": "entity.minecraft.trader_llama"
+                    },
+                    " Spawner"
+                  ],
+                  "minecraft:lore": [
+                    {
+                      "text": "Place it to get a working spawner",
+                      "italic": false,
+                      "color": "gray"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "minecraft:spawner",
+              "condition": {
+                "type": "minecraft:location_check",
+                "predicate": {
+                  "block": {
+                    "blocks": "minecraft:spawner",
+                    "nbt": "{SpawnData:{entity:{id:\"minecraft:tropical_fish\"}}}"
+                  }
+                }
+              },
+              "modifier": {
+                "type": "minecraft:set_components",
+                "components": {
+                  "minecraft:custom_data": {
+                    "mobnet": {
+                      "spawner": "minecraft:tropical_fish"
+                    }
+                  },
+                  "minecraft:item_name": [
+                    "",
+                    {
+                      "translate": "entity.minecraft.tropical_fish"
+                    },
+                    " Spawner"
+                  ],
+                  "minecraft:lore": [
+                    {
+                      "text": "Place it to get a working spawner",
+                      "italic": false,
+                      "color": "gray"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "minecraft:spawner",
+              "condition": {
+                "type": "minecraft:location_check",
+                "predicate": {
+                  "block": {
+                    "blocks": "minecraft:spawner",
+                    "nbt": "{SpawnData:{entity:{id:\"minecraft:turtle\"}}}"
+                  }
+                }
+              },
+              "modifier": {
+                "type": "minecraft:set_components",
+                "components": {
+                  "minecraft:custom_data": {
+                    "mobnet": {
+                      "spawner": "minecraft:turtle"
+                    }
+                  },
+                  "minecraft:item_name": [
+                    "",
+                    {
+                      "translate": "entity.minecraft.turtle"
+                    },
+                    " Spawner"
+                  ],
+                  "minecraft:lore": [
+                    {
+                      "text": "Place it to get a working spawner",
+                      "italic": false,
+                      "color": "gray"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "minecraft:spawner",
+              "condition": {
+                "type": "minecraft:location_check",
+                "predicate": {
+                  "block": {
+                    "blocks": "minecraft:spawner",
+                    "nbt": "{SpawnData:{entity:{id:\"minecraft:vex\"}}}"
+                  }
+                }
+              },
+              "modifier": {
+                "type": "minecraft:set_components",
+                "components": {
+                  "minecraft:custom_data": {
+                    "mobnet": {
+                      "spawner": "minecraft:vex"
+                    }
+                  },
+                  "minecraft:item_name": [
+                    "",
+                    {
+                      "translate": "entity.minecraft.vex"
+                    },
+                    " Spawner"
+                  ],
+                  "minecraft:lore": [
+                    {
+                      "text": "Place it to get a working spawner",
+                      "italic": false,
+                      "color": "gray"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "minecraft:spawner",
+              "condition": {
+                "type": "minecraft:location_check",
+                "predicate": {
+                  "block": {
+                    "blocks": "minecraft:spawner",
+                    "nbt": "{SpawnData:{entity:{id:\"minecraft:villager\"}}}"
+                  }
+                }
+              },
+              "modifier": {
+                "type": "minecraft:set_components",
+                "components": {
+                  "minecraft:custom_data": {
+                    "mobnet": {
+                      "spawner": "minecraft:villager"
+                    }
+                  },
+                  "minecraft:item_name": [
+                    "",
+                    {
+                      "translate": "entity.minecraft.villager"
+                    },
+                    " Spawner"
+                  ],
+                  "minecraft:lore": [
+                    {
+                      "text": "Place it to get a working spawner",
+                      "italic": false,
+                      "color": "gray"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "minecraft:spawner",
+              "condition": {
+                "type": "minecraft:location_check",
+                "predicate": {
+                  "block": {
+                    "blocks": "minecraft:spawner",
+                    "nbt": "{SpawnData:{entity:{id:\"minecraft:vindicator\"}}}"
+                  }
+                }
+              },
+              "modifier": {
+                "type": "minecraft:set_components",
+                "components": {
+                  "minecraft:custom_data": {
+                    "mobnet": {
+                      "spawner": "minecraft:vindicator"
+                    }
+                  },
+                  "minecraft:item_name": [
+                    "",
+                    {
+                      "translate": "entity.minecraft.vindicator"
+                    },
+                    " Spawner"
+                  ],
+                  "minecraft:lore": [
+                    {
+                      "text": "Place it to get a working spawner",
+                      "italic": false,
+                      "color": "gray"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "minecraft:spawner",
+              "condition": {
+                "type": "minecraft:location_check",
+                "predicate": {
+                  "block": {
+                    "blocks": "minecraft:spawner",
+                    "nbt": "{SpawnData:{entity:{id:\"minecraft:wandering_trader\"}}}"
+                  }
+                }
+              },
+              "modifier": {
+                "type": "minecraft:set_components",
+                "components": {
+                  "minecraft:custom_data": {
+                    "mobnet": {
+                      "spawner": "minecraft:wandering_trader"
+                    }
+                  },
+                  "minecraft:item_name": [
+                    "",
+                    {
+                      "translate": "entity.minecraft.wandering_trader"
+                    },
+                    " Spawner"
+                  ],
+                  "minecraft:lore": [
+                    {
+                      "text": "Place it to get a working spawner",
+                      "italic": false,
+                      "color": "gray"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "minecraft:spawner",
+              "condition": {
+                "type": "minecraft:location_check",
+                "predicate": {
+                  "block": {
+                    "blocks": "minecraft:spawner",
+                    "nbt": "{SpawnData:{entity:{id:\"minecraft:warden\"}}}"
+                  }
+                }
+              },
+              "modifier": {
+                "type": "minecraft:set_components",
+                "components": {
+                  "minecraft:custom_data": {
+                    "mobnet": {
+                      "spawner": "minecraft:warden"
+                    }
+                  },
+                  "minecraft:item_name": [
+                    "",
+                    {
+                      "translate": "entity.minecraft.warden"
+                    },
+                    " Spawner"
+                  ],
+                  "minecraft:lore": [
+                    {
+                      "text": "Place it to get a working spawner",
+                      "italic": false,
+                      "color": "gray"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "minecraft:spawner",
+              "condition": {
+                "type": "minecraft:location_check",
+                "predicate": {
+                  "block": {
+                    "blocks": "minecraft:spawner",
+                    "nbt": "{SpawnData:{entity:{id:\"minecraft:witch\"}}}"
+                  }
+                }
+              },
+              "modifier": {
+                "type": "minecraft:set_components",
+                "components": {
+                  "minecraft:custom_data": {
+                    "mobnet": {
+                      "spawner": "minecraft:witch"
+                    }
+                  },
+                  "minecraft:item_name": [
+                    "",
+                    {
+                      "translate": "entity.minecraft.witch"
+                    },
+                    " Spawner"
+                  ],
+                  "minecraft:lore": [
+                    {
+                      "text": "Place it to get a working spawner",
+                      "italic": false,
+                      "color": "gray"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "minecraft:spawner",
+              "condition": {
+                "type": "minecraft:location_check",
+                "predicate": {
+                  "block": {
+                    "blocks": "minecraft:spawner",
+                    "nbt": "{SpawnData:{entity:{id:\"minecraft:wither_skeleton\"}}}"
+                  }
+                }
+              },
+              "modifier": {
+                "type": "minecraft:set_components",
+                "components": {
+                  "minecraft:custom_data": {
+                    "mobnet": {
+                      "spawner": "minecraft:wither_skeleton"
+                    }
+                  },
+                  "minecraft:item_name": [
+                    "",
+                    {
+                      "translate": "entity.minecraft.wither_skeleton"
+                    },
+                    " Spawner"
+                  ],
+                  "minecraft:lore": [
+                    {
+                      "text": "Place it to get a working spawner",
+                      "italic": false,
+                      "color": "gray"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "minecraft:spawner",
+              "condition": {
+                "type": "minecraft:location_check",
+                "predicate": {
+                  "block": {
+                    "blocks": "minecraft:spawner",
+                    "nbt": "{SpawnData:{entity:{id:\"minecraft:wither\"}}}"
+                  }
+                }
+              },
+              "modifier": {
+                "type": "minecraft:set_components",
+                "components": {
+                  "minecraft:custom_data": {
+                    "mobnet": {
+                      "spawner": "minecraft:wither"
+                    }
+                  },
+                  "minecraft:item_name": [
+                    "",
+                    {
+                      "translate": "entity.minecraft.wither"
+                    },
+                    " Spawner"
+                  ],
+                  "minecraft:lore": [
+                    {
+                      "text": "Place it to get a working spawner",
+                      "italic": false,
+                      "color": "gray"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "minecraft:spawner",
+              "condition": {
+                "type": "minecraft:location_check",
+                "predicate": {
+                  "block": {
+                    "blocks": "minecraft:spawner",
+                    "nbt": "{SpawnData:{entity:{id:\"minecraft:wolf\"}}}"
+                  }
+                }
+              },
+              "modifier": {
+                "type": "minecraft:set_components",
+                "components": {
+                  "minecraft:custom_data": {
+                    "mobnet": {
+                      "spawner": "minecraft:wolf"
+                    }
+                  },
+                  "minecraft:item_name": [
+                    "",
+                    {
+                      "translate": "entity.minecraft.wolf"
+                    },
+                    " Spawner"
+                  ],
+                  "minecraft:lore": [
+                    {
+                      "text": "Place it to get a working spawner",
+                      "italic": false,
+                      "color": "gray"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "minecraft:spawner",
+              "condition": {
+                "type": "minecraft:location_check",
+                "predicate": {
+                  "block": {
+                    "blocks": "minecraft:spawner",
+                    "nbt": "{SpawnData:{entity:{id:\"minecraft:zoglin\"}}}"
+                  }
+                }
+              },
+              "modifier": {
+                "type": "minecraft:set_components",
+                "components": {
+                  "minecraft:custom_data": {
+                    "mobnet": {
+                      "spawner": "minecraft:zoglin"
+                    }
+                  },
+                  "minecraft:item_name": [
+                    "",
+                    {
+                      "translate": "entity.minecraft.zoglin"
+                    },
+                    " Spawner"
+                  ],
+                  "minecraft:lore": [
+                    {
+                      "text": "Place it to get a working spawner",
+                      "italic": false,
+                      "color": "gray"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "minecraft:spawner",
+              "condition": {
+                "type": "minecraft:location_check",
+                "predicate": {
+                  "block": {
+                    "blocks": "minecraft:spawner",
+                    "nbt": "{SpawnData:{entity:{id:\"minecraft:zombie_horse\"}}}"
+                  }
+                }
+              },
+              "modifier": {
+                "type": "minecraft:set_components",
+                "components": {
+                  "minecraft:custom_data": {
+                    "mobnet": {
+                      "spawner": "minecraft:zombie_horse"
+                    }
+                  },
+                  "minecraft:item_name": [
+                    "",
+                    {
+                      "translate": "entity.minecraft.zombie_horse"
+                    },
+                    " Spawner"
+                  ],
+                  "minecraft:lore": [
+                    {
+                      "text": "Place it to get a working spawner",
+                      "italic": false,
+                      "color": "gray"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "minecraft:spawner",
+              "condition": {
+                "type": "minecraft:location_check",
+                "predicate": {
+                  "block": {
+                    "blocks": "minecraft:spawner",
+                    "nbt": "{SpawnData:{entity:{id:\"minecraft:zombie_nautilus\"}}}"
+                  }
+                }
+              },
+              "modifier": {
+                "type": "minecraft:set_components",
+                "components": {
+                  "minecraft:custom_data": {
+                    "mobnet": {
+                      "spawner": "minecraft:zombie_nautilus"
+                    }
+                  },
+                  "minecraft:item_name": [
+                    "",
+                    {
+                      "translate": "entity.minecraft.zombie_nautilus"
+                    },
+                    " Spawner"
+                  ],
+                  "minecraft:lore": [
+                    {
+                      "text": "Place it to get a working spawner",
+                      "italic": false,
+                      "color": "gray"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "minecraft:spawner",
+              "condition": {
+                "type": "minecraft:location_check",
+                "predicate": {
+                  "block": {
+                    "blocks": "minecraft:spawner",
+                    "nbt": "{SpawnData:{entity:{id:\"minecraft:zombie\"}}}"
+                  }
+                }
+              },
+              "modifier": {
+                "type": "minecraft:set_components",
+                "components": {
+                  "minecraft:custom_data": {
+                    "mobnet": {
+                      "spawner": "minecraft:zombie"
+                    }
+                  },
+                  "minecraft:item_name": [
+                    "",
+                    {
+                      "translate": "entity.minecraft.zombie"
+                    },
+                    " Spawner"
+                  ],
+                  "minecraft:lore": [
+                    {
+                      "text": "Place it to get a working spawner",
+                      "italic": false,
+                      "color": "gray"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "minecraft:spawner",
+              "condition": {
+                "type": "minecraft:location_check",
+                "predicate": {
+                  "block": {
+                    "blocks": "minecraft:spawner",
+                    "nbt": "{SpawnData:{entity:{id:\"minecraft:zombie_villager\"}}}"
+                  }
+                }
+              },
+              "modifier": {
+                "type": "minecraft:set_components",
+                "components": {
+                  "minecraft:custom_data": {
+                    "mobnet": {
+                      "spawner": "minecraft:zombie_villager"
+                    }
+                  },
+                  "minecraft:item_name": [
+                    "",
+                    {
+                      "translate": "entity.minecraft.zombie_villager"
+                    },
+                    " Spawner"
+                  ],
+                  "minecraft:lore": [
+                    {
+                      "text": "Place it to get a working spawner",
+                      "italic": false,
+                      "color": "gray"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "minecraft:spawner",
+              "condition": {
+                "type": "minecraft:location_check",
+                "predicate": {
+                  "block": {
+                    "blocks": "minecraft:spawner",
+                    "nbt": "{SpawnData:{entity:{id:\"minecraft:zombified_piglin\"}}}"
+                  }
+                }
+              },
+              "modifier": {
+                "type": "minecraft:set_components",
+                "components": {
+                  "minecraft:custom_data": {
+                    "mobnet": {
+                      "spawner": "minecraft:zombified_piglin"
+                    }
+                  },
+                  "minecraft:item_name": [
+                    "",
+                    {
+                      "translate": "entity.minecraft.zombified_piglin"
+                    },
+                    " Spawner"
+                  ],
+                  "minecraft:lore": [
+                    {
+                      "text": "Place it to get a working spawner",
+                      "italic": false,
+                      "color": "gray"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "minecraft:spawner"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "random_sequence": "minecraft:blocks/spawner"
+}

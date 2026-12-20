@@ -10,3 +10,7 @@ scoreboard players set #creeper_near mobnet.tmp 0
 execute as @a at @s if entity @e[type=minecraft:creeper,distance=..16] run scoreboard players set #creeper_near mobnet.tmp 1
 execute if score #creeper_near mobnet.tmp matches 1 unless score #griefing mobnet.tmp matches 0 run function mobnet:griefing/off
 execute if score #creeper_near mobnet.tmp matches 0 unless score #griefing mobnet.tmp matches 1 run function mobnet:griefing/on
+function mobnet:harvest/tick
+function mobnet:xpbottle/tick
+scoreboard players add #restock mobnet.tmp 1
+execute if score #restock mobnet.tmp matches 6000.. run function mobnet:villager/restock
