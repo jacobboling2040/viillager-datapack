@@ -2,6 +2,10 @@ scoreboard players remove @a[scores={mobnet.cooldown=1..}] mobnet.cooldown 1
 execute as @a[scores={mobnet.use=1..}] at @s run function mobnet:used
 execute as @a[scores={mobnet.death=1..}] at @s run function mobnet:grave/died
 execute as @e[type=interaction,tag=mobnet.grave] if data entity @s attack at @s run function mobnet:grave/hit
+# once a second, remember where each player last stood safely (for graves after a void death)
+scoreboard players add #safe mobnet.tmp 1
+execute if score #safe mobnet.tmp matches 20.. as @a[gamemode=!spectator,predicate=mobnet:on_ground] at @s run function mobnet:grave/spot/track
+execute if score #safe mobnet.tmp matches 20.. run scoreboard players set #safe mobnet.tmp 0
 scoreboard players enable @a mobnet.graves
 execute as @a[scores={mobnet.graves=1..}] run function mobnet:grave/locate
 # creepers: mob_griefing stays on for villagers, but goes off while a creeper is near a player,

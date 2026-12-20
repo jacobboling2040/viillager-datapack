@@ -1,0 +1,14 @@
+{
+  "values": [
+    "minecraft:lava",
+    "minecraft:water",
+    "minecraft:bubble_column",
+    "minecraft:magma_block",
+    "minecraft:powder_snow",
+    "minecraft:cactus",
+    "minecraft:sweet_berry_bush",
+    "minecraft:campfire",
+    "minecraft:soul_campfire",
+    "#minecraft:fire"
+  ]
+}

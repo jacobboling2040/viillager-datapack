@@ -10,3 +10,8 @@ execute in minecraft:the_nether run gamerule keep_inventory true
 execute in minecraft:the_end run gamerule keep_inventory true
 scoreboard objectives add mobnet.graves trigger "Find your graves"
 scoreboard objectives add mobnet.xpcd dummy
+scoreboard objectives add mobnet.sx dummy
+scoreboard objectives add mobnet.sy dummy
+scoreboard objectives add mobnet.sz dummy
+scoreboard objectives add mobnet.sd dummy
+scoreboard objectives add mobnet.sok dummy

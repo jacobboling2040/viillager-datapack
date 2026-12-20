@@ -30,10 +30,10 @@ execute store result score #e mobnet.tmp run data get storage mobnet:tmp g.point
 scoreboard players operation #n mobnet.tmp += #e mobnet.tmp
 execute if score #n mobnet.tmp matches 0 run return 0
 
-# fell out of the world: put the grave at the top of the column (or the floor of the world)
+# fell out of the world?
 execute store result score #y mobnet.tmp run data get entity @s Pos[1]
 scoreboard players set #void mobnet.tmp 0
 execute if dimension minecraft:overworld if score #y mobnet.tmp matches ..-65 run scoreboard players set #void mobnet.tmp 1
 execute unless dimension minecraft:overworld if score #y mobnet.tmp matches ..-1 run scoreboard players set #void mobnet.tmp 1
-execute if score #void mobnet.tmp matches 1 positioned over world_surface align xyz positioned ~0.5 ~ ~0.5 run return run function mobnet:grave/make
-execute align xyz positioned ~0.5 ~ ~0.5 run function mobnet:grave/make
+# out of lava and the void, onto the closest block a grave can stand on (see grave/place)
+execute align xyz positioned ~0.5 ~ ~0.5 run function mobnet:grave/place

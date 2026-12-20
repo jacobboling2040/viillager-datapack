@@ -38,4 +38,8 @@ data modify storage mobnet:graves list[-1].x set from storage mobnet:tmp g.x
 data modify storage mobnet:graves list[-1].y set from storage mobnet:tmp g.y
 data modify storage mobnet:graves list[-1].z set from storage mobnet:tmp g.z
 
+# a full copy that stays until the owner gets everything back (see grave/recover)
+data modify storage mobnet:backup graves append from storage mobnet:tmp g
+
 function mobnet:grave/tell with storage mobnet:tmp g
+return 1
