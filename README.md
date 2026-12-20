@@ -90,7 +90,9 @@ turned to face the way you were looking.
   the bottom of the world if the column is empty.
 
 The pack turns on the `keep_inventory` game rule so vanilla doesn't drop your items first.
-If you remove the pack, run `/gamerule keep_inventory false`.
+It sets it in the overworld, the Nether and the End, because Paper servers keep a separate
+copy of each game rule per dimension. If you remove the pack, run `/gamerule keep_inventory false`
+in each dimension (e.g. `/execute in minecraft:the_nether run gamerule keep_inventory false`).
 
 ## Farming and other time savers
 
