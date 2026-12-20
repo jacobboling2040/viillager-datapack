@@ -1,0 +1,48 @@
+{
+  "type": "minecraft:command",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:debug_stick",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:custom_data": {
+                  "mobnet": {
+                    "upgrade": true
+                  }
+                },
+                "minecraft:item_model": "mobnet:unbreakable_upgrade",
+                "minecraft:item_name": "Unbreakable Upgrade",
+                "minecraft:lore": [
+                  {
+                    "text": "Smithing table: put this in the template slot",
+                    "color": "gray",
+                    "italic": false
+                  },
+                  {
+                    "text": "and any item with durability next to it.",
+                    "color": "gray",
+                    "italic": false
+                  },
+                  {
+                    "text": "Wasted on items that are already unbreakable.",
+                    "color": "dark_gray",
+                    "italic": false
+                  }
+                ],
+                "minecraft:rarity": "epic",
+                "minecraft:enchantment_glint_override": true,
+                "minecraft:max_stack_size": 64
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

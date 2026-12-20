@@ -3,11 +3,34 @@
     "has_string": {
       "trigger": "minecraft:inventory_changed",
       "conditions": {
-        "items": [{ "items": "minecraft:string" }]
+        "items": [
+          {
+            "items": "minecraft:string"
+          }
+        ]
+      }
+    },
+    "has_netherite": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:netherite_ingot"
+          }
+        ]
       }
     }
   },
   "rewards": {
-    "recipes": ["mobnet:mob_net"]
-  }
+    "recipes": [
+      "mobnet:mob_net",
+      "mobnet:unbreakable_upgrade"
+    ]
+  },
+  "requirements": [
+    [
+      "has_string",
+      "has_netherite"
+    ]
+  ]
 }
