@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:smithing_transform",
+  "template": "minecraft:debug_stick",
+  "base": "minecraft:iron_spear",
+  "result": {
+    "id": "minecraft:iron_spear",
+    "components": {
+      "minecraft:unbreakable": {}
+    }
+  }
+}

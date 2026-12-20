@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:smithing_transform",
+  "template": "minecraft:debug_stick",
+  "base": "minecraft:iron_helmet",
+  "result": {
+    "id": "minecraft:iron_helmet",
+    "components": {
+      "minecraft:unbreakable": {}
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:smithing_transform",
+  "template": "minecraft:debug_stick",
+  "base": "minecraft:stone_axe",
+  "result": {
+    "id": "minecraft:stone_axe",
+    "components": {
+      "minecraft:unbreakable": {}
+    }
+  }
+}

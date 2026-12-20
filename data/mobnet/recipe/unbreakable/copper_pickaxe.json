@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:smithing_transform",
+  "template": "minecraft:debug_stick",
+  "base": "minecraft:copper_pickaxe",
+  "result": {
+    "id": "minecraft:copper_pickaxe",
+    "components": {
+      "minecraft:unbreakable": {}
+    }
+  }
+}

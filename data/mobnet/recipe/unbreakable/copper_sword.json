@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:smithing_transform",
+  "template": "minecraft:debug_stick",
+  "base": "minecraft:copper_sword",
+  "result": {
+    "id": "minecraft:copper_sword",
+    "components": {
+      "minecraft:unbreakable": {}
+    }
+  }
+}

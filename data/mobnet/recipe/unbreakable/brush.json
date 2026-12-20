@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:smithing_transform",
+  "template": "minecraft:debug_stick",
+  "base": "minecraft:brush",
+  "result": {
+    "id": "minecraft:brush",
+    "components": {
+      "minecraft:unbreakable": {}
+    }
+  }
+}

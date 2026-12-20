@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:smithing_transform",
+  "template": "minecraft:debug_stick",
+  "base": "minecraft:elytra",
+  "result": {
+    "id": "minecraft:elytra",
+    "components": {
+      "minecraft:unbreakable": {}
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:smithing_transform",
+  "template": "minecraft:debug_stick",
+  "base": "minecraft:golden_chestplate",
+  "result": {
+    "id": "minecraft:golden_chestplate",
+    "components": {
+      "minecraft:unbreakable": {}
+    }
+  }
+}

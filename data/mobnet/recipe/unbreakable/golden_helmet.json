@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:smithing_transform",
+  "template": "minecraft:debug_stick",
+  "base": "minecraft:golden_helmet",
+  "result": {
+    "id": "minecraft:golden_helmet",
+    "components": {
+      "minecraft:unbreakable": {}
+    }
+  }
+}

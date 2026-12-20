@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:smithing_transform",
+  "template": "minecraft:debug_stick",
+  "base": "minecraft:turtle_helmet",
+  "result": {
+    "id": "minecraft:turtle_helmet",
+    "components": {
+      "minecraft:unbreakable": {}
+    }
+  }
+}

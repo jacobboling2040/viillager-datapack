@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:smithing_transform",
+  "template": "minecraft:debug_stick",
+  "base": "minecraft:iron_shovel",
+  "result": {
+    "id": "minecraft:iron_shovel",
+    "components": {
+      "minecraft:unbreakable": {}
+    }
+  }
+}

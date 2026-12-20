@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:smithing_transform",
+  "template": "minecraft:debug_stick",
+  "base": "minecraft:stone_hoe",
+  "result": {
+    "id": "minecraft:stone_hoe",
+    "components": {
+      "minecraft:unbreakable": {}
+    }
+  }
+}

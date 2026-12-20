@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:smithing_transform",
+  "template": "minecraft:debug_stick",
+  "base": "minecraft:stone_spear",
+  "result": {
+    "id": "minecraft:stone_spear",
+    "components": {
+      "minecraft:unbreakable": {}
+    }
+  }
+}

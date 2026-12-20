@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:smithing_transform",
+  "template": "minecraft:debug_stick",
+  "base": "minecraft:mace",
+  "result": {
+    "id": "minecraft:mace",
+    "components": {
+      "minecraft:unbreakable": {}
+    }
+  }
+}

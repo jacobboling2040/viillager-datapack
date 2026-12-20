@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:smithing_transform",
+  "template": "minecraft:debug_stick",
+  "base": "minecraft:fishing_rod",
+  "result": {
+    "id": "minecraft:fishing_rod",
+    "components": {
+      "minecraft:unbreakable": {}
+    }
+  }
+}

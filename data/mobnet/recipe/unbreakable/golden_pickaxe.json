@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:smithing_transform",
+  "template": "minecraft:debug_stick",
+  "base": "minecraft:golden_pickaxe",
+  "result": {
+    "id": "minecraft:golden_pickaxe",
+    "components": {
+      "minecraft:unbreakable": {}
+    }
+  }
+}

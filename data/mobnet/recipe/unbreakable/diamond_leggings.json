@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:smithing_transform",
+  "template": "minecraft:debug_stick",
+  "base": "minecraft:diamond_leggings",
+  "result": {
+    "id": "minecraft:diamond_leggings",
+    "components": {
+      "minecraft:unbreakable": {}
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:smithing_transform",
+  "template": "minecraft:debug_stick",
+  "base": "minecraft:shears",
+  "result": {
+    "id": "minecraft:shears",
+    "components": {
+      "minecraft:unbreakable": {}
+    }
+  }
+}

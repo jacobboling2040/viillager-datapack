@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:smithing_transform",
+  "template": "minecraft:debug_stick",
+  "base": "minecraft:netherite_boots",
+  "result": {
+    "id": "minecraft:netherite_boots",
+    "components": {
+      "minecraft:unbreakable": {}
+    }
+  }
+}

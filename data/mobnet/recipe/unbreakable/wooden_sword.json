@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:smithing_transform",
+  "template": "minecraft:debug_stick",
+  "base": "minecraft:wooden_sword",
+  "result": {
+    "id": "minecraft:wooden_sword",
+    "components": {
+      "minecraft:unbreakable": {}
+    }
+  }
+}

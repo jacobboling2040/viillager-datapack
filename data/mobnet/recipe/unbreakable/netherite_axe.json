@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:smithing_transform",
+  "template": "minecraft:debug_stick",
+  "base": "minecraft:netherite_axe",
+  "result": {
+    "id": "minecraft:netherite_axe",
+    "components": {
+      "minecraft:unbreakable": {}
+    }
+  }
+}

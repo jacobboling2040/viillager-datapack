@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:smithing_transform",
+  "template": "minecraft:debug_stick",
+  "base": "minecraft:iron_boots",
+  "result": {
+    "id": "minecraft:iron_boots",
+    "components": {
+      "minecraft:unbreakable": {}
+    }
+  }
+}

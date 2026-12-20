@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:smithing_transform",
+  "template": "minecraft:debug_stick",
+  "base": "minecraft:trident",
+  "result": {
+    "id": "minecraft:trident",
+    "components": {
+      "minecraft:unbreakable": {}
+    }
+  }
+}
