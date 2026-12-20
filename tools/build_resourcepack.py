@@ -110,6 +110,40 @@ def draw(full: bool, mob: str | None = None) -> Image.Image:
     return img
 
 
+UPGRADE = [
+    "................",
+    "...DDDDDDDDDD...",
+    "..DLLLLLLLLLMD..",
+    "..DLMMMMMMMMSD..",
+    "..DLMMMggMMMSD..",
+    "..DLMMgGEgMMSD..",
+    "..DLMgGeEegMSD..",
+    "..DLgGGeeeGgSD..",
+    "..DLMgGGeGgMSD..",
+    "..DLMMgGGgMMSD..",
+    "..DLMMMggMMMSD..",
+    "..DLMMMMMMMMSD..",
+    "..DMSMSSSSMSSD..",
+    "...DSSDDDDSSD...",
+    "....DD....DD....",
+    "................",
+]
+# Netherite plate (cool dark greys) with an emerald set in it.
+UPGRADE_COLOURS = {
+    "D": "#1b1718", "L": "#5c5254", "M": "#3e3637", "S": "#2b2526",
+    "g": "#00631c", "G": "#17dd62", "e": "#82f6ad", "E": "#e6fff0",
+}
+
+
+def draw_upgrade() -> Image.Image:
+    img = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
+    for y, row in enumerate(UPGRADE):
+        for x, ch in enumerate(row):
+            if ch != ".":
+                img.putpixel((x, y), rgb(UPGRADE_COLOURS[ch]) + (255,))
+    return img
+
+
 def write_json(path, data):
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(data, indent=2) + "\n")
@@ -152,6 +186,13 @@ def main():
         ],
         "fallback": {"type": "minecraft:model", "model": "mobnet:item/net_full"},
     }})
+
+    draw_upgrade().save(tex / "unbreakable_upgrade.png")
+    write_json(assets / "models/item/unbreakable_upgrade.json",
+               {"parent": "minecraft:item/generated", "textures": {"layer0": "mobnet:item/unbreakable_upgrade"}})
+    write_json(assets / "items/unbreakable_upgrade.json",
+               {"model": {"type": "minecraft:model", "model": "mobnet:item/unbreakable_upgrade"}})
+    sprites.insert(2, ("upgrade", draw_upgrade()))
 
     if preview_dir:
         contact_sheet(sprites).save(preview_dir / "contact_sheet.png")
