@@ -1,6 +1,6 @@
 <img src="assets/icon.svg" width="64" height="64" alt="">
 
-# Mob Net + Unbreakable Upgrade (Java Edition 26.3 datapack)
+# Mob Net, Unbreakable Upgrade and Gravestones (Java Edition 26.3 datapack)
 
 Catch a mob with a net, carry it in your inventory, and let it out somewhere else.
 Villagers keep their profession, level, trades and XP. Pets keep their owner.
@@ -69,6 +69,25 @@ already unbreakable (or a Mob Net) apart, so don't waste an upgrade on one.
 To cover items added by a future update, rerun `tools/build_upgrade_recipes.py`
 (instructions are at the top of the file).
 
+## Gravestones
+
+When you die, nothing drops. Your whole inventory, your armor, your offhand item and all
+of your XP go into a gravestone where you died, with your name over it.
+
+- You respawn holding a **Grave Compass** that points to the grave, and chat tells you its
+  coordinates. Type `/trigger mobnet.graves` any time to list where all your graves are.
+- **Punch the grave** to get everything back. Items return to the same slots and your armor
+  goes back on. If a slot is already taken, that item drops at your feet. The compass
+  disappears when you collect the grave.
+- Only the player who died can open their grave. Graves never despawn, and explosions,
+  lava and mobs can't destroy them.
+- Items with Curse of Vanishing are destroyed, as in vanilla.
+- If you die in the void, the grave is placed on the highest block of that column, or at
+  the bottom of the world if the column is empty.
+
+The pack turns on the `keep_inventory` game rule so vanilla doesn't drop your items first.
+If you remove the pack, run `/gamerule keep_inventory false`.
+
 ## Cannot be caught
 
 Players, armor stands, mannequins, the Ender Dragon, the Wither, the Warden,
@@ -89,6 +108,11 @@ Only living entities can be caught: no boats, minecarts or item frames.
   the resource pack's `items/net_full.json` picks the sprite from it, with a generic
   critter as fallback.
 - Leads attached to a caught mob are lost.
+- Gravestones: a `deathCount` score spots the death on the same tick. With `keep_inventory`
+  on, the dead player still holds everything, so `Inventory`, `equipment` and XP are copied
+  into a marker entity and the player is cleared. The grave is built from block displays,
+  and an interaction entity records the punch; `execute on attacker` finds the player.
+  Items go back through a temporary item display with `item replace ... from entity`.
 
 ## Editing the sprites
 
