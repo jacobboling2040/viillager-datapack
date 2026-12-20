@@ -4,3 +4,9 @@ execute as @a[scores={mobnet.death=1..}] at @s run function mobnet:grave/died
 execute as @e[type=interaction,tag=mobnet.grave] if data entity @s attack at @s run function mobnet:grave/hit
 scoreboard players enable @a mobnet.graves
 execute as @a[scores={mobnet.graves=1..}] run function mobnet:grave/locate
+# creepers: mob_griefing stays on for villagers, but goes off while a creeper is near a player,
+# the only time one can explode, so its blast spares blocks (see README)
+scoreboard players set #creeper_near mobnet.tmp 0
+execute as @a at @s if entity @e[type=minecraft:creeper,distance=..16] run scoreboard players set #creeper_near mobnet.tmp 1
+execute if score #creeper_near mobnet.tmp matches 1 unless score #griefing mobnet.tmp matches 0 run function mobnet:griefing/off
+execute if score #creeper_near mobnet.tmp matches 0 unless score #griefing mobnet.tmp matches 1 run function mobnet:griefing/on

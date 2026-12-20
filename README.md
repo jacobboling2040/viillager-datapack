@@ -1,6 +1,6 @@
 <img src="assets/icon.svg" width="64" height="64" alt="">
 
-# Mob Net, Unbreakable Upgrade and Gravestones (Java Edition 26.3 datapack)
+# Mob Net, Unbreakable Upgrade, Gravestones and No Mob Griefing (Java Edition 26.3 datapack)
 
 Catch a mob with a net, carry it in your inventory, and let it out somewhere else.
 Villagers keep their profession, level, trades and XP. Pets keep their owner.
@@ -76,6 +76,8 @@ of your XP go into a gravestone where you died, with your name over it. The grav
 a 3D model from the resource pack: a mossy base and a headstone with a carved cross,
 turned to face the way you were looking.
 
+![Gravestone model and its three textures](docs/gravestone.png)
+
 - You respawn holding a **Grave Compass** that points to the grave, and chat tells you its
   coordinates. Type `/trigger mobnet.graves` any time to list where all your graves are.
 - **Punch the grave** to get everything back. Items return to the same slots and your armor
@@ -89,6 +91,22 @@ turned to face the way you were looking.
 
 The pack turns on the `keep_inventory` game rule so vanilla doesn't drop your items first.
 If you remove the pack, run `/gamerule keep_inventory false`.
+
+## Creepers and endermen
+
+Mob griefing stays on, so villagers still harvest and plant crops. But:
+
+- **Creeper explosions don't break blocks.** They still hurt you as normal: walls,
+  armor and Blast Protection work as in vanilla. While any creeper is within 16 blocks
+  of a player, the pack turns `mob_griefing` off, and turns it back on when none are.
+  A creeper only explodes near a player, so its blast never breaks blocks. While it's
+  off, other mobs can't grief either: villagers briefly stop farming and zombies can't
+  break doors.
+- **Endermen can't pick up blocks** (grass, dirt, sand, flowers, pumpkins and the rest).
+  The pack empties the `minecraft:enderman_holdable` block tag.
+
+The pack controls the `mob_griefing` game rule, so don't set it by hand while it's
+installed.
 
 ## Cannot be caught
 

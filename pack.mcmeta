@@ -1,6 +1,6 @@
 {
   "pack": {
-    "description": "Mob Net, Unbreakable Upgrade and Gravestones",
+    "description": "Mob Net, Unbreakable Upgrade, Gravestones, no creeper or enderman griefing",
     "min_format": [121, 0],
     "max_format": [121, 0]
   }
