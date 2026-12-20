@@ -144,6 +144,42 @@ def draw_upgrade() -> Image.Image:
     return img
 
 
+LEDGER = [
+    "................",
+    "...KKKKKKKKKK...",
+    "..KbbbbbbbbbbK..",
+    "..KbBBBBBBBBdKK.",
+    "..KbBBBggBBBdKPK",
+    "..KbBBgGEgBBdKPK",
+    "..KbBgGeEEgBdKPK",
+    "..KbBgGeeEgBdKPK",
+    "..KbBBgGGgBBdKPK",
+    "..KbBBBggBBBdKPK",
+    "..KbBBBBBBBBdKPK",
+    "..KbBBBBBBBBdKPK",
+    "..KbBBBBBRBBdKPK",
+    "..KddddddRdddKpK",
+    "...KKKKKKRKKKKK.",
+    ".........r......",
+]
+# Brown leather ledger with an emerald set in the cover, pages on the right, red ribbon.
+LEDGER_COLOURS = {
+    "K": "#2a1a10", "b": "#a8743f", "B": "#7f512a", "d": "#5a371c",
+    "P": "#efe6cf", "p": "#c4b591", "R": "#c0303a", "r": "#7d1a22",
+    "g": "#00631c", "G": "#17dd62", "e": "#82f6ad", "E": "#e6fff0",
+}
+
+
+def draw_pattern(rows, colours) -> Image.Image:
+    img = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
+    for y, row in enumerate(rows):
+        assert len(row) == 16, row
+        for x, ch in enumerate(row):
+            if ch != ".":
+                img.putpixel((x, y), rgb(colours[ch]) + (255,))
+    return img
+
+
 def write_json(path, data):
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(data, indent=2) + "\n")
@@ -193,6 +229,14 @@ def main():
     write_json(assets / "items/unbreakable_upgrade.json",
                {"model": {"type": "minecraft:model", "model": "mobnet:item/unbreakable_upgrade"}})
     sprites.insert(2, ("upgrade", draw_upgrade()))
+
+    ledger = draw_pattern(LEDGER, LEDGER_COLOURS)
+    ledger.save(tex / "trade_ledger.png")
+    write_json(assets / "models/item/trade_ledger.json",
+               {"parent": "minecraft:item/generated", "textures": {"layer0": "mobnet:item/trade_ledger"}})
+    write_json(assets / "items/trade_ledger.json",
+               {"model": {"type": "minecraft:model", "model": "mobnet:item/trade_ledger"}})
+    sprites.insert(3, ("ledger", ledger))
 
     if preview_dir:
         contact_sheet(sprites).save(preview_dir / "contact_sheet.png")

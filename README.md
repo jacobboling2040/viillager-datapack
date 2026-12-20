@@ -22,8 +22,8 @@ Players get the sprites automatically when the server points at the public resou
 In `server.properties`:
 
 ```properties
-resource-pack=https://github.com/jacobboling2040/viillager-datapack/releases/download/v1.3.0/mobnet-resourcepack.zip
-resource-pack-sha1=8aee9eb4b49ce39f4071a34017e386dec220469f
+resource-pack=https://github.com/jacobboling2040/viillager-datapack/releases/download/v1.6.0/mobnet-resourcepack.zip
+resource-pack-sha1=4456abd10331b159ae9f2266487947b8a13ead56
 require-resource-pack=true
 resource-pack-prompt=Mob Net textures
 ```
@@ -106,6 +106,10 @@ If you remove the pack, run `/gamerule keep_inventory false`.
   thrown bottle gives back 3–11 XP (7 on average), so a little is lost.
 - **Villagers restock every 5 minutes**, wherever they are, instead of twice a day at their
   job site. Restocking this way doesn't raise prices.
+- **Trade Ledger.** Craft 1 emerald, 1 bread and 1 paper (shapeless) into a Trade Ledger.
+  Right-click a villager or wandering trader with it to restock all its trades on the spot.
+  The trade screen opens as usual: close it and open it again to see the restocked trades.
+  A ledger has 16 uses and only loses one when something was actually restocked.
 
 ## Creepers and endermen
 
@@ -137,6 +141,9 @@ Only living entities can be caught: no boats, minecarts or item frames.
   `player_interacted_with_entity` advancement for mobs that react to a click,
   like a villager opening its trade screen.
 - The target is the entity the player is looking at (the player predicate `looking_at`).
+- The Trade Ledger is paper with `max_damage` 16. The same advancement sees the click; a
+  short ray from the player's eyes finds the villager, and every `Offers.Recipes[].uses`
+  is set to 0.
 - The mob's data is saved in the net's `custom_data`, without UUID, position or motion,
   and the mob is removed. Release summons it again with that data.
 - The full net stores the mob id (e.g. `minecraft:pig`) as `custom_model_data` string 0;

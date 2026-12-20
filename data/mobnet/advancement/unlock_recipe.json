@@ -19,18 +19,30 @@
           }
         ]
       }
+    },
+    "has_emerald": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:emerald"
+          }
+        ]
+      }
     }
   },
   "rewards": {
     "recipes": [
       "mobnet:mob_net",
-      "mobnet:unbreakable_upgrade"
+      "mobnet:unbreakable_upgrade",
+      "mobnet:trade_ledger"
     ]
   },
   "requirements": [
     [
       "has_string",
-      "has_netherite"
+      "has_netherite",
+      "has_emerald"
     ]
   ]
 }
