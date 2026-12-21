@@ -21,7 +21,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from mcbot import Bot, wait_for  # noqa: E402
-from server import ROOT, Server  # noqa: E402
+from server import PORT, ROOT, Server  # noqa: E402
 
 TESTS = []
 
@@ -590,6 +590,210 @@ def mob_net(c):
     c.r("kill @e[tag=t_pig]")
 
 
+# ---------------------------------------------------------------- happy ghast ships
+
+
+def ship_cells(c):
+    n = int(c.number("scoreboard players get @e[tag=t_ghast,limit=1] mobnet.ship"))
+    out = c.r("execute if data storage mobnet:ships list[{id:%d}].cells[]" % n)
+    m = re.search(r"[Cc]ount: (\d+)", out)
+    return int(m.group(1)) if m else 0
+
+
+@test
+def happy_ghast_ship(c):
+    x, y, z = 60, -50, 20  # the ghast's block; its hollow is x,z -3..3 and y -1..6 around it
+    c.r("kill @e[type=happy_ghast]")
+    c.r(f"fill {x - 13} {y - 12} {z - 12} {x + 20} {y + 14} {z + 12} air")
+    c.r(f"summon happy_ghast {x + 0.5} {y} {z + 0.5} {{NoAI:1b,Tags:[\"t_ghast\"]}}")
+    c.r("item replace entity @e[tag=t_ghast] armor.body with minecraft:white_harness")
+    c.r(f"setblock {x + 7} {y - 1} {z} minecraft:stone")  # the player's pillar, not part of the ship
+    c.reset_player(pos=(x + 7.5, y, z + 0.5), rot=(90, 0))
+    eye = (x + 7.5, y + EYE, z + 0.5)
+    c.bot.rot = (90.0, 0.0)
+    c.r("item replace entity Tester weapon.mainhand with minecraft:oak_planks 64")
+
+    # the first block: sneak and right-click the space beside the ghast
+    c.expect_not("no click box without sneaking", "execute if entity @e[type=interaction,tag=mobnet.ship_box]", 0.5)
+    c.bot.sneak(True)
+    box = (x + 4.5, y + 1, z + 0.5)
+    c.expect("a click box appears beside the ghast", f"execute if entity @e[type=interaction,tag=mobnet.ship_box,x={box[0]},y={box[1]},z={box[2]},distance=..0.1]")
+    eid = wait_for(lambda: c.bot.find("interaction", box), 3)
+    c.check("the player sees the box", eid)
+    c.bot.interact(eid)
+    c.expect("the block is placed beside the ghast", f"execute if block {x + 4} {y + 1} {z} minecraft:oak_planks")
+    c.check("one plank was used", count(c, "minecraft:oak_planks") == 63, count(c, "minecraft:oak_planks"))
+    c.expect("the ghast is now a ship", "execute if entity @e[tag=t_ghast,tag=mobnet.ship]")
+    c.bot.sneak(False)
+    c.expect_not("the box goes when the player stops sneaking", "execute if entity @e[type=interaction,tag=mobnet.ship_box]", 0.5)
+
+    # build on it like normal blocks: a plank, then a chest, each against the side facing the player
+    for bx, item in ((x + 5, "minecraft:oak_planks"), (x + 6, "minecraft:chest")):
+        c.r(f"item replace entity Tester weapon.mainhand with {item} 64")
+        target = (bx + 0.0, y + 1.5, z + 0.5)
+        c.bot.look(*look_rotation(eye, target))
+        time.sleep(0.2)
+        c.bot.place(bx - 1, y + 1, z, "east")
+        c.expect(f"{item} placed", f"execute if block {bx} {y + 1} {z} {item}")
+    c.expect("both joined the ship", "execute if data storage mobnet:ships list[].cells[2]")
+    c.check("the ship has 3 blocks", ship_cells(c) == 3, c.r("data get storage mobnet:ships list"))
+    c.r(f"item replace block {x + 6} {y + 1} {z} container.0 with minecraft:diamond 7")
+    c.r(f"setblock {x + 6} {y} {z} minecraft:cobblestone")  # touches the chest, but was never placed by a player
+    c.r(f"setblock {x + 4} {y + 2} {z} minecraft:torch")
+    c.r(f"item replace entity Tester weapon.mainhand with minecraft:oak_planks 64")
+    c.bot.look(*look_rotation(eye, (x + 7.5, y, z + 0.5)))
+    time.sleep(0.2)
+    c.bot.place(x + 7, y - 1, z, "south")  # next to the pillar, nowhere near the ship
+    c.expect("a block away from the ship is placed", f"execute if block {x + 7} {y - 1} {z + 1} minecraft:oak_planks")
+    c.check("but does not join it", ship_cells(c) == 3, ship_cells(c))
+
+    # stand on the ship and fly 3 blocks east
+    c.r(f"{c.tp} Tester {x + 5.5} {y + 2} {z + 0.5}")
+    time.sleep(0.5)
+    c.r(f"{c.tp} @e[tag=t_ghast] {x + 3.5} {y} {z + 0.5}")
+    nx = x + 3
+    c.expect("the ship moved with the ghast", f"execute if block {nx + 4} {y + 1} {z} minecraft:oak_planks if block {nx + 5} {y + 1} {z} minecraft:oak_planks if block {nx + 6} {y + 1} {z} minecraft:chest")
+    c.expect("the chest kept its contents", f"execute if items block {nx + 6} {y + 1} {z} container.0 minecraft:diamond")
+    c.check("all 7 diamonds", c.number(f"data get block {nx + 6} {y + 1} {z} Items[0].count") == 7)
+    c.expect("its old place is empty", f"execute if block {x + 4} {y + 1} {z} minecraft:air if block {x + 5} {y + 1} {z} minecraft:air")
+    c.expect("blocks it was never given stay behind", f"execute if block {x + 6} {y} {z} minecraft:cobblestone if block {x + 7} {y - 1} {z} minecraft:stone")
+    c.expect("the player standing on it came along", f"execute if entity @a[name=Tester,x={nx + 5},y={y + 2},z={z},dx=0.99,dy=0.1,dz=0.99]")
+    ok = wait_for(lambda: abs(c.bot.pos[0] - (nx + 5.5)) < 0.01 and abs(c.bot.pos[1] - (y + 2)) < 0.01, 3)
+    c.check("the player's client moved too", ok, c.bot.pos)
+    c.check("the torch was not part of it", c.passes(f"execute if block {x + 4} {y + 2} {z} minecraft:torch"))
+
+    # something in the way: the ship waits, then goes when the way is clear
+    c.r(f"setblock {nx + 7} {y + 1} {z} minecraft:obsidian")
+    c.r(f"{c.tp} @e[tag=t_ghast] {nx + 1.5} {y} {z + 0.5}")
+    c.expect_not("a blocked ship does not move", f"execute unless block {nx + 4} {y + 1} {z} minecraft:oak_planks", 0.5)
+    c.check("and breaks nothing", c.passes(f"execute if block {nx + 7} {y + 1} {z} minecraft:obsidian"))
+    c.r(f"setblock {nx + 7} {y + 1} {z} minecraft:air")
+    nx += 1
+    c.expect("it moves once the way is clear", f"execute if block {nx + 6} {y + 1} {z} minecraft:chest if block {nx + 4} {y + 1} {z} minecraft:oak_planks")
+
+    # a broken block leaves the ship; up and west (into negative offsets) works too
+    c.r(f"setblock {nx + 5} {y + 1} {z} minecraft:air")
+    c.r(f"{c.tp} @e[tag=t_ghast] {nx - 1.5} {y + 2.3} {z - 0.5}")
+    c.expect("the ship moves up and back", f"execute if block {nx + 2} {y + 3} {z - 1} minecraft:oak_planks if block {nx + 4} {y + 3} {z - 1} minecraft:chest")
+    c.check("the broken block did not come back", c.passes(f"execute if block {nx + 3} {y + 3} {z - 1} minecraft:air"))
+    c.check("the ship has 2 blocks", ship_cells(c) == 2, ship_cells(c))
+    c.check("the chest still has its diamonds", c.number(f"data get block {nx + 4} {y + 3} {z - 1} Items[0].count") == 7)
+    c.r("kill @e[tag=t_ghast]")
+
+
+@test
+def happy_ghast_ship_flight(c):
+    """A player rides the ghast and flies it; a friend stands on the deck."""
+    x, y, z = 100, -45, -20
+    c.r("kill @e[type=happy_ghast]")
+    c.r(f"fill {x - 13} {y - 12} {z - 12} {x + 25} {y + 14} {z + 12} air")
+    c.r(f"summon happy_ghast {x + 0.5} {y} {z + 0.5} {{NoAI:1b,Tags:[\"t_ghast\"]}}")
+    c.r("item replace entity @e[tag=t_ghast] armor.body with minecraft:white_harness")
+    # a deck east of the ghast and a block west of it, laid out as a ship
+    cells = [(4, 1, 0), (5, 1, 0), (6, 1, 0), (5, 1, 1), (-4, 0, 0)]
+    c.r("scoreboard players set @e[tag=t_ghast] mobnet.ship 900")
+    for k, v in zip(("ox", "oy", "oz"), (x, y, z)):
+        c.r(f"scoreboard players set @e[tag=t_ghast] mobnet.{k} {v}")
+    c.r("data remove storage mobnet:ships list[{id:900}]")
+    c.r("data modify storage mobnet:ships list append value {id:900,cells:[%s]}" % ",".join(
+        "{x:%d,y:%d,z:%d}" % cell for cell in cells))
+    for dx, dy, dz in cells:
+        c.r(f"setblock {x + dx} {y + dy} {z + dz} minecraft:oak_planks")
+    c.r("tag @e[tag=t_ghast] add mobnet.ship")
+
+    c.reset_player(pos=(x + 2.5, y + 4, z + 0.5))  # on the ghast's back
+    c.reset_player("Other", pos=(x + 5.5, y + 2, z + 0.5))  # on the deck
+    eid = wait_for(lambda: c.bot.find("happy_ghast", (x + 0.5, y, z + 0.5)), 3)
+    c.check("the rider sees the ghast", eid)
+    c.bot.interact(eid)
+    c.expect("the player is riding the ghast", "execute as Tester on vehicle if entity @s[type=happy_ghast]")
+
+    for name in ("Tester", "Other"):  # an earlier test may have left them hurt
+        c.r(f"effect give {name} minecraft:instant_health 1 5")
+        c.expect(f"{name} starts at full health", f"execute as {name} if entity @s[nbt={{Health:20f}}]")
+    # fly 6 blocks east and 2 up, a quarter block a tick, like a real client
+    gx, gy = x + 0.5, y
+    for i in range(32):
+        gx += 0.25 if i < 24 else 0
+        gy += 0.25 if i >= 24 else 0
+        c.bot.move_vehicle(gx, gy, z + 0.5)
+        time.sleep(0.05)
+    time.sleep(0.5)
+    pos = [c.number(f"data get entity @e[tag=t_ghast,limit=1] Pos[{k}]") for k in range(2)]
+    c.check("the server let the ghast fly the whole way", abs(pos[0] - gx) < 0.01 and abs(pos[1] - gy) < 0.01, pos)
+    ox, oy = x + 6, y + 2
+    c.expect("the ship flew with it", " ".join(
+        f"if block {ox + dx} {oy + dy} {z + dz} minecraft:oak_planks" for dx, dy, dz in cells).join(("execute ", "")))
+    c.check("nothing was left behind", all(c.passes(f"execute if block {x + dx} {y + dy} {z + dz} minecraft:air") for dx, dy, dz in cells))
+    c.expect("the friend on the deck came along", f"execute if entity @a[name=Other,x={ox + 5},y={oy + 2},z={z},dx=0.99,dy=0.1,dz=0.99]")
+    c.check("the rider took no damage", c.number("data get entity Tester Health") == 20, c.r("data get entity Tester Health"))
+    c.check("the friend took no damage", c.number("data get entity Other Health") == 20, c.r("data get entity Other Health"))
+    c.r("kill @e[tag=t_ghast]")
+    c.reset_player()
+
+
+@test
+def happy_ghast_ship_full_in_the_nether(c):
+    """A full 256-block ship in the Nether, with a door, a bed and a torch that players placed."""
+    x, y, z, dim = 40, 60, 40, "minecraft:the_nether"
+    at = f"execute in {dim} "
+    c.r(at + f"run forceload add {x - 16} {z - 16} {x + 32} {z + 16}")
+    c.expect("the area is loaded", at + f"if loaded {x + 32} {y} {z + 16} if loaded {x - 16} {y} {z - 16}", 30)
+    c.r(at + f"run fill {x - 13} {y - 8} {z - 13} {x + 26} {y + 14} {z + 13} air")
+    c.r("kill @e[type=happy_ghast]")
+    c.r(at + f"run summon happy_ghast {x + 0.5} {y} {z + 0.5} {{NoAI:1b,Tags:[\"t_ghast\"]}}")
+    c.expect("the ghast is there", "execute if entity @e[tag=t_ghast]", 10)
+    deck = [(dx, -2, dz) for dx in range(-8, 8) for dz in range(-7, 8)]  # 240 blocks
+    c.r(at + f"run fill {x - 8} {y - 2} {z - 7} {x + 7} {y - 2} {z + 7} minecraft:oak_planks")
+    c.r("scoreboard players set @e[tag=t_ghast] mobnet.ship 901")
+    for k, v in zip(("ox", "oy", "oz"), (x, y, z)):
+        c.r(f"scoreboard players set @e[tag=t_ghast] mobnet.{k} {v}")
+    c.r("data remove storage mobnet:ships list[{id:901}]")
+    c.r("data modify storage mobnet:ships list append value {id:901,cells:[]}")
+    for i in range(0, len(deck), 20):
+        for cell in deck[i:i + 20]:
+            c.r("data modify storage mobnet:ships list[{id:901}].cells append value {x:%d,y:%d,z:%d}" % cell)
+    c.r("tag @e[tag=t_ghast] add mobnet.ship")
+
+    # looking west (90) from the east side of the deck
+    c.reset_player(dim=dim, pos=(x + 7.5, y - 1, z + 0.5), rot=(90, 0))
+    time.sleep(1)
+    n = 240
+    for item, dz, size in (("oak_door", 0, 2), ("red_bed", 3, 2), ("torch", -3, 1)):
+        c.r(f"{at}run {c.tp} Tester {x + 7.5} {y - 1} {z + dz + 0.5} 90 0")
+        time.sleep(0.4)
+        c.r(f"item replace entity Tester weapon.mainhand with minecraft:{item}")
+        c.bot.look(*look_rotation((0, EYE, 0), (-2, 0, 0)))
+        time.sleep(0.2)
+        c.bot.place(x + 5, y - 2, z + dz, "up")
+        c.expect(f"{item} placed", at + f"if block {x + 5} {y - 1} {z + dz} minecraft:{item}")
+        n += size
+        c.check(f"all of the {item} joined", ship_cells(c) == n, ship_cells(c))
+    extra = [(-8, -1, dz) for dz in range(-7, 4)]  # up to 256
+    for cell in extra:
+        c.r(at + "run setblock %d %d %d minecraft:stone" % (x + cell[0], y + cell[1], z + cell[2]))
+        c.r("data modify storage mobnet:ships list[{id:901}].cells append value {x:%d,y:%d,z:%d}" % cell)
+    c.check("the ship is full", ship_cells(c) == 256, ship_cells(c))
+
+    c.r("kill @e[type=item]")  # leftovers from other tests
+    before = c.r("tick query")
+    for i in range(1, 11):
+        c.r(f"{at}run {c.tp} @e[tag=t_ghast] {x + i + 0.5} {y} {z + 0.5}")
+        time.sleep(0.2)
+    print("    before:", before, "\n    flying:", c.r("tick query"))
+    nx = x + 10
+    out = c.r(at + f"run fill {nx - 8} {y - 2} {z - 7} {nx + 7} {y - 2} {z + 7} minecraft:birch_planks replace minecraft:oak_planks")
+    c.check("all 240 deck blocks arrived", "240" in out, out)
+    c.expect("the door is whole", at + f"if block {nx + 5} {y - 1} {z} minecraft:oak_door[half=lower] if block {nx + 5} {y} {z} minecraft:oak_door[half=upper]")
+    c.expect("the bed is whole", at + f"if block {nx + 5} {y - 1} {z + 3} minecraft:red_bed[part=foot] if block {nx + 4} {y - 1} {z + 3} minecraft:red_bed[part=head]")
+    c.expect("the torch stayed on", at + f"if block {nx + 5} {y - 1} {z - 3} minecraft:torch")
+    c.check("nothing popped off", c.passes("execute unless entity @e[type=item]"),
+            c.r("execute as @e[type=item] run data get entity @s Item.id"))
+    c.check("nothing left the ship", ship_cells(c) == 256, ship_cells(c))
+    c.r("kill @e[tag=t_ghast]")
+    c.reset_player()
+
+
 # ---------------------------------------------------------------- runner
 
 
@@ -598,7 +802,7 @@ def run(kind, only, plugins=()):
     results = []
     try:
         srv.rcon("forceload add -16 -32 480 32")  # every overworld test area stays loaded
-        bot, other = Bot("Tester"), Bot("Other")
+        bot, other = Bot("Tester", port=PORT), Bot("Other", port=PORT)
         time.sleep(1)
         for fn in TESTS:
             if only and only not in fn.__name__:

@@ -15,3 +15,11 @@ scoreboard objectives add mobnet.sy dummy
 scoreboard objectives add mobnet.sz dummy
 scoreboard objectives add mobnet.sd dummy
 scoreboard objectives add mobnet.sok dummy
+# happy ghast ships: the ghast's id and the block its ship is laid out from, and the hangar
+# (where a ship's blocks wait for a moment while it moves; see ship/move) is kept loaded
+scoreboard objectives add mobnet.ship dummy
+scoreboard objectives add mobnet.ox dummy
+scoreboard objectives add mobnet.oy dummy
+scoreboard objectives add mobnet.oz dummy
+scoreboard objectives add mobnet.wait dummy
+execute in minecraft:overworld run forceload add 29998999 29998999 29999026 29999026

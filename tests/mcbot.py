@@ -28,6 +28,7 @@ INTERACT = 26
 KEEP_ALIVE = 28
 MOVE_PLAYER_POS_ROT = 31
 MOVE_PLAYER_ROT = 32
+MOVE_VEHICLE = 34
 PLAYER_INPUT = 43
 PLAYER_LOADED = 44
 SET_CARRIED_ITEM = 54
@@ -46,7 +47,7 @@ SET_HEALTH = 106
 
 # minecraft:entity_type protocol ids
 ENTITY_TYPES = {70: "interaction", 143: "villager", 145: "wandering_trader", 101: "pig",
-                32: "creeper", 72: "item", 154: "zombie"}
+                32: "creeper", 72: "item", 154: "zombie", 59: "happy_ghast"}
 
 DIRECTIONS = {"down": 0, "up": 1, "north": 2, "south": 3, "west": 4, "east": 5}
 
@@ -178,7 +179,12 @@ class Bot:
             self._send(KEEP_ALIVE, d)
         elif pid == PLAYER_POSITION:
             tid, i = read_varint(d, 0)
-            x, y, z, _dx, _dy, _dz, yaw, pitch = struct.unpack(">ddddddff", d[i:i + 56])
+            x, y, z, _dx, _dy, _dz, yaw, pitch, rel = struct.unpack(">ddddddffi", d[i:i + 60])
+            # a relative teleport (e.g. `tp @s ~ ~1 ~`) sends offsets: bits 0-4 are x, y, z, yaw, pitch
+            old = self.pos or (0.0, 0.0, 0.0)
+            x, y, z = (v + (old[k] if rel >> k & 1 else 0) for k, v in enumerate((x, y, z)))
+            yaw += self.rot[0] if rel & 8 and self.rot else 0
+            pitch += self.rot[1] if rel & 16 and self.rot else 0
             self.pos, self.rot = (x, y, z), (yaw, pitch)
             self._send(ACCEPT_TELEPORTATION, varint(tid) + struct.pack(">dddff", x, y, z, yaw, pitch))
             if self._loading:  # first spawn, and after every respawn
@@ -253,6 +259,10 @@ class Bot:
         self._send(USE_ITEM_ON, varint(0) + block_pos(x, y, z) + varint(DIRECTIONS[face])
                    + struct.pack(">fff??", 0.5, 1.0 if face == "up" else 0.5, 0.5, False, False)
                    + varint(self.seq))
+
+    def move_vehicle(self, x, y, z, yaw=0.0, pitch=0.0):
+        """Steer the vehicle being ridden to x y z, as a client does each tick."""
+        self._send(MOVE_VEHICLE, struct.pack(">dddff?", x, y, z, yaw, pitch, False))
 
     def sneak(self, on=True):
         self._send(PLAYER_INPUT, bytes([0x20 if on else 0]))

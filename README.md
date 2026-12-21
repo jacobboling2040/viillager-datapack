@@ -50,12 +50,13 @@ The net holds one mob. It works from either hand; the main hand goes first.
 Makes any item with durability unbreakable: tools, swords, spears, armor, elytra, shields,
 bows, tridents, maces, wolf armor and the rest (all 84 in 26.3).
 
-1. **Craft the upgrade:** 6 netherite ingots on the sides, 3 emerald blocks down the middle.
+1. **Craft the upgrade:** 1 netherite ingot in the middle, surrounded by 4 emerald blocks
+   (above, below, left and right).
 
    ```
-   N E N
-   N E N      N = netherite ingot, E = block of emerald
-   N E N
+     E
+   E N E      N = netherite ingot, E = block of emerald
+     E
    ```
 
    Or `/function mobnet:give_upgrade`.
@@ -136,6 +137,45 @@ Mob griefing stays on, so villagers still harvest and plant crops. But:
 The pack controls the `mob_griefing` game rule, so don't set it by hand while it's
 installed.
 
+## Happy ghasts
+
+A happy ghast with a player on its back flies twice as fast as vanilla (`mobnet:fast`, +100% on
+`flying_speed` and `movement_speed`, tag `mobnet.ridden`). A ghast with nobody on it stands still
+(`mobnet:still`, -100% on both speeds, tag `mobnet.still`). The pack swaps the two as soon as a
+rider gets on or off. To change the ridden speed, edit the `1` in
+`data/mobnet/function/ghast/ride_on.mcfunction` (3 = 4x, 1 = 2x, 0.5 = 1.5x).
+
+## Happy ghast ships
+
+Build on a happy ghast and the build flies with it. You can walk around on it while it flies.
+
+- **First block:** hold a block, sneak, and look at the space beside an adult happy ghast. Sparkles
+  mark the spot; right-click to place the block there. From then on, build onto it like normal.
+- **What counts as the ship:** blocks a player places touching the ship join it. Blocks that were
+  already there (the ground, a tree) never do, so landing on a hill and taking off again is fine.
+  Doors, beds and tall plants join with both halves. Break a block and it leaves the ship.
+- **The gap:** the ghast needs room to fly, so no ship blocks go within about a block of it
+  (3 blocks either side of its centre and from 1 below it to 6 above). Riders sit in that space.
+- **Size:** up to 256 blocks, within 12 blocks of the ghast sideways, 12 below and 14 above.
+- **Flying:** the ship moves one block at a time as the ghast does. Chests keep their contents, and
+  torches and levers stay on. Players, mobs and items standing on it are carried along.
+- **Blocked:** if any block's next spot isn't empty (air, grass, flowers, snow), the ship stays put
+  and the pilot sees "Your ship is blocked". It can't fly into water or lava.
+
+How it works: each ship is a list of block offsets from its ghast's block position, in
+`storage mobnet:ships`. When the ghast moves into another block, every listed block is moved
+into a hangar (an always-loaded empty space at x,z 29999012, y 292 in the Overworld). Then each
+one's new spot is checked, and the blocks are moved there with `clone ... strict` (or put back).
+Ships need ghasts that hover in place when nobody rides them (see "Happy ghasts" above).
+
+## Villager breeding and growing up
+
+Villagers breed again after half the vanilla wait (about 2.5 minutes instead of 5), and baby
+villagers grow up in half the time (about 10 minutes instead of 20). Every second the pack moves
+each villager's `Age` 20 ticks further toward 0 than vanilla does: the breeding cooldown (positive
+`Age`) shrinks faster and a baby's growth (negative `Age`) advances faster. To change it, edit the
+`20` in `data/mobnet/function/villager/breed_one.mcfunction` (20 = twice as fast, 40 = three times).
+
 ## Cannot be caught
 
 Players, armor stands, mannequins, the Ender Dragon, the Wither, the Warden,
@@ -183,7 +223,8 @@ Only living entities can be caught: no boats, minecarts or item frames.
 It checks every feature end to end: gravestones in all three dimensions (including after
 someone used a Mob Net), grave backups, right-click harvest (including whether a real
 client would click the box), Silk Touch spawners and budding amethyst, XP bottles, villager
-restocks, the Trade Ledger, creepers, endermen and the Mob Net.
+restocks, the Trade Ledger, creepers, endermen, the Mob Net, and happy ghast ships (a bot
+builds on a ghast, flies it, and a second bot rides along on the deck).
 
 ```sh
 python3 tests/run_tests.py                     # vanilla server
@@ -191,6 +232,8 @@ python3 tests/run_tests.py --server both       # vanilla and Paper
 python3 tests/run_tests.py --server paper --plugins ~/my-plugins   # with your plugin jars
 python3 tests/run_tests.py -k grave            # only tests whose name contains "grave"
 ```
+
+Set `TEST_PORT_OFFSET=1` (2, 3, ...) to run several at once, each on its own ports.
 
 It needs Java 25. The first run downloads the server jar into `tests/.cache/`.
 

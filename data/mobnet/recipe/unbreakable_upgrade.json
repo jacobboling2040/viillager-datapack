@@ -2,9 +2,9 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "pattern": [
-    "NEN",
-    "NEN",
-    "NEN"
+    " E ",
+    "ENE",
+    " E "
   ],
   "key": {
     "N": "minecraft:netherite_ingot",

@@ -1,6 +1,7 @@
 """Starts a throwaway 26.3 server (vanilla or Paper) with this datapack and talks to it over RCON."""
 import hashlib
 import json
+import os
 import re
 import shutil
 import socket
@@ -13,7 +14,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 CACHE = Path(__file__).resolve().parent / ".cache"
 VERSION = "26.3"
-RCON_PORT = 25575
+# TEST_PORT_OFFSET=1, 2, ... lets several runs go side by side, each with its own ports and folder
+OFFSET = int(os.environ.get("TEST_PORT_OFFSET", "0"))
+PORT = 25565 + 100 * OFFSET
+RCON_PORT = 25575 + 100 * OFFSET
 RCON_PASSWORD = "mobnet-tests"
 
 PROPERTIES = {
@@ -32,7 +36,7 @@ PROPERTIES = {
     "spawn-animals": "false",
     "view-distance": "4",
     "simulation-distance": "4",
-    "server-port": "25565",
+    "server-port": str(PORT),
 }
 
 
@@ -100,7 +104,7 @@ class Server:
     def __init__(self, kind="vanilla", plugins=()):
         self.kind = kind
         self.plugins = [Path(p) for p in plugins]  # Paper plugin jars to install
-        self.dir = CACHE / f"run-{kind}"
+        self.dir = CACHE / (f"run-{kind}" + (f"-{OFFSET}" if OFFSET else ""))
         self.proc = None
 
     def start(self):
