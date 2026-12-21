@@ -1,0 +1,84 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "III",
+    "RBL",
+    "P I"
+  ],
+  "key": {
+    "B": "minecraft:iron_block",
+    "I": "minecraft:iron_ingot",
+    "L": "minecraft:lever",
+    "P": "#minecraft:planks",
+    "R": "minecraft:redstone"
+  },
+  "result": {
+    "id": "minecraft:poisonous_potato",
+    "components": {
+      "minecraft:item_name": "Vanguard",
+      "minecraft:item_model": "mobnet:gun/vanguard",
+      "minecraft:custom_data": {
+        "mobnet": {
+          "gun": {
+            "id": "vanguard",
+            "ammo": 0,
+            "reddot": 0,
+            "scope": 0,
+            "supp": 0,
+            "grip": 0
+          }
+        }
+      },
+      "minecraft:lore": [
+        {
+          "text": "Assault rifle",
+          "color": "gray",
+          "italic": false
+        },
+        {
+          "text": "Damage 5.5, 24 rounds, automatic",
+          "color": "gray",
+          "italic": false
+        },
+        {
+          "text": "Right-click: shoot   Sneak: aim",
+          "color": "gray",
+          "italic": false
+        },
+        {
+          "text": "Swap-hands key: reload, or fit the",
+          "color": "gray",
+          "italic": false
+        },
+        {
+          "text": "attachment in your other hand (shears remove)",
+          "color": "gray",
+          "italic": false
+        }
+      ],
+      "!minecraft:food": {},
+      "minecraft:max_stack_size": 1,
+      "minecraft:rarity": "uncommon",
+      "minecraft:consumable": {
+        "consume_seconds": 100000,
+        "animation": "none",
+        "sound": "minecraft:intentionally_empty",
+        "has_consume_particles": false
+      },
+      "minecraft:use_effects": {
+        "can_sprint": true,
+        "interact_vibrations": false,
+        "speed_multiplier": 1.0
+      },
+      "minecraft:custom_model_data": {
+        "flags": [
+          false,
+          false,
+          false,
+          false
+        ]
+      }
+    }
+  }
+}

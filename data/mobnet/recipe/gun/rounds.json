@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:iron_ingot",
+    "minecraft:gunpowder"
+  ],
+  "result": {
+    "id": "minecraft:poisonous_potato",
+    "count": 24,
+    "components": {
+      "minecraft:item_name": "Rounds",
+      "minecraft:item_model": "mobnet:gun/rounds",
+      "minecraft:custom_data": {
+        "mobnet": {
+          "ammo": "rounds"
+        }
+      },
+      "minecraft:lore": [
+        {
+          "text": "Ammo: every gun but the Badger",
+          "color": "gray",
+          "italic": false
+        }
+      ],
+      "!minecraft:food": {},
+      "!minecraft:consumable": {}
+    }
+  }
+}

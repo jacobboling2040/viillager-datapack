@@ -23,9 +23,14 @@ execute if score #restock mobnet.tmp matches 6000.. run function mobnet:villager
 execute as @e[type=minecraft:happy_ghast,tag=!mobnet.ridden] if function mobnet:ghast/has_rider run function mobnet:ghast/ride_on
 execute as @e[type=minecraft:happy_ghast,tag=!mobnet.still] unless function mobnet:ghast/has_rider run function mobnet:ghast/ride_off
 
+# happy ghasts cannot suffocate inside blocks
+execute as @e[type=minecraft:happy_ghast,tag=!mobnet.no_suffocation] run function mobnet:ghast/no_suffocation
+
 # happy ghast ships: blocks built on a happy ghast fly with it
 function mobnet:ship/tick
 
 # villagers can breed again twice as fast
 scoreboard players add #breed mobnet.tmp 1
 execute if score #breed mobnet.tmp matches 20.. run function mobnet:villager/breed_cooldown
+
+function mobnet:gun/tick

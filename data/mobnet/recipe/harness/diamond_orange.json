@@ -1,0 +1,61 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "group": "mobnet_diamond_harness",
+  "pattern": [
+    " D ",
+    "DHD",
+    " D "
+  ],
+  "key": {
+    "D": "minecraft:diamond",
+    "H": "minecraft:orange_harness"
+  },
+  "result": {
+    "id": "minecraft:orange_harness",
+    "components": {
+      "minecraft:item_name": [
+        {
+          "text": "Diamond-Plated "
+        },
+        {
+          "translate": "item.minecraft.orange_harness"
+        }
+      ],
+      "minecraft:item_model": "mobnet:harness/diamond_orange",
+      "minecraft:attribute_modifiers": [
+        {
+          "type": "minecraft:armor",
+          "id": "mobnet:harness_armor",
+          "amount": 11,
+          "operation": "add_value",
+          "slot": "body"
+        },
+        {
+          "type": "minecraft:armor_toughness",
+          "id": "mobnet:harness_armor_toughness",
+          "amount": 2,
+          "operation": "add_value",
+          "slot": "body"
+        }
+      ],
+      "minecraft:rarity": "uncommon",
+      "minecraft:lore": [
+        {
+          "text": "Dyeing it removes the plating: dye first.",
+          "color": "gray",
+          "italic": false
+        }
+      ],
+      "minecraft:equippable": {
+        "slot": "body",
+        "allowed_entities": "#minecraft:can_equip_harness",
+        "asset_id": "mobnet:diamond_orange",
+        "equip_on_interact": true,
+        "can_be_sheared": true,
+        "equip_sound": "minecraft:entity.happy_ghast.equip",
+        "shearing_sound": "minecraft:entity.happy_ghast.unequip"
+      }
+    }
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "minecraft:item/light_blue_harness",
+    "layer1": "mobnet:item/diamond_plating"
+  }
+}

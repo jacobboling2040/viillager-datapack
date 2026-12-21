@@ -1,0 +1,17 @@
+{
+  "values": [
+    "minecraft:villager", "minecraft:wandering_trader", "minecraft:happy_ghast", "minecraft:allay",
+    "minecraft:item", "minecraft:experience_orb", "minecraft:marker", "minecraft:interaction",
+    "minecraft:item_display", "minecraft:block_display", "minecraft:text_display", "minecraft:area_effect_cloud",
+    "minecraft:item_frame", "minecraft:glow_item_frame", "minecraft:painting", "minecraft:leash_knot",
+    "minecraft:armor_stand", "minecraft:falling_block", "minecraft:tnt", "minecraft:lightning_bolt",
+    "minecraft:arrow", "minecraft:spectral_arrow", "minecraft:trident", "minecraft:snowball", "minecraft:egg",
+    "minecraft:ender_pearl", "minecraft:eye_of_ender", "minecraft:experience_bottle", "minecraft:splash_potion",
+    "minecraft:lingering_potion", "minecraft:firework_rocket", "minecraft:fishing_bobber", "minecraft:llama_spit",
+    "minecraft:wind_charge", "minecraft:breeze_wind_charge", "minecraft:small_fireball", "minecraft:fireball",
+    "minecraft:dragon_fireball", "minecraft:wither_skull", "minecraft:shulker_bullet", "minecraft:evoker_fangs",
+    "minecraft:minecart", "minecraft:chest_minecart", "minecraft:furnace_minecart", "minecraft:hopper_minecart",
+    "minecraft:tnt_minecart", "minecraft:spawner_minecart", "minecraft:command_block_minecart",
+    "#minecraft:boat"
+  ]
+}

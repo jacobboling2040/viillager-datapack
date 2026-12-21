@@ -1,0 +1,57 @@
+{
+  "gun.pistol": {
+    "sounds": [
+      "mobnet:gun/pistol"
+    ]
+  },
+  "gun.smg": {
+    "sounds": [
+      "mobnet:gun/smg"
+    ]
+  },
+  "gun.rifle": {
+    "sounds": [
+      "mobnet:gun/rifle"
+    ]
+  },
+  "gun.shotgun": {
+    "sounds": [
+      "mobnet:gun/shotgun"
+    ]
+  },
+  "gun.marksman": {
+    "sounds": [
+      "mobnet:gun/marksman"
+    ]
+  },
+  "gun.lmg": {
+    "sounds": [
+      "mobnet:gun/lmg"
+    ]
+  },
+  "gun.suppressed": {
+    "sounds": [
+      "mobnet:gun/suppressed"
+    ]
+  },
+  "gun.empty": {
+    "sounds": [
+      "mobnet:gun/empty"
+    ]
+  },
+  "gun.click": {
+    "sounds": [
+      "mobnet:gun/click"
+    ]
+  },
+  "gun.reload_out": {
+    "sounds": [
+      "mobnet:gun/reload_out"
+    ]
+  },
+  "gun.reload_in": {
+    "sounds": [
+      "mobnet:gun/reload_in"
+    ]
+  }
+}

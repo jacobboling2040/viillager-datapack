@@ -1,0 +1,66 @@
+{
+  "criteria": {
+    "has_harness": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "#minecraft:harnesses"
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "recipes": [
+      "mobnet:harness/iron_white",
+      "mobnet:harness/iron_orange",
+      "mobnet:harness/iron_magenta",
+      "mobnet:harness/iron_light_blue",
+      "mobnet:harness/iron_yellow",
+      "mobnet:harness/iron_lime",
+      "mobnet:harness/iron_pink",
+      "mobnet:harness/iron_gray",
+      "mobnet:harness/iron_light_gray",
+      "mobnet:harness/iron_cyan",
+      "mobnet:harness/iron_purple",
+      "mobnet:harness/iron_blue",
+      "mobnet:harness/iron_brown",
+      "mobnet:harness/iron_green",
+      "mobnet:harness/iron_red",
+      "mobnet:harness/iron_black",
+      "mobnet:harness/diamond_white",
+      "mobnet:harness/diamond_orange",
+      "mobnet:harness/diamond_magenta",
+      "mobnet:harness/diamond_light_blue",
+      "mobnet:harness/diamond_yellow",
+      "mobnet:harness/diamond_lime",
+      "mobnet:harness/diamond_pink",
+      "mobnet:harness/diamond_gray",
+      "mobnet:harness/diamond_light_gray",
+      "mobnet:harness/diamond_cyan",
+      "mobnet:harness/diamond_purple",
+      "mobnet:harness/diamond_blue",
+      "mobnet:harness/diamond_brown",
+      "mobnet:harness/diamond_green",
+      "mobnet:harness/diamond_red",
+      "mobnet:harness/diamond_black",
+      "mobnet:harness/netherite_white",
+      "mobnet:harness/netherite_orange",
+      "mobnet:harness/netherite_magenta",
+      "mobnet:harness/netherite_light_blue",
+      "mobnet:harness/netherite_yellow",
+      "mobnet:harness/netherite_lime",
+      "mobnet:harness/netherite_pink",
+      "mobnet:harness/netherite_gray",
+      "mobnet:harness/netherite_light_gray",
+      "mobnet:harness/netherite_cyan",
+      "mobnet:harness/netherite_purple",
+      "mobnet:harness/netherite_blue",
+      "mobnet:harness/netherite_brown",
+      "mobnet:harness/netherite_green",
+      "mobnet:harness/netherite_red",
+      "mobnet:harness/netherite_black"
+    ]
+  }
+}

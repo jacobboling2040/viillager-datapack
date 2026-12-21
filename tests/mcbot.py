@@ -29,6 +29,7 @@ KEEP_ALIVE = 28
 MOVE_PLAYER_POS_ROT = 31
 MOVE_PLAYER_ROT = 32
 MOVE_VEHICLE = 34
+PLAYER_ACTION = 41
 PLAYER_INPUT = 43
 PLAYER_LOADED = 44
 SET_CARRIED_ITEM = 54
@@ -42,6 +43,7 @@ KEEP_ALIVE_IN = 45
 OPEN_SCREEN = 60
 RESPAWN = 84
 PLAYER_POSITION = 73
+PLAYER_ROTATION = 74
 REMOVE_ENTITIES = 78
 SET_HEALTH = 106
 
@@ -191,6 +193,11 @@ class Bot:
                 self._send(PLAYER_LOADED)
                 self._loading = False
                 self.in_play.set()
+        elif pid == PLAYER_ROTATION:  # `rotate`: yaw, is it relative, pitch, is it relative
+            yaw, ryaw, pitch, rpitch = struct.unpack(">f?f?", d[:10])
+            old = self.rot or (0.0, 0.0)
+            self.rot = (yaw + (old[0] if ryaw else 0), max(-90, min(90, pitch + (old[1] if rpitch else 0))))
+            self._send(MOVE_PLAYER_ROT, struct.pack(">ffB", *self.rot, 1))
         elif pid == CHUNK_BATCH_FINISHED:
             self._send(CHUNK_BATCH_RECEIVED, struct.pack(">f", 20.0))
         elif pid == ADD_ENTITY:
@@ -252,6 +259,15 @@ class Bot:
     def use_item(self):
         self.seq += 1
         self._send(USE_ITEM, varint(0) + varint(self.seq) + struct.pack(">ff", *self.rot))
+
+    def release_use(self):
+        """Let go of right-click."""
+        self.seq += 1
+        self._send(PLAYER_ACTION, varint(6) + block_pos(0, 0, 0) + b"\0" + varint(self.seq))
+
+    def swap_hands(self):
+        self.seq += 1
+        self._send(PLAYER_ACTION, varint(7) + block_pos(0, 0, 0) + b"\0" + varint(self.seq))
 
     def place(self, x, y, z, face="up"):
         """Right-click a face of the block at x y z with the held item."""

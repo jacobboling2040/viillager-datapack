@@ -1,0 +1,312 @@
+{
+  "hand_animation_on_swap": false,
+  "model": {
+    "type": "minecraft:select",
+    "property": "minecraft:display_context",
+    "cases": [
+      {
+        "when": "firstperson_righthand",
+        "model": {
+          "type": "minecraft:condition",
+          "property": "minecraft:keybind_down",
+          "keybind": "key.sneak",
+          "on_true": {
+            "type": "minecraft:condition",
+            "property": "minecraft:custom_model_data",
+            "index": 0,
+            "on_true": {
+              "type": "minecraft:composite",
+              "models": [
+                {
+                  "type": "minecraft:model",
+                  "model": "mobnet:gun/longreach_aim_optic"
+                },
+                {
+                  "type": "minecraft:condition",
+                  "property": "minecraft:custom_model_data",
+                  "index": 0,
+                  "on_true": {
+                    "type": "minecraft:model",
+                    "model": "mobnet:gun/longreach_reddot_aim_optic"
+                  },
+                  "on_false": {
+                    "type": "minecraft:empty"
+                  }
+                },
+                {
+                  "type": "minecraft:condition",
+                  "property": "minecraft:custom_model_data",
+                  "index": 1,
+                  "on_true": {
+                    "type": "minecraft:model",
+                    "model": "mobnet:gun/longreach_scope_aim_optic"
+                  },
+                  "on_false": {
+                    "type": "minecraft:empty"
+                  }
+                },
+                {
+                  "type": "minecraft:condition",
+                  "property": "minecraft:custom_model_data",
+                  "index": 2,
+                  "on_true": {
+                    "type": "minecraft:model",
+                    "model": "mobnet:gun/longreach_supp_aim_optic"
+                  },
+                  "on_false": {
+                    "type": "minecraft:empty"
+                  }
+                },
+                {
+                  "type": "minecraft:condition",
+                  "property": "minecraft:custom_model_data",
+                  "index": 3,
+                  "on_true": {
+                    "type": "minecraft:model",
+                    "model": "mobnet:gun/longreach_grip_aim_optic"
+                  },
+                  "on_false": {
+                    "type": "minecraft:empty"
+                  }
+                }
+              ]
+            },
+            "on_false": {
+              "type": "minecraft:condition",
+              "property": "minecraft:custom_model_data",
+              "index": 1,
+              "on_true": {
+                "type": "minecraft:composite",
+                "models": [
+                  {
+                    "type": "minecraft:model",
+                    "model": "mobnet:gun/longreach_aim_optic"
+                  },
+                  {
+                    "type": "minecraft:condition",
+                    "property": "minecraft:custom_model_data",
+                    "index": 0,
+                    "on_true": {
+                      "type": "minecraft:model",
+                      "model": "mobnet:gun/longreach_reddot_aim_optic"
+                    },
+                    "on_false": {
+                      "type": "minecraft:empty"
+                    }
+                  },
+                  {
+                    "type": "minecraft:condition",
+                    "property": "minecraft:custom_model_data",
+                    "index": 1,
+                    "on_true": {
+                      "type": "minecraft:model",
+                      "model": "mobnet:gun/longreach_scope_aim_optic"
+                    },
+                    "on_false": {
+                      "type": "minecraft:empty"
+                    }
+                  },
+                  {
+                    "type": "minecraft:condition",
+                    "property": "minecraft:custom_model_data",
+                    "index": 2,
+                    "on_true": {
+                      "type": "minecraft:model",
+                      "model": "mobnet:gun/longreach_supp_aim_optic"
+                    },
+                    "on_false": {
+                      "type": "minecraft:empty"
+                    }
+                  },
+                  {
+                    "type": "minecraft:condition",
+                    "property": "minecraft:custom_model_data",
+                    "index": 3,
+                    "on_true": {
+                      "type": "minecraft:model",
+                      "model": "mobnet:gun/longreach_grip_aim_optic"
+                    },
+                    "on_false": {
+                      "type": "minecraft:empty"
+                    }
+                  }
+                ]
+              },
+              "on_false": {
+                "type": "minecraft:composite",
+                "models": [
+                  {
+                    "type": "minecraft:model",
+                    "model": "mobnet:gun/longreach_aim"
+                  },
+                  {
+                    "type": "minecraft:condition",
+                    "property": "minecraft:custom_model_data",
+                    "index": 0,
+                    "on_true": {
+                      "type": "minecraft:model",
+                      "model": "mobnet:gun/longreach_reddot_aim"
+                    },
+                    "on_false": {
+                      "type": "minecraft:empty"
+                    }
+                  },
+                  {
+                    "type": "minecraft:condition",
+                    "property": "minecraft:custom_model_data",
+                    "index": 1,
+                    "on_true": {
+                      "type": "minecraft:model",
+                      "model": "mobnet:gun/longreach_scope_aim"
+                    },
+                    "on_false": {
+                      "type": "minecraft:empty"
+                    }
+                  },
+                  {
+                    "type": "minecraft:condition",
+                    "property": "minecraft:custom_model_data",
+                    "index": 2,
+                    "on_true": {
+                      "type": "minecraft:model",
+                      "model": "mobnet:gun/longreach_supp_aim"
+                    },
+                    "on_false": {
+                      "type": "minecraft:empty"
+                    }
+                  },
+                  {
+                    "type": "minecraft:condition",
+                    "property": "minecraft:custom_model_data",
+                    "index": 3,
+                    "on_true": {
+                      "type": "minecraft:model",
+                      "model": "mobnet:gun/longreach_grip_aim"
+                    },
+                    "on_false": {
+                      "type": "minecraft:empty"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "on_false": {
+            "type": "minecraft:composite",
+            "models": [
+              {
+                "type": "minecraft:model",
+                "model": "mobnet:gun/longreach"
+              },
+              {
+                "type": "minecraft:condition",
+                "property": "minecraft:custom_model_data",
+                "index": 0,
+                "on_true": {
+                  "type": "minecraft:model",
+                  "model": "mobnet:gun/longreach_reddot"
+                },
+                "on_false": {
+                  "type": "minecraft:empty"
+                }
+              },
+              {
+                "type": "minecraft:condition",
+                "property": "minecraft:custom_model_data",
+                "index": 1,
+                "on_true": {
+                  "type": "minecraft:model",
+                  "model": "mobnet:gun/longreach_scope"
+                },
+                "on_false": {
+                  "type": "minecraft:empty"
+                }
+              },
+              {
+                "type": "minecraft:condition",
+                "property": "minecraft:custom_model_data",
+                "index": 2,
+                "on_true": {
+                  "type": "minecraft:model",
+                  "model": "mobnet:gun/longreach_supp"
+                },
+                "on_false": {
+                  "type": "minecraft:empty"
+                }
+              },
+              {
+                "type": "minecraft:condition",
+                "property": "minecraft:custom_model_data",
+                "index": 3,
+                "on_true": {
+                  "type": "minecraft:model",
+                  "model": "mobnet:gun/longreach_grip"
+                },
+                "on_false": {
+                  "type": "minecraft:empty"
+                }
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "fallback": {
+      "type": "minecraft:composite",
+      "models": [
+        {
+          "type": "minecraft:model",
+          "model": "mobnet:gun/longreach"
+        },
+        {
+          "type": "minecraft:condition",
+          "property": "minecraft:custom_model_data",
+          "index": 0,
+          "on_true": {
+            "type": "minecraft:model",
+            "model": "mobnet:gun/longreach_reddot"
+          },
+          "on_false": {
+            "type": "minecraft:empty"
+          }
+        },
+        {
+          "type": "minecraft:condition",
+          "property": "minecraft:custom_model_data",
+          "index": 1,
+          "on_true": {
+            "type": "minecraft:model",
+            "model": "mobnet:gun/longreach_scope"
+          },
+          "on_false": {
+            "type": "minecraft:empty"
+          }
+        },
+        {
+          "type": "minecraft:condition",
+          "property": "minecraft:custom_model_data",
+          "index": 2,
+          "on_true": {
+            "type": "minecraft:model",
+            "model": "mobnet:gun/longreach_supp"
+          },
+          "on_false": {
+            "type": "minecraft:empty"
+          }
+        },
+        {
+          "type": "minecraft:condition",
+          "property": "minecraft:custom_model_data",
+          "index": 3,
+          "on_true": {
+            "type": "minecraft:model",
+            "model": "mobnet:gun/longreach_grip"
+          },
+          "on_false": {
+            "type": "minecraft:empty"
+          }
+        }
+      ]
+    }
+  }
+}

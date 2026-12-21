@@ -1,0 +1,22 @@
+{
+  "parent": "mobnet:gun/badger",
+  "display": {
+    "firstperson_righthand": {
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "translation": [
+        -8.96,
+        5.396,
+        1.5
+      ],
+      "scale": [
+        0.68,
+        0.68,
+        0.68
+      ]
+    }
+  }
+}

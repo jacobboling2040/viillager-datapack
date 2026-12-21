@@ -102,7 +102,7 @@ def look_vector(yaw, pitch):
 def recipe_item(name):
     """A /give argument for a recipe's result, so tests use exactly what players craft."""
     result = json.loads((ROOT / f"data/mobnet/recipe/{name}.json").read_text())["result"]
-    comps = ",".join(f"{k}={json.dumps(v)}" for k, v in result.get("components", {}).items())
+    comps = ",".join(k if k.startswith("!") else f"{k}={json.dumps(v)}" for k, v in result.get("components", {}).items())
     return f"{result['id']}[{comps}]"
 
 
@@ -177,7 +177,8 @@ def grave_roundtrip(c, dim, pos):
 
     c.r("scoreboard players set Tester mobnet.graves 1")
     c.check("/trigger mobnet.graves runs and resets",
-            wait_for(lambda: c.number("scoreboard players get Tester mobnet.graves") == 0, 3))
+            # (the score is unset for one tick after it runs, so test it instead of reading it)
+            wait_for(lambda: c.passes("execute if score Tester mobnet.graves matches 0"), 3))
 
     # someone else punches it: nothing happens
     c.reset_player("Other", dim=dim, pos=(x + 2.5, y, z + 0.5), rot=(90, 30))
@@ -590,6 +591,85 @@ def mob_net(c):
     c.r("kill @e[tag=t_pig]")
 
 
+# ---------------------------------------------------------------- happy ghasts
+
+
+@test
+def happy_ghast_no_suffocation(c):
+    x, y, z = 200, 0, 0
+    kinds = {"plain": "", "harness": "", "baby": ",Age:-24000"}
+    c.r("kill @e[type=item]")
+    c.r(f"fill {x - 5} {y - 3} {z - 5} {x + 45} {y + 9} {z + 5} minecraft:stone")
+    for i, (kind, nbt) in enumerate(kinds.items()):
+        c.r(f"summon happy_ghast {x + i * 12 + 0.5} {y} {z + 0.5} {{NoAI:1b,Tags:[\"t_air\",\"t_{kind}\"]{nbt}}}")
+    c.r("item replace entity @e[tag=t_harness] armor.body with minecraft:white_harness")
+    c.r(f"summon cow {x + 38.5} {y} {z + 0.5} {{NoAI:1b,Tags:[\"t_cow\"]}}")
+    time.sleep(3)
+    c.check("the walls do suffocate: a cow is hurt", not c.passes("execute if entity @e[tag=t_cow,nbt={Health:10f}]"))
+    for kind in kinds:
+        health = c.r(f"data get entity @e[tag=t_{kind},limit=1] Health")
+        c.check(f"a {kind} ghast is unhurt inside stone", health.endswith("20.0f"), health)
+    c.expect("the harness stays on", "execute if items entity @e[tag=t_harness] armor.body minecraft:white_harness")
+    c.r("damage @e[tag=t_plain,limit=1] 5 minecraft:arrow")
+    health = c.r("data get entity @e[tag=t_plain,limit=1] Health")
+    c.check("arrows still hurt", health.endswith("15.0f"), health)
+    c.r(f"fill {x - 5} {y - 3} {z - 5} {x + 45} {y + 9} {z + 5} air")
+    c.r("damage @e[tag=t_plain,limit=1] 1000 minecraft:arrow")
+    c.expect("it can still be killed", "execute unless entity @e[tag=t_plain]")
+    c.check("it drops nothing", c.passes("execute unless entity @e[type=item]"),
+            c.r("execute as @e[type=item] run data get entity @s Item"))
+    c.r("kill @e[tag=t_air]")
+    c.r("kill @e[tag=t_cow]")
+    c.r("kill @e[type=item]")
+
+
+@test
+def happy_ghast_armour(c):
+    """Crafts one of each tier in a crafter, puts it on by hand, shoots the ghast, shears it off."""
+    x, z = 560, 0
+    c.r(f"forceload add {x - 16} {z - 16} {x + 16} {z + 16}")
+    c.r("kill @e[type=item]")
+    taken = {}
+    for tier, colour in (("plain", "white"), ("iron", "white"), ("diamond", "red"), ("netherite", "light_blue")):
+        item = f"minecraft:{colour}_harness"
+        c.reset_player(pos=(x + 0.5, -60, z + 0.5))
+        if tier != "plain":
+            r = json.loads((ROOT / f"data/mobnet/recipe/harness/{tier}_{colour}.json").read_text())
+            c.r(f"setblock {x + 8} -60 {z} minecraft:crafter[orientation=up_north]")
+            for row, line in enumerate(r["pattern"]):
+                for col, ch in enumerate(line):
+                    if ch != " ":
+                        c.r(f"item replace block {x + 8} -60 {z} container.{row * 3 + col} with {r['key'][ch]}")
+            c.r(f"setblock {x + 9} -60 {z} minecraft:redstone_block")
+            c.expect(f"{tier} is crafted", 'execute if entity @e[type=item,nbt={Item:{components:{"minecraft:item_model":"mobnet:harness/%s_%s"}}}]' % (tier, colour))
+            c.r(f"item replace entity Tester weapon.mainhand from entity @e[type=item,limit=1] contents")
+            c.r(f"fill {x + 8} -60 {z} {x + 9} -60 {z} air")
+            c.r("kill @e[type=item]")
+        else:
+            c.r(f"item replace entity Tester weapon.mainhand with {item}")
+        c.r(f"summon happy_ghast {x + 0.5} -58 {z + 4.5} {{NoAI:1b,Tags:[\"t_ghast\"]}}")
+        eid = wait_for(lambda: c.bot.find("happy_ghast", (x + 0.5, -58, z + 4.5)), 5)
+        c.bot.interact(eid)
+        c.expect(f"right-click puts the {tier} harness on", f"execute if items entity @e[tag=t_ghast] armor.body {item}")
+        time.sleep(0.3)  # armour counts from the next tick
+        c.r("damage @e[tag=t_ghast,limit=1] 12 minecraft:arrow")
+        taken[tier] = 20 - c.number("data get entity @e[tag=t_ghast,limit=1] Health")
+        if tier == "netherite":
+            time.sleep(1)
+            c.r("item replace entity Tester weapon.mainhand with minecraft:shears")
+            c.bot.interact(eid, sneaking=False)
+            c.expect("shears take it off", "execute unless items entity @e[tag=t_ghast] armor.body *")
+            c.expect("in one piece", 'execute if entity @e[type=item,nbt={Item:{components:{"minecraft:item_model":"mobnet:harness/netherite_light_blue"}}}]')
+        c.r("kill @e[tag=t_ghast]")
+        wait_for(lambda: not c.bot.find("happy_ghast", (x + 0.5, -58, z + 4.5)), 3)  # or the bot clicks the old one
+        c.r("kill @e[type=item]")  # the harness it dropped
+    c.check("a plain harness gives no protection", taken["plain"] == 12, taken)
+    c.check("each tier protects more", taken["plain"] > taken["iron"] > taken["diamond"] > taken["netherite"], taken)
+    print("    damage from 12:", taken)
+    c.r("kill @e[type=item]")
+    c.reset_player()
+
+
 # ---------------------------------------------------------------- happy ghast ships
 
 
@@ -787,11 +867,292 @@ def happy_ghast_ship_full_in_the_nether(c):
     c.expect("the door is whole", at + f"if block {nx + 5} {y - 1} {z} minecraft:oak_door[half=lower] if block {nx + 5} {y} {z} minecraft:oak_door[half=upper]")
     c.expect("the bed is whole", at + f"if block {nx + 5} {y - 1} {z + 3} minecraft:red_bed[part=foot] if block {nx + 4} {y - 1} {z + 3} minecraft:red_bed[part=head]")
     c.expect("the torch stayed on", at + f"if block {nx + 5} {y - 1} {z - 3} minecraft:torch")
-    c.check("nothing popped off", c.passes("execute unless entity @e[type=item]"),
-            c.r("execute as @e[type=item] run data get entity @s Item.id"))
+    # only the ship's own blocks: wild mushrooms at the edge of the cleared space can pop by themselves
+    for item in ("oak_planks", "oak_door", "red_bed", "torch", "stone", "cobblestone"):
+        c.check(f"no {item} popped off", c.passes('execute unless entity @e[type=item,nbt={Item:{id:"minecraft:%s"}}]' % item))
     c.check("nothing left the ship", ship_cells(c) == 256, ship_cells(c))
     c.r("kill @e[tag=t_ghast]")
     c.reset_player()
+
+
+# ---------------------------------------------------------------- guns
+
+
+def gun_item(name, ammo=0, **parts):
+    """A crafted gun with this much in its magazine and these attachments."""
+    item = recipe_item(f"gun/{name}").replace('"ammo": 0', f'"ammo": {ammo}')
+    for part, on in parts.items():
+        item = item.replace(f'"{part}": 0', f'"{part}": {on}')
+    return item
+
+
+def gun_ammo(c):
+    return c.number('data get entity Tester SelectedItem.components."minecraft:custom_data".mobnet.gun.ammo')
+
+
+def gun_range(c, x, mob="husk", dist=6, nbt=""):
+    """An empty shooting range at x: the player at z 0 looks along +z at a mob that does not move."""
+    c.r("kill @e[tag=t_target]")
+    c.r("kill @e[type=item]")
+    c.r(f"fill {x - 3} -60 -3 {x + 3} -56 30 air")
+    c.reset_player(pos=(x + 0.5, -60, 0.5))
+    c.r(f"summon {mob} {x + 0.5} -60 {dist + 0.5} {{NoAI:1b,Silent:1b,PersistenceRequired:1b,Tags:[\"t_target\"]{nbt}}}")
+    if mob != "minecraft:player":
+        for a in ("max_health base set 1000", "armor base set 0"):
+            c.r(f"attribute @e[tag=t_target,limit=1] minecraft:{a}")
+        c.r("data modify entity @e[tag=t_target,limit=1] Health set value 1000f")
+
+
+def crouch(c, on):
+    """Sneaks or stands up, and waits until the gun is aimed or lowered."""
+    c.bot.sneak(on)
+    c.expect("sneaking aims" if on else "standing up stops aiming",
+             f"execute {'if' if on else 'unless'} entity @a[name=Tester,tag=mobnet.aim]")
+
+
+def aim_at(c, x, height, dist=6):
+    """Points the player at the front of the target, `height` blocks above the floor."""
+    eye = 1.27 if c.passes("execute if entity @a[name=Tester,predicate=mobnet:sneaking]") else EYE
+    yaw, pitch = look_rotation((x + 0.5, -60 + eye, 0.5), (x + 0.5, -60 + height, dist + 0.2))
+    c.r(f"{c.tp} Tester {x + 0.5} -60 0.5 {yaw:.3f} {pitch:.3f}")
+    c.bot.rot = (yaw, pitch)
+    time.sleep(0.15)
+
+
+def hold_gun(c, item):
+    c.r(f"item replace entity Tester weapon.mainhand with {item}")
+    c.r("scoreboard players set Tester mobnet.cd 0")
+    time.sleep(0.15)
+
+
+def shoot(c, held=0.15):
+    c.bot.use_item()
+    time.sleep(held)
+    c.bot.release_use()
+    time.sleep(0.2)
+
+
+def lost(c):
+    return round(1000 - c.number("data get entity @e[tag=t_target,limit=1] Health"), 2)
+
+
+@test
+def gun_shooting(c):
+    x = 500
+    c.r(f"forceload add {x - 16} -16 {x + 16} 32")
+    gun_range(c, x)
+    hold_gun(c, gun_item("longreach", 8))
+    crouch(c, True)  # aim, so the shot goes where it points
+    aim_at(c, x, 1.0)
+    before = c.bot.rot[1]
+    shoot(c, 0.4)
+    c.check("a body shot does its damage", lost(c) == 12, lost(c))
+    c.check("one click is one shot, even held", gun_ammo(c) == 7, gun_ammo(c))
+    c.check("recoil kicks the view up", c.bot.rot[1] < before - 2, f"{before} -> {c.bot.rot[1]}")
+    aim_at(c, x, 1.0)
+    shoot(c)
+    c.check("it cannot fire again at once", gun_ammo(c) == 7, gun_ammo(c))
+    time.sleep(1.4)
+    aim_at(c, x, 1.72)
+    shoot(c)
+    c.check("a headshot does 2.2x", lost(c) == 12 + 26.4, lost(c))
+    crouch(c, False)
+    c.expect("standing up stops aiming", "execute unless entity @a[name=Tester,tag=mobnet.aim]")
+    c.expect("and restores walking speed",
+             "execute unless entity @a[name=Tester,nbt={attributes:[{modifiers:[{id:\"mobnet:aim\"}]}]}]")
+
+    # automatic: hold to keep firing, at its own pace, and every bullet hurts
+    gun_range(c, x)
+    hold_gun(c, gun_item("vanguard", 24))
+    aim_at(c, x, 0.9, 6)
+    t0 = c.number("time query gametime")
+    c.bot.use_item()
+    time.sleep(2)
+    c.bot.release_use()
+    time.sleep(0.2)
+    ticks = c.number("time query gametime") - t0
+    shots = 24 - gun_ammo(c)
+    c.check("a rifle fires about every 7 ticks", ticks / 7 - 2.5 <= shots <= ticks / 7 + 1, f"{shots} shots in {ticks} ticks")
+    c.check("fast shots all hurt", lost(c) >= 2 * 5.5, f"{lost(c)} from {shots} shots")
+    left = gun_ammo(c)
+    time.sleep(0.6)
+    c.check("letting go stops it", gun_ammo(c) == left)
+
+    # empty
+    hold_gun(c, gun_item("kestrel", 0))
+    gun_range(c, x)
+    hold_gun(c, gun_item("kestrel", 0))
+    aim_at(c, x, 1.0)
+    shoot(c)
+    c.check("an empty gun does not shoot", lost(c) == 0 and gun_ammo(c) == 0)
+
+    # shotgun: several pellets, all at once
+    gun_range(c, x, dist=2)
+    hold_gun(c, gun_item("badger", 6))
+    aim_at(c, x, 0.9, 2)
+    shoot(c)
+    c.check("several pellets hit", 7.5 <= lost(c) <= 24, lost(c))
+    c.check("for one shell", gun_ammo(c) == 5)
+    c.r("kill @e[tag=t_target]")
+
+
+@test
+def gun_walls_and_friends(c):
+    x = 500
+    c.r(f"forceload add {x - 16} -16 {x + 16} 32")
+
+    def one_shot(wall=None, mob="husk", nbt="", sneak=True, height=1.0):
+        gun_range(c, x, mob, nbt=nbt)
+        if wall:
+            c.r(f"fill {x - 1} -60 3 {x + 1} -57 3 {wall}")
+        hold_gun(c, gun_item("longreach", 8))
+        crouch(c, True)
+        time.sleep(0.15)
+        aim_at(c, x, height)
+        shoot(c)
+        crouch(c, False)
+        c.check(f"the gun fired ({wall or mob})", gun_ammo(c) == 7)
+        if wall:
+            out = c.r(f"fill {x - 1} -60 3 {x + 1} -57 3 air replace {wall}")
+            c.check(f"{wall} is not broken", "12" in out, out)
+        return lost(c)
+
+    for wall, want in (("minecraft:stone", 0), ("minecraft:oak_planks", 7.2), ("minecraft:glass", 7.2),
+                       ("minecraft:white_wool", 7.2), ("minecraft:cobweb", 12), ("minecraft:oak_fence", 12)):
+        got = one_shot(wall)
+        c.check(f"damage through {wall}", got == want, f"{got}, expected {want}")
+    c.check("cows can be shot", one_shot(mob="cow", height=0.7) > 0)
+    c.check("villagers cannot", one_shot(mob="villager") == 0)
+    c.check("tamed wolves cannot", one_shot(mob="wolf", nbt=",Owner:[I;1,2,3,4]", height=0.5) == 0)
+
+    # other players: only once it is switched on
+    c.r("kill @e[tag=t_target]")
+    c.reset_player("Other", pos=(x + 0.5, -60, 6.5))
+    c.r("gamemode survival Other")
+    c.r("effect give Other minecraft:instant_health 1 5 true")
+    time.sleep(0.5)
+    for on in (False, True):
+        if on:
+            c.r("function mobnet:gun/pvp_on")
+        time.sleep(1.5)
+        hold_gun(c, gun_item("kestrel", 8))
+        crouch(c, True)
+        aim_at(c, x, 1.0)
+        c.r(f"{c.tp} Other {x + 0.5} -60 6.5")
+        time.sleep(4.5)  # EssentialsX protects players for 4 seconds after a teleport
+        hp = c.number("data get entity Other Health")
+        shoot(c)
+        after = c.number("data get entity Other Health")
+        c.check("the pistol fired", gun_ammo(c) == 7, gun_ammo(c))
+        crouch(c, False)
+        # a well-fed player can heal a little in between
+        c.check(f"players {'are' if on else 'are not'} hurt with PvP {'on' if on else 'off'}",
+                (3 <= hp - after <= 5) if on else after >= hp, f"{hp} -> {after}")
+    c.r("function mobnet:gun/pvp_off")
+    c.r(f"{c.tp} Other 8.5 -60 0.5")
+
+
+@test
+def gun_reload_and_attachments(c):
+    x = 500
+    c.r(f"forceload add {x - 16} -16 {x + 16} 32")
+    gun_range(c, x)
+    rounds = '*[minecraft:custom_data~{mobnet:{ammo:"rounds"}}]'
+    gun = "*[minecraft:custom_data~{mobnet:{gun:{}}}]"
+
+    def swap(wait=0.3):
+        c.bot.swap_hands()
+        time.sleep(wait)
+
+    hold_gun(c, gun_item("vanguard", 4))
+    swap(0.5)
+    c.expect("without ammo it stays empty", f"execute if items entity Tester weapon.mainhand {gun}")
+    c.check("and does not reload", c.number("scoreboard players get Tester mobnet.rl") == 0
+            if "none is set" not in c.r("scoreboard players get Tester mobnet.rl") else True)
+    c.r(f"give Tester {recipe_item('gun/rounds')} 30")
+    swap()
+    c.expect("the gun is back in the main hand", f"execute if items entity Tester weapon.mainhand {gun}")
+    c.expect("the other hand is empty", "execute unless items entity Tester weapon.offhand *")
+    c.check("reloading takes time", gun_ammo(c) == 4, gun_ammo(c))
+    c.check("it fills the magazine", wait_for(lambda: gun_ammo(c) == 24, 4), gun_ammo(c))
+    c.check("and uses only what fits", c.r(f"clear Tester {rounds} 0").split()[1] == "10", c.r(f"clear Tester {rounds} 0"))
+
+    hold_gun(c, gun_item("vanguard", 0))
+    swap()
+    c.bot.hold(3)
+    time.sleep(3)
+    c.bot.hold(0)
+    c.expect("the gun is held again", f"execute if items entity Tester weapon.mainhand {gun}")
+    c.check("switching items cancels the reload", gun_ammo(c) == 0, gun_ammo(c))
+    c.r("item replace entity Tester weapon.offhand with minecraft:shield")
+    swap()
+    c.check("a partial reload works", wait_for(lambda: gun_ammo(c) == 10, 4), gun_ammo(c))
+    c.expect("the shield is still in the other hand", "execute if items entity Tester weapon.offhand minecraft:shield")
+
+    part = lambda p: f"*[minecraft:custom_data~{{mobnet:{{att:\"{p}\"}}}}]"
+    fitted = lambda p, on: f"execute if items entity Tester weapon.mainhand *[minecraft:custom_data~{{mobnet:{{gun:{{{p}:{on}}}}}}}]"
+    for p in ("reddot", "supp", "grip", "scope"):
+        c.r(f"item replace entity Tester weapon.offhand with {recipe_item('gun/' + p)}")
+        swap()
+        c.expect(f"{p} is fitted", fitted(p, 1))
+        c.expect(f"{p} is used up", "execute unless items entity Tester weapon.offhand *")
+    c.expect("the scope replaced the red dot", fitted("reddot", 0))
+    c.expect("and the red dot came back", f"execute if items entity Tester container.* {part('reddot')}")
+    c.expect("the 3D model shows them", "execute if items entity Tester weapon.mainhand "
+             "*[minecraft:custom_model_data={flags:[false,true,true,true]}]")
+    c.check("ammo is untouched", gun_ammo(c) == 10, gun_ammo(c))
+    crouch(c, True)
+    time.sleep(0.2)
+    aim_at(c, x, 1.0)
+    before = c.bot.rot[1]
+    shoot(c, 0.1)
+    crouch(c, False)
+    n = 10 - gun_ammo(c)
+    c.check("a suppressor costs 15% damage", n >= 1 and abs(lost(c) - n * 4.675) < 0.05, f"{lost(c)} from {n}")
+    c.check("a foregrip cuts recoil", 0.5 * n < before - c.bot.rot[1] < 0.8 * n, f"{before} -> {c.bot.rot[1]}, {n} shots")
+    c.r("item replace entity Tester weapon.offhand with minecraft:shears")
+    swap()
+    for p in ("scope", "supp", "grip"):
+        c.expect(f"shears take off the {p}", fitted(p, 0))
+        c.expect(f"and give the {p} back", f"execute if items entity Tester container.* {part(p)}")
+    c.expect("the shears stay", "execute if items entity Tester weapon.offhand minecraft:shears")
+    c.r(f"item replace entity Tester weapon.mainhand with {gun_item('kestrel', 0)}")
+    c.r(f"item replace entity Tester weapon.offhand with {recipe_item('gun/scope')}")
+    swap()
+    c.expect("a scope does not fit a pistol", fitted("scope", 0))
+    c.expect("and is kept", f"execute if items entity Tester weapon.offhand {part('scope')}")
+    c.r(f"item replace entity Tester weapon.offhand with {gun_item('hornet', 3)}")
+    c.expect("a second gun goes back to the inventory", f"execute unless items entity Tester weapon.offhand {gun}")
+    c.expect("without being lost", "execute if items entity Tester container.* *[minecraft:custom_data~{mobnet:{gun:{id:\"hornet\",ammo:3}}}]")
+    c.r("kill @e[tag=t_target]")
+    c.reset_player()
+
+
+@test
+def gun_recipes(c):
+    """A crafter block really crafts each one."""
+    x, z = 500, 40
+    c.r(f"forceload add {x - 16} {z - 16} {x + 16} {z + 16}")
+    c.r("kill @e[type=item]")
+    example = {"#minecraft:planks": "minecraft:birch_planks", "#minecraft:wool": "minecraft:red_wool"}
+    for f in sorted((ROOT / "data/mobnet/recipe/gun").glob("*.json")):
+        r = json.loads(f.read_text())
+        if "pattern" in r:
+            grid = [(row * 3 + col, r["key"][ch]) for row, line in enumerate(r["pattern"]) for col, ch in enumerate(line) if ch != " "]
+        else:
+            grid = list(enumerate(r["ingredients"]))
+        c.r(f"setblock {x} -60 {z} minecraft:crafter[orientation=up_north]")
+        for slot, item in grid:
+            c.r(f"item replace block {x} -60 {z} container.{slot} with {example.get(item, item)}")
+        c.r(f"setblock {x + 1} -60 {z} minecraft:redstone_block")
+        comps = r["result"]["components"]
+        n = r["result"].get("count", 1)
+        ok = wait_for(lambda: c.passes("execute if entity @e[type=item,nbt={Item:{count:%d,components:{\"minecraft:item_model\":\"%s\"}}}]"
+                                       % (n, comps["minecraft:item_model"])), 3)
+        c.check(f"{f.stem} is crafted", ok, c.r("execute as @e[type=item] run data get entity @s Item"))
+        c.r(f"setblock {x + 1} -60 {z} air")
+        c.r(f"setblock {x} -60 {z} air")
+        c.r("kill @e[type=item]")
 
 
 # ---------------------------------------------------------------- runner
@@ -802,6 +1163,7 @@ def run(kind, only, plugins=()):
     results = []
     try:
         srv.rcon("forceload add -16 -32 480 32")  # every overworld test area stays loaded
+        srv.rcon("gamerule spawn_mobs false")  # wild slimes killed the bot in the middle of a test
         bot, other = Bot("Tester", port=PORT), Bot("Other", port=PORT)
         time.sleep(1)
         for fn in TESTS:

@@ -1,0 +1,31 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:iron_ingot",
+    "minecraft:gunpowder",
+    "minecraft:paper"
+  ],
+  "result": {
+    "id": "minecraft:poisonous_potato",
+    "count": 10,
+    "components": {
+      "minecraft:item_name": "Shells",
+      "minecraft:item_model": "mobnet:gun/shells",
+      "minecraft:custom_data": {
+        "mobnet": {
+          "ammo": "shells"
+        }
+      },
+      "minecraft:lore": [
+        {
+          "text": "Ammo: the Badger",
+          "color": "gray",
+          "italic": false
+        }
+      ],
+      "!minecraft:food": {},
+      "!minecraft:consumable": {}
+    }
+  }
+}

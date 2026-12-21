@@ -1,0 +1,69 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "group": "mobnet_netherite_harness",
+  "pattern": [
+    " D ",
+    "DHD",
+    " N "
+  ],
+  "key": {
+    "D": "minecraft:diamond",
+    "N": "minecraft:netherite_ingot",
+    "H": "minecraft:brown_harness"
+  },
+  "result": {
+    "id": "minecraft:brown_harness",
+    "components": {
+      "minecraft:item_name": [
+        {
+          "text": "Netherite-Plated "
+        },
+        {
+          "translate": "item.minecraft.brown_harness"
+        }
+      ],
+      "minecraft:item_model": "mobnet:harness/netherite_brown",
+      "minecraft:attribute_modifiers": [
+        {
+          "type": "minecraft:armor",
+          "id": "mobnet:harness_armor",
+          "amount": 19,
+          "operation": "add_value",
+          "slot": "body"
+        },
+        {
+          "type": "minecraft:armor_toughness",
+          "id": "mobnet:harness_armor_toughness",
+          "amount": 3,
+          "operation": "add_value",
+          "slot": "body"
+        },
+        {
+          "type": "minecraft:knockback_resistance",
+          "id": "mobnet:harness_knockback_resistance",
+          "amount": 0.1,
+          "operation": "add_value",
+          "slot": "body"
+        }
+      ],
+      "minecraft:rarity": "uncommon",
+      "minecraft:lore": [
+        {
+          "text": "Dyeing it removes the plating: dye first.",
+          "color": "gray",
+          "italic": false
+        }
+      ],
+      "minecraft:equippable": {
+        "slot": "body",
+        "allowed_entities": "#minecraft:can_equip_harness",
+        "asset_id": "mobnet:netherite_brown",
+        "equip_on_interact": true,
+        "can_be_sheared": true,
+        "equip_sound": "minecraft:entity.happy_ghast.equip",
+        "shearing_sound": "minecraft:entity.happy_ghast.unequip"
+      }
+    }
+  }
+}

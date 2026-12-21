@@ -1,0 +1,9 @@
+{
+  "criteria": {
+    "using": {
+      "trigger": "minecraft:using_item",
+      "conditions": { "item": { "predicates": { "minecraft:custom_data": { "mobnet": { "gun": {} } } } } }
+    }
+  },
+  "rewards": { "function": "mobnet:gun/using" }
+}

@@ -1,0 +1,30 @@
+{
+  "criteria": {
+    "has_gunpowder": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:gunpowder"
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "recipes": [
+      "mobnet:gun/kestrel",
+      "mobnet:gun/hornet",
+      "mobnet:gun/vanguard",
+      "mobnet:gun/badger",
+      "mobnet:gun/longreach",
+      "mobnet:gun/mammoth",
+      "mobnet:gun/reddot",
+      "mobnet:gun/scope",
+      "mobnet:gun/supp",
+      "mobnet:gun/grip",
+      "mobnet:gun/rounds",
+      "mobnet:gun/shells"
+    ]
+  }
+}

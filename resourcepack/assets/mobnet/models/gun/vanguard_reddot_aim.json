@@ -1,0 +1,22 @@
+{
+  "parent": "mobnet:gun/vanguard_reddot",
+  "display": {
+    "firstperson_righthand": {
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "translation": [
+        -8.96,
+        4.852,
+        1.5
+      ],
+      "scale": [
+        0.68,
+        0.68,
+        0.68
+      ]
+    }
+  }
+}
