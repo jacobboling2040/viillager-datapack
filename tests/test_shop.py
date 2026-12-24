@@ -342,8 +342,46 @@ def shop_list(c):
     c.told("nothing found", "No shop sells", c.buyer)
     c.say("shop list", c.buyer)
     c.told("everything", "page 1 of", c.buyer)
-    c.say("shop", c.buyer)
-    c.told("help for Java players", "/shop create", c.buyer)
+    c.say("shop create 5", c.buyer)
+    c.told("help for a mistyped command", "/shop create", c.buyer)
+
+
+@test
+def guide(c):
+    def shows(what, command, *texts):
+        c.buyer.dialog = None
+        c.say(command, c.buyer)
+        c.check(what, wait_for(lambda: c.buyer.dialog, 4) and all(t.encode() in c.buyer.dialog for t in texts), c.buyer.dialog)
+    shows("the contents", "shop", "How shops work", "Buying", "Making a shop", "Rules and problems", "/shop help 5", "Done")
+    shows("the same from help", "shop help", "How shops work")
+    shows("a page", "shop help 2", "/shop create 16 5 diamond", "Next: Looking after your shop", "All topics")
+    shows("the last page", "shop help 5", "land claim", "All topics")
+    c.check("nothing after the last page", b"Next:" not in c.buyer.dialog)
+    for odd in ("9", "0", "bread"):
+        shows(f"the contents for {odd}", f"shop help {odd}", "How shops work")
+
+
+@test
+def told_of_the_guide_on_joining(c):
+    """sales_while_away_and_a_restart checks that it happens only once."""
+    new = Bot("Newbie", port=PORT)
+    c.told("told", "/shop help", new)
+    new.close()
+
+
+@test
+def bedrock_guide(c):
+    c.say("shop", c.bed)
+    c.tap(c.bed, "Shops", "How shops work")
+    c.tap(c.bed, "How shops work", "Making a shop")
+    c.check("the steps are Bedrock's", "choose Make a shop" in (text := c.form(c.bed, "Making a shop")["content"]) and "`" not in text, text)
+    c.tap(c.bed, "Making a shop", "Next: Looking after your shop")
+    c.tap(c.bed, "Looking after your shop", "All topics")
+    c.tap(c.bed, "How shops work", "Done")
+    c.check("the form closes", wait_for(lambda: c.raw(c.bed) is None, 4), c.raw(c.bed))
+    c.say("shop help 5", c.bed)
+    c.check("no next on the last page", [b["text"] for b in c.form(c.bed, "Rules and problems")["buttons"]] == ["All topics", "Done"])
+    c.tap(c.bed, "Rules and problems", "Done")
 
 
 @test
@@ -432,6 +470,7 @@ def sales_while_away_and_a_restart(c):
     c.restart()
     c.r = c.srv.rcon
     c.buyer = Bot("Buyer", port=PORT)
+    c.bed = Bot(".Bed", port=PORT)
     time.sleep(3)
     c.check("the label is back, once", wait_for(lambda: "32 left" in c.label(46), 5), c.label(46))
     n = c.r(f"execute if entity @e[type=item,x=46,y={Y},z=0,dx=0,dy=2,dz=0]")
@@ -443,6 +482,7 @@ def sales_while_away_and_a_restart(c):
     c.open(c.buyer, 46)
     c.click(c.buyer, BUY)
     c.told("it still sells", "You bought", c.buyer)
+    c.check("not told of the guide again", not any(b"/shop help" in m for m in c.buyer.messages), c.buyer.messages)
 
 
 @test
@@ -468,7 +508,9 @@ def grief_prevention(c):
     c.r("give Buyer diamond 5")
     c.buyer.messages.clear()
     c.open(c.buyer, x)
-    c.check("no complaint about permission", not c.buyer.messages, c.buyer.messages)
+    # GriefPrevention also says when a new player's protection from fights ends
+    complaints = [m for m in c.buyer.messages if b"Now you can fight" not in m]
+    c.check("no complaint about permission", not complaints, complaints)
     c.click(c.buyer, BUY)
     c.told("a stranger can buy", "You bought", c.buyer)
     c.make(x + 1, stock=(64,))

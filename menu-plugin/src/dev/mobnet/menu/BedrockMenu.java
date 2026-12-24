@@ -138,6 +138,9 @@ public final class BedrockMenu extends JavaPlugin implements Listener {
                 menu.add("Teleport", () -> teleport(p));
             }
         }
+        if (getServer().getPluginManager().isPluginEnabled("Shop")) {
+            menu.add("Shops", () -> run(p, "shop"));
+        }
         menu.add("Find my graves", () -> run(p, "minecraft:trigger mobnet.graves"));
         if (isPriest(p)) {
             menu.add("Priest", () -> priest(p));

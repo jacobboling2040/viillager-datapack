@@ -26,6 +26,7 @@ import java.util.stream.Collectors;
 import java.util.stream.Stream;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.TranslatableComponent;
+import net.kyori.adventure.text.event.ClickEvent;
 import net.kyori.adventure.text.format.NamedTextColor;
 import net.kyori.adventure.text.format.TextDecoration;
 import net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer;
@@ -86,6 +87,7 @@ public final class ShopPlugin extends JavaPlugin implements Listener {
 
     private final Map<Pos, Shop> shops = new LinkedHashMap<>();
     private final NamespacedKey decoration = new NamespacedKey(this, "decoration");
+    private final NamespacedKey toldOfGuide = new NamespacedKey(this, "told_of_guide");
     private Forms forms; // null without Floodgate
 
     @Override
@@ -635,6 +637,7 @@ public final class ShopPlugin extends JavaPlugin implements Listener {
     @EventHandler
     public void onJoin(PlayerJoinEvent event) {
         Player p = event.getPlayer();
+        tellOfGuide(p);
         List<Shop> own = shops.values().stream().filter(s -> s.owner.equals(p.getUniqueId())).toList();
         if (own.isEmpty()) {
             return;
@@ -659,6 +662,20 @@ public final class ShopPlugin extends JavaPlugin implements Listener {
             }
             save();
         }, 40);
+    }
+
+    /** Once per player, ever. */
+    private void tellOfGuide(Player p) {
+        if (p.getPersistentDataContainer().has(toldOfGuide)) {
+            return;
+        }
+        getServer().getScheduler().runTaskLater(this, () -> { // after the other messages of joining
+            if (p.isOnline()) {
+                p.sendMessage(Component.text("New: player shops! Type /shop help to see how they work.", NamedTextColor.GREEN)
+                        .clickEvent(ClickEvent.runCommand("/shop help")));
+                p.getPersistentDataContainer().set(toldOfGuide, PersistentDataType.BOOLEAN, true);
+            }
+        }, 60);
     }
 
     // ---------------------------------------------------------------- the command
@@ -695,13 +712,21 @@ public final class ShopPlugin extends JavaPlugin implements Listener {
                 }
             } else if (what.equals("list")) {
                 list(p, String.join(" ", Arrays.copyOfRange(args, 1, args.length)));
-            } else if (args.length == 0 && forms != null && forms.isBedrock(p)) {
-                forms.menu(p, looked);
+            } else if (args.length == 0 || what.equals("help")) {
+                Integer page = args.length > 1 ? number(args[1]) : null;
+                if (forms == null || !forms.isBedrock(p)) {
+                    Guide.show(p, page == null ? 0 : page);
+                } else if (args.length == 0) {
+                    forms.menu(p, looked);
+                } else {
+                    forms.guide(p, page == null ? 0 : page);
+                }
             } else {
                 p.sendMessage(Component.text("""
                         /shop create <amount> <price> [currency] - hold what you sell and look at an empty chest
                         /shop remove - close the shop you look at
-                        /shop list [item or page] - what is for sale, and where""", NamedTextColor.YELLOW));
+                        /shop list [item or page] - what is for sale, and where
+                        /shop help - how shops work, step by step""", NamedTextColor.YELLOW));
             }
         }
 
@@ -710,7 +735,7 @@ public final class ShopPlugin extends JavaPlugin implements Listener {
             String typed = args.length == 0 ? "" : args[args.length - 1].toLowerCase(Locale.ROOT);
             Stream<String> options = Stream.of();
             if (args.length <= 1) {
-                options = Stream.of("create", "remove", "list");
+                options = Stream.of("create", "remove", "list", "help");
             } else if (args[0].equalsIgnoreCase("create") && args.length <= 3) {
                 options = args.length == 2 ? Stream.of("1", "16", "64") : Stream.of("1", "5", "10");
             } else if (args[0].equalsIgnoreCase("create") && args.length == 4) {

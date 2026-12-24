@@ -356,7 +356,7 @@ Floodgate, and EssentialsX for homes and teleporting. Copy `BedrockMenu.jar` int
 
 | Who | What they see |
 |---|---|
-| Everyone | Homes (go, set, delete), Teleport (ask to go to a player or bring one), teleport requests to accept or deny, Find my graves |
+| Everyone | Homes (go, set, delete), Teleport (ask to go to a player or bring one), teleport requests to accept or deny, Shops (with `Shop.jar`), Find my graves |
 | The priest | Also every priest command |
 | Operators | Also teleport now, kick, ban, clear inventory, the net, upgrade and gun PvP functions, and a searchable list of all commands |
 
@@ -393,6 +393,8 @@ server's `plugins/` folder and restart. It needs no other plugin; with Floodgate
 - **Find shops:** `/shop list`, `/shop list 2` for the next page, or `/shop list bread` to search.
 - **With GriefPrevention:** anyone can buy at a shop inside a claim, without any trust. Making a shop there needs the
   same trust as breaking the chest.
+- **Learn how:** `/shop help` opens a step-by-step guide in a window, for Java and Bedrock. Each player gets one chat
+  message pointing to it, the first time they join. On Java, `/shop` alone opens it too.
 - **Bedrock:** `/shop` opens a menu to make a shop and browse what's for sale. Tapping a shop opens a form to buy, or to
   stock, change or close your own.
 

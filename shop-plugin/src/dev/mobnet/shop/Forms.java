@@ -62,7 +62,34 @@ final class Forms {
         }
         buttons.put("What's for sale", () -> list(p, plugin.forSale(), 0));
         buttons.put("My shops", () -> list(p, plugin.forSale().stream().filter(s -> s.owner.equals(p.getUniqueId())).toList(), 0));
+        buttons.put(Guide.TITLE, () -> guide(p));
         simple(p, "Shops", "", buttons);
+    }
+
+    void guide(Player p) {
+        Map<String, Runnable> buttons = new LinkedHashMap<>();
+        for (int i = 1; i <= Guide.BEDROCK.size(); i++) {
+            int number = i;
+            buttons.put(Guide.BEDROCK.get(i - 1).title(), () -> guide(p, number));
+        }
+        buttons.put("Done", () -> { });
+        simple(p, Guide.TITLE, Guide.INTRO, buttons);
+    }
+
+    /** The contents for page 0, or a page from 1. */
+    void guide(Player p, int number) {
+        if (number < 1 || number > Guide.BEDROCK.size()) {
+            guide(p);
+            return;
+        }
+        Guide.Page page = Guide.BEDROCK.get(number - 1);
+        Map<String, Runnable> buttons = new LinkedHashMap<>();
+        if (number < Guide.BEDROCK.size()) {
+            buttons.put("Next: " + Guide.BEDROCK.get(number).title(), () -> guide(p, number + 1));
+        }
+        buttons.put("All topics", () -> guide(p));
+        buttons.put("Done", () -> { });
+        simple(p, page.title(), String.join("\n\n", page.lines()), buttons);
     }
 
     /** A click on a shop's chest. */

@@ -43,6 +43,7 @@ COMMANDS = 16
 DISCONNECT = 32
 KEEP_ALIVE_IN = 45
 OPEN_SCREEN = 60
+SHOW_DIALOG = 143
 RESPAWN = 84
 PLAYER_POSITION = 73
 PLAYER_ROTATION = 74
@@ -99,6 +100,7 @@ class Bot:
         self.seq = 0
         self.screen = None  # id of the open container, if any
         self.messages = []  # raw system chat packets
+        self.dialog = None  # raw packet of the last dialog shown
         self.command_tree = b""  # the commands the server offers this player
         self._loading = True
         self.pos = (0.0, 0.0, 0.0)
@@ -224,6 +226,8 @@ class Bot:
                 self.alive = True
         elif pid == SYSTEM_CHAT:
             self.messages.append(d)
+        elif pid == SHOW_DIALOG:
+            self.dialog = d
         elif pid == COMMANDS:
             self.command_tree = d
         elif pid == OPEN_SCREEN:
