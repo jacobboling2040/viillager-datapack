@@ -1,0 +1,28 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:snow_block",
+    "minecraft:snow_block"
+  ],
+  "result": {
+    "id": "minecraft:trial_key",
+    "count": 32,
+    "components": {
+      "minecraft:item_name": "Packed Snowballs",
+      "minecraft:item_model": "mobnet:gun/snowballs",
+      "minecraft:custom_data": {
+        "mobnet": {
+          "ammo": "snowballs"
+        }
+      },
+      "minecraft:lore": [
+        {
+          "text": "Ammo: the Blizzard",
+          "color": "gray",
+          "italic": false
+        }
+      ]
+    }
+  }
+}

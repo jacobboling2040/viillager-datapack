@@ -1,0 +1,38 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "KKK",
+    "W W"
+  ],
+  "key": {
+    "K": "minecraft:red_wool",
+    "W": "minecraft:white_wool"
+  },
+  "result": {
+    "id": "minecraft:trial_key",
+    "count": 1,
+    "components": {
+      "minecraft:item_name": "Santa Hat",
+      "minecraft:item_model": "mobnet:xmas/santa_hat",
+      "minecraft:custom_data": {
+        "mobnet": {
+          "treat": "santa_hat"
+        }
+      },
+      "minecraft:lore": [
+        {
+          "text": "Ho ho ho!",
+          "color": "gray",
+          "italic": false
+        }
+      ],
+      "minecraft:max_stack_size": 1,
+      "minecraft:equippable": {
+        "slot": "head",
+        "equip_sound": "minecraft:item.armor.equip_leather",
+        "swappable": true
+      }
+    }
+  }
+}

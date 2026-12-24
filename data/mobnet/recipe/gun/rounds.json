@@ -20,7 +20,7 @@
       },
       "minecraft:lore": [
         {
-          "text": "Ammo: every gun but the Badger",
+          "text": "Ammo: every other gun",
           "color": "gray",
           "italic": false
         }

@@ -4,6 +4,8 @@ execute as @a[scores={mobnet.death=1..}] at @s run function mobnet:grave/died
 # players caught in a net (after deaths, which take the net off its carrier)
 execute as @a[scores={mobnet.caught=1..}] at @s run function mobnet:player/tick
 execute as @e[type=interaction,tag=mobnet.grave] if data entity @s attack at @s run function mobnet:grave/hit
+# new graves, and ones made before this existed, get the gravestone Bedrock players see
+execute as @e[type=item_display,tag=mobnet.grave_model,tag=!mobnet.has_bedrock] at @s run function mobnet:grave/bedrock
 # once a second, remember where each player last stood safely (for graves after a void death)
 scoreboard players add #safe mobnet.tmp 1
 execute if score #safe mobnet.tmp matches 20.. as @a[gamemode=!spectator,predicate=mobnet:on_ground] at @s run function mobnet:grave/spot/track
@@ -37,3 +39,5 @@ scoreboard players add #breed mobnet.tmp 1
 execute if score #breed mobnet.tmp matches 20.. run function mobnet:villager/breed_cooldown
 
 function mobnet:gun/tick
+
+function mobnet:xmas/tick

@@ -19,12 +19,14 @@
       "mobnet:gun/badger",
       "mobnet:gun/longreach",
       "mobnet:gun/mammoth",
+      "mobnet:gun/blizzard",
       "mobnet:gun/reddot",
       "mobnet:gun/scope",
       "mobnet:gun/supp",
       "mobnet:gun/grip",
       "mobnet:gun/rounds",
-      "mobnet:gun/shells"
+      "mobnet:gun/shells",
+      "mobnet:gun/snowballs"
     ]
   }
 }

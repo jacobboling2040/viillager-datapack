@@ -1,0 +1,39 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " D ",
+    "PTP",
+    "P P"
+  ],
+  "key": {
+    "D": "minecraft:red_dye",
+    "P": "#minecraft:planks",
+    "T": "minecraft:torch"
+  },
+  "result": {
+    "id": "minecraft:carrot_on_a_stick",
+    "count": 1,
+    "components": {
+      "minecraft:item_name": "Nutcracker",
+      "minecraft:item_model": "mobnet:xmas/nutcracker",
+      "minecraft:custom_data": {
+        "mobnet": {
+          "xmas": {
+            "id": "nutcracker"
+          }
+        }
+      },
+      "minecraft:lore": [
+        {
+          "text": "Right-click to crack a nut",
+          "color": "gray",
+          "italic": false
+        }
+      ],
+      "!minecraft:max_damage": {},
+      "!minecraft:damage": {},
+      "minecraft:max_stack_size": 64
+    }
+  }
+}

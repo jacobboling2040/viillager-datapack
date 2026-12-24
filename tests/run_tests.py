@@ -228,6 +228,31 @@ def grave_end(c):
 
 
 @test
+def grave_shows_on_bedrock(c):
+    """Geyser cannot show item displays, so a grave also has an armor stand wearing the gravestone."""
+    die_at(c, "minecraft:overworld", (130, -60, 0))
+    stand = "@e[type=armor_stand,tag=mobnet.grave_bedrock]"
+    model = "@e[type=item_display,tag=mobnet.grave_model,limit=1]"
+    c.expect("the grave has an armor stand", f"execute if entity {stand}")
+    c.check("Java players see nothing extra", c.passes(
+        f'execute if items entity {stand} armor.head minecraft:paper[item_model="minecraft:air"]'))
+    turn = (c.number(f"data get entity {stand[:-1]},limit=1] Rotation[0]") - c.number(f"data get entity {model} Rotation[0]")) % 360
+    c.check("it faces the same way as the Java model", turn == 180, turn)
+    # graves from before this version get one too, and only one
+    c.r(f"kill {stand}")
+    c.r(f"tag {model} remove mobnet.has_bedrock")
+    c.expect("an old grave gets its armor stand", f"execute if entity {stand}")
+    time.sleep(0.3)
+    n = c.r(f"execute if entity {stand}")
+    c.check("only one armor stand", n.endswith("Count: 1"), n)
+    c.r("execute as @e[type=marker,tag=mobnet.grave_data,limit=1] run scoreboard players operation #t mobnet.tmp = @s mobnet.grave")
+    c.check("it belongs to the grave", c.passes(f"execute as {stand} if score @s mobnet.grave = #t mobnet.tmp"))
+    gid = int(c.number("data get storage mobnet:backup graves[0].id"))
+    c.r(f"execute as Tester at @s run function mobnet:grave/recover {{id:{gid}}}")
+    c.expect("opening the grave removes it", "execute unless entity @e[tag=mobnet.grave]")
+
+
+@test
 def grave_recover_from_backup(c):
     c.r("kill @e[tag=mobnet.grave]")
     c.r("data modify storage mobnet:graves list set value []")
@@ -1271,13 +1296,13 @@ def gun_items_from_potatoes(c):
 
 
 @test
-def gun_recipes(c):
+def crafting_gun_and_xmas_recipes(c):
     """A crafter block really crafts each one."""
     x, z = 500, 40
     c.r(f"forceload add {x - 16} {z - 16} {x + 16} {z + 16}")
     c.r("kill @e[type=item]")
-    example = {"#minecraft:planks": "minecraft:birch_planks", "#minecraft:wool": "minecraft:red_wool"}
-    for f in sorted((ROOT / "data/mobnet/recipe/gun").glob("*.json")):
+    example = {"#minecraft:planks": "minecraft:birch_planks", "#minecraft:wool": "minecraft:red_wool", "#minecraft:leaves": "minecraft:spruce_leaves", "#minecraft:eggs": "minecraft:egg"}
+    for f in sorted([*(ROOT / "data/mobnet/recipe/gun").glob("*.json"), *(ROOT / "data/mobnet/recipe/xmas").glob("*.json")]):
         r = json.loads(f.read_text())
         if "pattern" in r:
             grid = [(row * 3 + col, r["key"][ch]) for row, line in enumerate(r["pattern"]) for col, ch in enumerate(line) if ch != " "]
@@ -1295,6 +1320,370 @@ def gun_recipes(c):
         c.r(f"setblock {x + 1} -60 {z} air")
         c.r(f"setblock {x} -60 {z} air")
         c.r("kill @e[type=item]")
+
+
+# ---------------------------------------------------------------- Christmas
+
+
+XM = "@e[type=interaction,tag=mobnet.xmas,distance=..40]"
+
+
+def xmas_spot(c, x, z=0, name="Tester"):
+    """An empty, flat test area with the player at x z, looking along +z."""
+    for cmd in (f"forceload add {x - 24} {z - 24} {x + 24} {z + 24}", f"fill {x - 12} -60 {z - 12} {x + 12} -48 {z + 12} air",
+                f"execute positioned {x} -60 {z} run kill @e[tag=mobnet.xmas,distance=..60]", f"execute positioned {x} -60 {z} run kill @e[type=item,distance=..60]"):
+        c.r(cmd)
+    c.reset_player(name, pos=(x + .5, -60, z + .5))
+
+
+def click_at(c, target, bot=None, name="Tester"):
+    """Turn to a point and right-click with the held item."""
+    bot = bot or c.bot
+    yaw, pitch = look_rotation((bot.pos[0], bot.pos[1] + EYE, bot.pos[2]), target)
+    c.r(f"tp {name} {bot.pos[0]} {bot.pos[1]} {bot.pos[2]} {yaw:.3f} {pitch:.3f}")
+    time.sleep(.25)
+    bot.look(yaw, pitch)
+    time.sleep(.1)
+    bot.use_item()
+    time.sleep(.45)
+
+
+def box_id(c, near, bot=None, radius=1.5):
+    eid = wait_for(lambda: (bot or c.bot).find("interaction", near, radius), 3)
+    c.check(f"a click box near {near}", eid is not None)
+    return eid
+
+
+def hold_xmas(c, name, n=1, who="Tester"):
+    c.r(f"item replace entity {who} weapon.mainhand with {recipe_item('xmas/' + name)} {n}")
+
+
+def model_at(x, y, z, name, r=1):
+    return f'execute positioned {x} {y} {z} if entity @e[type=item_display,distance=..{r},nbt={{item:{{components:{{"minecraft:item_model":"mobnet:xmas/{name}"}}}}}}]'
+
+
+@test
+def xmas_decorations(c):
+    x = 700
+    xmas_spot(c, x)
+    lights = {"candy_cane_post": 9, "snow_globe": 10, "nutcracker": 11, "star_red": 13}
+    for name, level in lights.items():
+        hold_xmas(c, name, 2)
+        click_at(c, (x + .5, -60, 2.5))
+        c.expect(f"{name} stands there", model_at(x + .5, -59.5, 2.5, name))
+        c.expect(f"{name} has its marker", f"execute if block {x} -60 2 minecraft:light[level={level}]")
+        c.expect(f"{name} is paid for", "execute if items entity Tester weapon.mainhand *[count=1]")
+        c.expect(f"{name} faces the player", f"execute positioned {x + .5} -59.5 2.5 if entity @e[type=item_display,tag=mobnet.xroot,distance=..1,y_rotation=-1..1]")
+        click_at(c, (x + .5, -60, 2.5))
+        c.expect("no second one in the same spot", "execute if items entity Tester weapon.mainhand *[count=1]")
+        c.r("clear Tester")
+        eid = box_id(c, (x + .5, -60, 2.5))
+        c.bot.interact(eid)
+        c.bot.attack(eid)
+        c.expect(f"punching takes {name} away", f"execute positioned {x} -60 0 unless entity @e[tag=mobnet.xmas,distance=..40]")
+        c.expect("and its marker", f"execute if block {x} -60 2 air")
+        c.expect(f"{name} comes back", f'execute positioned {x} -60 2 if entity @e[type=item,distance=..6,nbt={{Item:{{components:{{"minecraft:item_model":"mobnet:xmas/{name}"}}}}}}]')
+        c.r("kill @e[type=item]")
+        c.r("clear Tester")
+    hold_xmas(c, "snow_globe")
+    c.r("item replace entity Tester weapon.offhand with air")
+    click_at(c, (x + .5, -56, 40))
+    c.expect("nothing is placed in the air", f"execute positioned {x} -60 0 unless entity @e[tag=mobnet.xmas,distance=..40]")
+    c.reset_player(pos=(x + .5, -60, .5))
+
+
+@test
+def xmas_wall_decorations(c):
+    """On each side of a pillar, facing away from it."""
+    x = 700
+    for name, base in (("stocking", 0), ("wreath", 4)):
+        # where the player stands, the wall's click point, the cell, look direction
+        for face, (px, pz, tx, tz, cx, cz) in enumerate(((.5, .5, .5, 3, 0, 2), (6.5, 3.5, 1, 3.5, 1, 3), (.5, 6.5, .5, 4, 0, 4), (-5.5, 3.5, 0, 3.5, -1, 3))):
+            xmas_spot(c, x)
+            c.r(f"fill {x} -60 3 {x} -57 3 stone")
+            c.reset_player(pos=(x + px, -60, pz))
+            hold_xmas(c, name)
+            # walk up close enough
+            sx, sz = (px, pz) if face in (0, 2) else (px - 2 if face == 1 else px + 2, pz)
+            c.reset_player(pos=(x + sx, -60, sz))
+            hold_xmas(c, name)
+            click_at(c, (x + tx, -58.6, tz))
+            c.expect(f"{name} hangs, marker {base + face}", f"execute if block {x + cx} -59 {cz} minecraft:light[level={base + face}]")
+            yaw = (0, 90, 180, 270)[face]
+            c.expect("turned to the player", f"execute positioned {x + cx + .5} -58.5 {cz + .5} if entity @e[type=item_display,tag=mobnet.xroot,distance=..0.2,y_rotation={yaw - 1}..{yaw + 1}]"
+                     if yaw < 180 else f"execute positioned {x + cx + .5} -58.5 {cz + .5} if entity @e[type=item_display,tag=mobnet.xroot,distance=..0.2]")
+    xmas_spot(c, x)
+    hold_xmas(c, "wreath")
+    click_at(c, (x + .5, -60, 2.5))
+    c.expect("a wreath needs a wall", f"execute positioned {x} -60 0 unless entity @e[tag=mobnet.xmas,distance=..40]")
+    c.expect("and is kept", "execute if items entity Tester weapon.mainhand *[custom_data~{mobnet:{xmas:{id:\"wreath\"}}}]")
+    c.reset_player()
+
+
+@test
+def xmas_tree(c):
+    x = 700
+    xmas_spot(c, x)
+    c.r(f"setblock {x + 2} -58 3 stone")
+    hold_xmas(c, "tree")
+    click_at(c, (x + .5, -60, 3.5))
+    c.expect("no tree without room", f"execute positioned {x} -60 0 unless entity @e[tag=mobnet.xmas,distance=..40]")
+    c.expect("the kit is kept", "execute if items entity Tester weapon.mainhand *")
+    c.r(f"setblock {x + 2} -58 3 air")
+    click_at(c, (x + .5, -60, 3.5))
+    for part, r in (("tree_lower", 1), ("tree_upper", 1), ("star_gold", 1)):
+        c.expect(f"{part} is there", model_at(x + .5, -59.5, 3.5, part, r))
+    for y, level in ((-60, 8), (-54, 13)):
+        c.expect(f"marker at {y}", f"execute if block {x} {y} 3 minecraft:light[level={level}]")
+    c.expect("the kit is used up", "execute unless items entity Tester weapon.mainhand *")
+    # presents fit under the branches
+    hold_xmas(c, "star_blue")
+    c.bot.interact(box_id(c, (x + .5, -59, 3.5), radius=.3))
+    c.expect("a blue star goes on top", model_at(x + .5, -59.5, 3.5, "star_blue"))
+    c.expect("and is used up", "execute unless items entity Tester weapon.mainhand *")
+    c.expect("the tree's own star is not given out", f"execute positioned {x} -60 0 unless entity @e[type=item,distance=..30]")
+    c.bot.attack(box_id(c, (x + .5, -60, 3.5), radius=.3))
+    c.expect_not("a bare hand does not fell it", f"execute positioned {x} -60 0 unless entity @e[tag=mobnet.xtree,distance=..40]", .5)
+    c.r("item replace entity Tester weapon.mainhand with shears")
+    c.bot.attack(box_id(c, (x + .5, -59, 3.5), radius=.3))
+    c.expect("shears take it down", f"execute positioned {x} -60 0 unless entity @e[tag=mobnet.xmas,distance=..40]")
+    left = c.r(f"fill {x - 3} -60 0 {x + 3} -52 6 air replace minecraft:light")
+    c.check("no marker is left", "No blocks" in left, left)
+    time.sleep(1)  # the star drops at the player
+    got = lambda n: f"execute if items entity Tester container.* *[item_model=\"mobnet:xmas/{n}\"]"
+    c.r(f"tp Tester {x + .5} -60 3.5")
+    c.expect("the kit comes back", got("tree"))
+    c.expect("so does the blue star", got("star_blue"))
+    c.reset_player()
+
+
+@test
+def xmas_lights(c):
+    x = 700
+    for (ax, ay, az), (bx, by, bz) in (((x + 3.5, -57, 6), (x - 2.5, -57, 6)), ((x + .5, -57, 6), (x + .5, -60, 1.8)), ((x + 3.5, -58, 6), (x + 3.5, -57, 6))):
+        xmas_spot(c, x)
+        c.r(f"fill {x - 6} -60 6 {x + 6} -56 6 stone")
+        c.reset_player(pos=(x + .5, -60, 3.5))
+        hold_xmas(c, "lights", 2)
+        click_at(c, (ax, ay, az))
+        c.expect("the first end hangs, nothing paid yet", "execute if items entity Tester weapon.mainhand *[count=2]")
+        click_at(c, (bx, by, bz))
+        c.expect("the string is paid for", "execute if items entity Tester weapon.mainhand *[count=1]")
+        n = round(math.dist((ax, ay, az), (bx, by, bz)))
+        pieces = lambda: c.r(f"execute positioned {x} -60 0 as @e[type=item_display,distance=..40,nbt={{item:{{components:{{\"minecraft:item_model\":\"mobnet:xmas/lights_segment\"}}}}}}] run data get entity @s Pos")
+        k = pieces().count("entity data")
+        c.check(f"about one piece per block ({n})", max(1, n - 1) <= k <= n + 1, f"{k}: {pieces()}")
+        c.check("all between the ends", all(min(ax, bx) - .6 < float(p) < max(ax, bx) + .6 for p in re.findall(r"\[(-?[\d.]+)d,", pieces())), pieces())
+        c.expect("it gives light", f"execute positioned {x} -60 0 if entity @e[tag=mobnet.xlit,distance=..40]")
+        # punch one end
+        c.r("clear Tester")
+        c.bot.attack(box_id(c, (ax, ay, az), radius=.8))
+        c.expect("punching an end takes all of it down", f"execute positioned {x} -60 0 unless entity @e[tag=mobnet.xmas,distance=..40]")
+        left = c.r(f"fill {x - 6} -60 -2 {x + 6} -56 6 air replace minecraft:light")
+        c.check("no light is left", "No blocks" in left, left)
+        c.expect("and gives it back, once", f"execute positioned {x} -60 0 store result score #t mobnet.tmp if entity @e[type=item,distance=..40]")
+        c.check("one item", c.number("scoreboard players get #t mobnet.tmp") == 1)
+    # too far: the second click starts over
+    xmas_spot(c, x)
+    c.r(f"forceload add {x - 24} -24 {x + 48} 24")
+    hold_xmas(c, "lights", 2)
+    click_at(c, (x + .5, -60, 2.5))
+    c.reset_player(pos=(x + 20.5, -60, .5))
+    hold_xmas(c, "lights", 2)
+    click_at(c, (x + 20.5, -60, 2.5))
+    c.expect("still two", "execute if items entity Tester weapon.mainhand *[count=2]")
+    c.expect("just one loose end", "execute store result score #t mobnet.tmp if entity @e[type=interaction,tag=mobnet.xstart]")
+    c.check("one loose end", c.number("scoreboard players get #t mobnet.tmp") == 1)
+    click_at(c, (x + 20.5, -60, 2.5))
+    c.expect("clicking it again cancels", "execute unless entity @e[tag=mobnet.xmas]")
+    c.reset_player()
+
+
+@test
+def xmas_presents(c):
+    x = 700
+    xmas_spot(c, x)
+    c.reset_player("Other", pos=(x + 2.5, -60, 2.5))
+    hold_xmas(c, "present")
+    click_at(c, (x + .5, -60, 2.5))
+    c.expect("the present is down", f"execute if block {x} -60 2 minecraft:structure_void")
+    near = (x + .5, -60, 2.5)
+    P = f"execute positioned {x} -60 2 if entity @e[type=interaction,tag=mobnet.xmas,distance=..3"
+    eid = box_id(c, near)
+    for i, item in enumerate(("minecraft:diamond 12", 'minecraft:diamond_sword[enchantments={"minecraft:sharpness":5},custom_name="Gift"]')):
+        c.r(f"item replace entity Tester weapon.mainhand with {item}")
+        time.sleep(.4)
+        c.bot.interact(eid)
+        c.expect(f"stack {i + 1} goes in", "execute unless items entity Tester weapon.mainhand *")
+    oid = box_id(c, near, c.other)
+    c.other.interact(oid)
+    c.expect_not("nobody can open it before it is addressed", f"execute positioned {x} -60 2 unless entity @e[type=interaction,tag=mobnet.xmas,distance=..3]", .5)
+    c.other.attack(oid)
+    c.expect_not("or take it", f"execute positioned {x} -60 2 unless entity @e[type=interaction,tag=mobnet.xmas,distance=..3]", .5)
+    c.bot.sneak(True)
+    time.sleep(.2)
+    c.bot.interact(eid, sneaking=True)
+    time.sleep(.2)
+    c.bot.sneak(False)
+    c.expect("it is for Other", f"execute positioned {x} -60 2 as @e[type=interaction,tag=mobnet.xmas,distance=..3] if score @s mobnet.xto = Other mobnet.xpid")
+    c.expect("the label names them", f'execute positioned {x} -60 2 if data entity @e[type=text_display,tag=mobnet.xlabel,distance=..3,limit=1] text.extra[{{insertion:"Other"}}]')
+    time.sleep(.4)
+    c.other.interact(oid)
+    c.expect("Other opens it", f"execute positioned {x} -60 2 unless entity @e[tag=mobnet.xmas,distance=..5]")
+    c.expect("the marker is gone", f"execute if block {x} -60 2 air")
+    c.r(f"tp Other {x + .5} -60 2.5")
+    c.expect("Other gets the diamonds", "execute if items entity Other container.* minecraft:diamond[count=12]")
+    c.expect("and the sword as it was", 'execute if items entity Other container.* minecraft:diamond_sword[enchantments~[{enchantments:"minecraft:sharpness",levels:5}]]')
+    # the giver changes their mind
+    c.reset_player("Other", pos=(x + 8.5, -60, 2.5))
+    c.r("kill @e[type=item]")
+    hold_xmas(c, "present")
+    click_at(c, (x + .5, -60, 2.5))
+    c.r("item replace entity Tester weapon.mainhand with minecraft:emerald 5")
+    time.sleep(.4)
+    eid = box_id(c, near)
+    c.bot.interact(eid)
+    c.expect("emeralds go in", "execute unless items entity Tester weapon.mainhand *")
+    c.bot.sneak(True)
+    time.sleep(.4)
+    for _ in range(2):  # Other, then everyone
+        c.bot.interact(eid, sneaking=True)
+        time.sleep(.5)
+    c.bot.sneak(False)
+    c.expect("for everyone", f"execute positioned {x} -60 2 if entity @e[type=interaction,tag=mobnet.xmas,distance=..3,scores={{mobnet.xto=-1}}]")
+    c.bot.attack(eid)
+    c.r(f"tp Tester {x + .5} -60 2.5")
+    c.expect("the giver gets the emeralds back", "execute if items entity Tester container.* minecraft:emerald[count=5]")
+    c.expect("and the present", 'execute if items entity Tester container.* *[item_model="mobnet:xmas/present"]')
+    c.reset_player("Other")
+    c.reset_player()
+
+
+@test
+def xmas_antlers(c):
+    x = 700
+    xmas_spot(c, x)
+    uuid = c.r("data get entity Tester UUID").split("data: ")[1]
+    ant = "@e[type=item_display,tag=mobnet.antlers]"
+    for kind in ("wolf", "cat"):
+        c.r(f"summon {kind} {x + .5} -60 2.5 {{Tags:[\"t_pet\"],NoAI:1b,CollarColor:4b}}")
+        hold_xmas(c, "antlers", 2)
+        yaw, pitch = look_rotation((x + .5, -60 + EYE, .5), (x + .5, -59.6, 2.5))
+        c.r(f"tp Tester {x + .5} -60 .5 {yaw} {pitch}")
+        time.sleep(.3)
+        pet = wait_for(lambda: c.bot.find(kind, (x + .5, -60, 2.5)) or next((e for e, v in c.bot.entities.items() if math.dist(v[1:], (x + .5, -60, 2.5)) < .3), None), 3)
+        c.r(f"data modify entity @e[tag=t_pet,limit=1] Owner set value {uuid}")
+        c.bot.interact(pet)
+        # wild wolves and cats do not react to the click, tame ones sit down
+        c.expect(f"the {kind} wears antlers", "execute as @e[tag=t_pet] on passengers if entity @s[tag=mobnet.antlers]")
+        c.expect("collar turns green", "execute if entity @e[tag=t_pet,nbt={CollarColor:13b}]")
+        c.expect("one pair used", "execute if items entity Tester weapon.mainhand *[count=1]")
+        c.r("rotate @e[tag=t_pet,limit=1] 70 0")
+        c.expect("they turn with it", f"execute if entity {ant[:-1]},y_rotation=65..75]")
+        c.r("item replace entity Tester weapon.mainhand with shears")
+        time.sleep(.3)
+        c.bot.interact(pet)
+        c.expect("shears take them off", f"execute unless entity {ant}")
+        c.expect("own collar back", "execute if entity @e[tag=t_pet,nbt={CollarColor:4b}]")
+        c.r("kill @e[type=item]")
+        hold_xmas(c, "antlers")
+        time.sleep(.3)
+        c.bot.interact(pet)
+        c.expect("on again", f"execute if entity {ant}")
+        c.r("tp @e[tag=t_pet] ~ -1000 ~")
+        c.r("kill @e[tag=t_pet]")
+        c.expect("a lost pet leaves its antlers behind", f"execute unless entity {ant}")
+        c.r("kill @e[type=item]")
+    c.reset_player()
+
+
+@test
+def xmas_items(c):
+    x = 700
+    xmas_spot(c, x)
+    # food
+    for name, effect in (("hot_cocoa", "speed"), ("eggnog", "absorption"), ("gingerbread_man", "speed"), ("candy_cane", None)):
+        c.r("effect clear Tester")
+        hold_xmas(c, name, 2)
+        time.sleep(.2)
+        c.bot.use_item()
+        c.expect(f"{name} is eaten", "execute if items entity Tester weapon.mainhand *[count=1]", 4)
+        c.bot.release_use()
+        if effect:
+            c.expect(f"{name} gives {effect}", f"execute if entity @a[name=Tester,nbt={{active_effects:[{{id:\"minecraft:{effect}\"}}]}}]")
+    # hat
+    c.r("clear Tester")
+    hold_xmas(c, "santa_hat")
+    time.sleep(.2)
+    c.bot.use_item()
+    c.expect("the hat goes on", 'execute if items entity Tester armor.head *[item_model="mobnet:xmas/santa_hat"]')
+    # ornament
+    hold_xmas(c, "ornament", 4)
+    c.bot.look(0, 10)
+    time.sleep(.2)
+    c.bot.use_item()
+    c.expect("an ornament flies with its marker", "execute if entity @e[type=marker,tag=mobnet.xball]", 1)
+    c.expect("and bursts", "execute unless entity @e[tag=mobnet.xtick]", 5)
+    # gingerbread is a real block
+    c.r("clear Tester")
+    for name, state in (("gingerbread", "double"), ("gingerbread_slab", "bottom")):
+        hold_xmas(c, name, 2)
+        time.sleep(.2)
+        c.bot.place(x, -61, 2)
+        c.expect(f"{name} is placed", f"execute if block {x} -60 2 minecraft:petrified_oak_slab[type={state}]")
+        c.r(f"loot spawn {x} -60 0 mine {x} -60 2 minecraft:iron_pickaxe")
+        c.expect(f"{name} drops itself", f'execute if entity @e[type=item,nbt={{Item:{{components:{{"minecraft:item_model":"mobnet:xmas/{name}"}}}}}}]')
+        c.r("kill @e[type=item]")
+        c.r("clear Tester")
+        c.r(f"setblock {x} -60 2 air")
+    # sleigh harness
+    c.r(f"summon happy_ghast {x + .5} -58 6.5 {{Tags:[\"t_ghast\"],NoAI:1b}}")
+    c.r(f"item replace entity @e[tag=t_ghast] armor.body with {recipe_item('xmas/sleigh_harness')}")
+    c.expect("a ghast wears the sleigh harness", 'execute if items entity @e[tag=t_ghast] armor.body *[item_model="mobnet:xmas/sleigh_harness"]')
+    c.r("ride Tester mount @e[tag=t_ghast,limit=1]")
+    c.expect("it is checked for bells", "execute if entity @e[tag=t_ghast,scores={mobnet.xto=-2147483648..}]")
+    c.r("ride Tester dismount")
+    c.r("tp @e[tag=t_ghast] ~ -1000 ~")
+    c.r("kill @e[tag=t_ghast]")
+    # everything at once
+    c.r("clear Tester")
+    c.r("execute as Tester at @s run function mobnet:xmas/give_all")
+    n = len(list((ROOT / "data/mobnet/recipe/xmas").glob("*.json")))
+    c.r("execute store result score #t mobnet.tmp run clear Tester * 0")
+    c.check("give_all gives one of each", c.number("scoreboard players get #t mobnet.tmp") == n)
+    c.reset_player()
+
+
+@test
+def xmas_net_still_works(c):
+    """Clicking a decoration with other things in hand goes on as before."""
+    x = 700
+    xmas_spot(c, x)
+    hold_xmas(c, "snow_globe")
+    click_at(c, (x + .5, -60, 2.5))
+    c.r(f"summon pig {x + 1.5} -60 2.5 {{NoAI:1b,Tags:[\"t_pig\"]}}")
+    c.r(f"item replace entity Tester weapon.mainhand with {recipe_item('mob_net')}")
+    click_at(c, (x + 1.5, -59.5, 2.5))
+    c.expect("the net catches a pig beside a globe", "execute unless entity @e[tag=t_pig]")
+    c.r("kill @e[tag=t_pig]")
+    c.r(f"execute positioned {x} -60 0 run kill @e[tag=mobnet.xmas,distance=..40]")
+    c.reset_player()
+
+
+@test
+def gun_blizzard(c):
+    gun_range(c, 460)
+    hold_gun(c, gun_item("blizzard", 20))
+    aim_at(c, 460, 1.0)
+    c.bot.use_item()
+    c.expect("it shoots a snowball", "execute if entity @e[type=snowball]", 1)
+    time.sleep(.4)
+    c.bot.release_use()
+    c.expect("a monster is slowed", "execute if entity @e[tag=t_target,nbt={active_effects:[{id:\"minecraft:slowness\"}]}]")
+    c.check("but not hurt", lost(c) == 0, lost(c))
+    c.expect("snow is used up", "execute unless items entity Tester weapon.mainhand *[custom_data~{mobnet:{gun:{ammo:20}}}]")
+    c.r("kill @e[tag=t_target]")
+    c.reset_player()
 
 
 # ---------------------------------------------------------------- runner

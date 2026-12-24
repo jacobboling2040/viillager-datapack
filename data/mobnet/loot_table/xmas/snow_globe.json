@@ -1,0 +1,40 @@
+{
+  "type": "minecraft:generic",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:carrot_on_a_stick",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": "Snow Globe",
+                "minecraft:item_model": "mobnet:xmas/snow_globe",
+                "minecraft:custom_data": {
+                  "mobnet": {
+                    "xmas": {
+                      "id": "snow_globe"
+                    }
+                  }
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "Right-click to shake it",
+                    "color": "gray",
+                    "italic": false
+                  }
+                ],
+                "!minecraft:max_damage": {},
+                "!minecraft:damage": {},
+                "minecraft:max_stack_size": 64
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

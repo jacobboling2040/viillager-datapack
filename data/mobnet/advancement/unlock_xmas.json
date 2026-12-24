@@ -1,0 +1,34 @@
+{
+  "criteria": {
+    "now": {
+      "trigger": "minecraft:tick"
+    }
+  },
+  "rewards": {
+    "recipes": [
+      "mobnet:xmas/tree",
+      "mobnet:xmas/wreath",
+      "mobnet:xmas/stocking",
+      "mobnet:xmas/candy_cane_post",
+      "mobnet:xmas/snow_globe",
+      "mobnet:xmas/nutcracker",
+      "mobnet:xmas/present",
+      "mobnet:xmas/lights",
+      "mobnet:xmas/star_gold",
+      "mobnet:xmas/star_silver",
+      "mobnet:xmas/star_red",
+      "mobnet:xmas/star_blue",
+      "mobnet:xmas/star_pink",
+      "mobnet:xmas/antlers",
+      "mobnet:xmas/santa_hat",
+      "mobnet:xmas/hot_cocoa",
+      "mobnet:xmas/eggnog",
+      "mobnet:xmas/gingerbread_man",
+      "mobnet:xmas/candy_cane",
+      "mobnet:xmas/ornament",
+      "mobnet:xmas/gingerbread",
+      "mobnet:xmas/gingerbread_slab",
+      "mobnet:xmas/sleigh_harness"
+    ]
+  }
+}

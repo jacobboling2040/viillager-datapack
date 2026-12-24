@@ -1,0 +1,41 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:sugar",
+    "minecraft:sugar",
+    "minecraft:red_dye"
+  ],
+  "result": {
+    "id": "minecraft:trial_key",
+    "count": 3,
+    "components": {
+      "minecraft:item_name": "Candy Cane",
+      "minecraft:item_model": "mobnet:xmas/candy_cane",
+      "minecraft:custom_data": {
+        "mobnet": {
+          "treat": "candy_cane"
+        }
+      },
+      "minecraft:lore": [
+        {
+          "text": "A quick snack",
+          "color": "gray",
+          "italic": false
+        }
+      ],
+      "minecraft:max_stack_size": 16,
+      "minecraft:food": {
+        "nutrition": 2,
+        "saturation": 1,
+        "can_always_eat": true
+      },
+      "minecraft:consumable": {
+        "consume_seconds": 0.6,
+        "animation": "eat",
+        "has_consume_particles": true,
+        "sound": "minecraft:entity.generic.eat"
+      }
+    }
+  }
+}

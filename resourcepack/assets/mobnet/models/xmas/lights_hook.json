@@ -1,0 +1,154 @@
+{
+  "textures": {
+    "p": "mobnet:item/xmas/parts",
+    "particle": "mobnet:item/xmas/parts"
+  },
+  "elements": [
+    {
+      "from": [
+        6.7,
+        6.6,
+        6.7
+      ],
+      "to": [
+        9.3,
+        9.2,
+        9.3
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            2,
+            2,
+            4
+          ],
+          "texture": "#p"
+        },
+        "south": {
+          "uv": [
+            0,
+            2,
+            2,
+            4
+          ],
+          "texture": "#p"
+        },
+        "east": {
+          "uv": [
+            0,
+            2,
+            2,
+            4
+          ],
+          "texture": "#p"
+        },
+        "west": {
+          "uv": [
+            0,
+            2,
+            2,
+            4
+          ],
+          "texture": "#p"
+        },
+        "up": {
+          "uv": [
+            0,
+            2,
+            2,
+            4
+          ],
+          "texture": "#p"
+        },
+        "down": {
+          "uv": [
+            0,
+            2,
+            2,
+            4
+          ],
+          "texture": "#p"
+        }
+      }
+    },
+    {
+      "from": [
+        6.4,
+        7.2,
+        6.4
+      ],
+      "to": [
+        9.6,
+        8.6,
+        9.6
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            2,
+            2,
+            4
+          ],
+          "texture": "#p"
+        },
+        "south": {
+          "uv": [
+            0,
+            2,
+            2,
+            4
+          ],
+          "texture": "#p"
+        },
+        "east": {
+          "uv": [
+            0,
+            2,
+            2,
+            4
+          ],
+          "texture": "#p"
+        },
+        "west": {
+          "uv": [
+            0,
+            2,
+            2,
+            4
+          ],
+          "texture": "#p"
+        },
+        "up": {
+          "uv": [
+            0,
+            2,
+            2,
+            4
+          ],
+          "texture": "#p"
+        },
+        "down": {
+          "uv": [
+            0,
+            2,
+            2,
+            4
+          ],
+          "texture": "#p"
+        }
+      },
+      "rotation": {
+        "x": 0,
+        "y": 45,
+        "z": 0,
+        "origin": [
+          8.0,
+          7.9,
+          8.0
+        ]
+      }
+    }
+  ]
+}

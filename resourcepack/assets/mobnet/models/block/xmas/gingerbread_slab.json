@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab",
+  "textures": {
+    "bottom": "mobnet:block/xmas/gingerbread_bottom",
+    "side": "mobnet:block/xmas/gingerbread_side",
+    "top": "mobnet:block/xmas/gingerbread_top"
+  }
+}

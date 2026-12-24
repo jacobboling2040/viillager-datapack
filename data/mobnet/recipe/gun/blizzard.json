@@ -1,0 +1,81 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "ISI",
+    "PLP"
+  ],
+  "key": {
+    "I": "minecraft:iron_ingot",
+    "L": "minecraft:lever",
+    "P": "#minecraft:planks",
+    "S": "minecraft:snow_block"
+  },
+  "result": {
+    "id": "minecraft:trial_key",
+    "components": {
+      "minecraft:item_name": "Blizzard",
+      "minecraft:item_model": "mobnet:gun/blizzard",
+      "minecraft:custom_data": {
+        "mobnet": {
+          "gun": {
+            "id": "blizzard",
+            "ammo": 0,
+            "reddot": 0,
+            "scope": 0,
+            "supp": 0,
+            "grip": 0
+          }
+        }
+      },
+      "minecraft:lore": [
+        {
+          "text": "Snowball launcher",
+          "color": "gray",
+          "italic": false
+        },
+        {
+          "text": "Harmless snowballs that slow monsters, 32 snowballs, automatic",
+          "color": "gray",
+          "italic": false
+        },
+        {
+          "text": "Right-click: shoot   Sneak: aim",
+          "color": "gray",
+          "italic": false
+        },
+        {
+          "text": "Swap-hands key: reload, or fit the",
+          "color": "gray",
+          "italic": false
+        },
+        {
+          "text": "attachment in your other hand (shears remove)",
+          "color": "gray",
+          "italic": false
+        }
+      ],
+      "minecraft:max_stack_size": 1,
+      "minecraft:rarity": "uncommon",
+      "minecraft:consumable": {
+        "consume_seconds": 100000,
+        "animation": "none",
+        "sound": "minecraft:intentionally_empty",
+        "has_consume_particles": false
+      },
+      "minecraft:use_effects": {
+        "can_sprint": true,
+        "interact_vibrations": false,
+        "speed_multiplier": 1.0
+      },
+      "minecraft:custom_model_data": {
+        "flags": [
+          false,
+          false,
+          false,
+          false
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "HUH",
+    "CHC"
+  ],
+  "key": {
+    "C": "minecraft:cocoa_beans",
+    "H": "minecraft:wheat",
+    "U": "minecraft:sugar"
+  },
+  "result": {
+    "id": "minecraft:petrified_oak_slab",
+    "count": 8,
+    "components": {
+      "minecraft:item_name": "Gingerbread Slab",
+      "minecraft:item_model": "mobnet:xmas/gingerbread_slab",
+      "minecraft:custom_data": {
+        "mobnet": {
+          "treat": "gingerbread_slab"
+        }
+      },
+      "minecraft:lore": [
+        {
+          "text": "Mine it with a pickaxe",
+          "color": "gray",
+          "italic": false
+        }
+      ]
+    }
+  }
+}

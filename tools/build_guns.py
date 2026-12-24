@@ -36,19 +36,24 @@ GUNS = {
     "mammoth": dict(name="Mammoth", kind="Light machine gun", damage=5.5, head=1.5, every=8, auto=1, hip=420, aim=130,
                     kick=140, reach=64, pellets=1, mag=60, reload=110, ammo="rounds",
                     sound="lmg", pattern=["BII", "RBL", "PIC"]),
+    # shoots real snowballs (gun/snow.mcfunction), so it hurts nobody
+    "blizzard": dict(name="Blizzard", kind="Snowball launcher", damage=0, head=1, every=5, auto=1, hip=0, aim=0,
+                     kick=60, reach=0, pellets=0, mag=32, reload=36, ammo="snowballs", snow=1,
+                     sound="snow", pattern=["ISI", "PLP"]),
 }
 KEY = {"I": "minecraft:iron_ingot", "B": "minecraft:iron_block", "R": "minecraft:redstone", "L": "minecraft:lever",
-       "P": "#minecraft:planks", "D": "minecraft:diamond", "C": "minecraft:chest"}
+       "P": "#minecraft:planks", "D": "minecraft:diamond", "C": "minecraft:chest", "S": "minecraft:snow_block"}
 ATTACHMENTS = {
     "reddot": ("Red Dot Sight", "Shots land closer together when aiming.", ["glass_pane", "redstone", "iron_ingot"]),
     "scope": ("Scope", "Zooms in further when aiming.", ["spyglass", "iron_ingot"]),
     "supp": ("Suppressor", "Much quieter, 15% less damage.", ["iron_ingot", "iron_ingot", "#wool"]),
     "grip": ("Foregrip", "40% less recoil.", ["iron_ingot", "leather", "stick"]),
 }
-NO_FIT = {"kestrel": ("scope", "grip")}  # too big for a pistol
+NO_FIT = {"kestrel": ("scope", "grip"), "blizzard": tuple(ATTACHMENTS)}  # too big for a pistol
 AMMO = {
     "rounds": ("Rounds", ["iron_ingot"] + ["iron_nugget"] * 3, 24),  # iron alone is the nugget recipe
     "shells": ("Shells", ["iron_ingot", "paper"], 10),
+    "snowballs": ("Packed Snowballs", ["snow_block", "snow_block"], 32),
 }
 BASE = "minecraft:trial_key"  # no recipe or animal wants it, and it is not a tool or food
 OLD_BASE = "minecraft:poisonous_potato"  # up to v1.9.0; Bedrock players could eat their guns
@@ -87,7 +92,7 @@ def recipes():
             g["name"], f"gun/{gid}",
             {"gun": {"id": gid, "ammo": 0, "reddot": 0, "scope": 0, "supp": 0, "grip": 0}},
             [g["kind"],
-             f"Damage {g['damage']:g}" + (f" x {g['pellets']}" if g["pellets"] > 1 else "")
+             ("Harmless snowballs that slow monsters" if g.get("snow") else f"Damage {g['damage']:g}") + (f" x {g['pellets']}" if g["pellets"] > 1 else "")
              + f", {g['mag']} {g['ammo']}, " + ("automatic" if g["auto"] else "one shot per click"),
              "Right-click: shoot   Sneak: aim",
              "Swap-hands key: reload, or fit the",
@@ -124,7 +129,7 @@ def recipes():
                                     "ingredients": [item_id(i) for i in ingredients],
                                     "result": {"id": BASE, "count": count, "components": components(
                                         name, f"gun/{aid}", {"ammo": aid},
-                                        ["Ammo: " + ("the " + guns[0] if len(guns) == 1 else "every gun but the Badger")])}})
+                                        ["Ammo: " + ("the " + guns[0] if len(guns) == 1 else "every other gun")])}})
         names.append(aid)
     write(DATA / "advancement/unlock_guns.json", {
         "criteria": {"has_iron": {"trigger": "minecraft:inventory_changed",
@@ -138,7 +143,7 @@ def stats():
         no = NO_FIT.get(gid, ())
         s = dict(damage=round(g["damage"] * 10), head=round(g["head"] * 100), every=g["every"], auto=g["auto"],
                  hip=g["hip"], aim=g["aim"], kick=g["kick"], steps=g["reach"] * 2, pellets=g["pellets"],
-                 mag=g["mag"], reload=g["reload"], ammo=g["ammo"], sound=g["sound"], name=g["name"],
+                 mag=g["mag"], reload=g["reload"], ammo=g["ammo"], sound=g["sound"], name=g["name"], snow=g.get("snow", 0),
                  fits={a: int(a not in no) for a in ATTACHMENTS})
         lines.append(f"data modify storage mobnet:guns {gid} set value {json.dumps(s)}")
     for aid in ATTACHMENTS:

@@ -1,0 +1,50 @@
+{
+  "type": "minecraft:generic",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:red_harness",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": "Sleigh Harness",
+                "minecraft:item_model": "mobnet:xmas/sleigh_harness",
+                "minecraft:custom_data": {
+                  "mobnet": {
+                    "sleigh": true
+                  }
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "For a happy ghast, red nose included",
+                    "color": "gray",
+                    "italic": false
+                  },
+                  {
+                    "text": "Jingles as it flies",
+                    "color": "gray",
+                    "italic": false
+                  }
+                ],
+                "minecraft:rarity": "uncommon",
+                "minecraft:equippable": {
+                  "slot": "body",
+                  "allowed_entities": "#minecraft:can_equip_harness",
+                  "asset_id": "mobnet:xmas/sleigh",
+                  "equip_on_interact": true,
+                  "can_be_sheared": true,
+                  "equip_sound": "minecraft:entity.happy_ghast.equip",
+                  "shearing_sound": "minecraft:entity.happy_ghast.unequip"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

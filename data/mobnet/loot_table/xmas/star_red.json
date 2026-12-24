@@ -1,0 +1,41 @@
+{
+  "type": "minecraft:generic",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:carrot_on_a_stick",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": "Red Star",
+                "minecraft:item_model": "mobnet:xmas/star_red",
+                "minecraft:custom_data": {
+                  "mobnet": {
+                    "xmas": {
+                      "id": "star_red",
+                      "star": "red"
+                    }
+                  }
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "Tops a tree, or stands by itself",
+                    "color": "gray",
+                    "italic": false
+                  }
+                ],
+                "!minecraft:max_damage": {},
+                "!minecraft:damage": {},
+                "minecraft:max_stack_size": 64
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

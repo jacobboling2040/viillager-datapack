@@ -18,11 +18,12 @@ execute if data storage mobnet:gun g{grip:1} run scoreboard players operation #k
 
 execute unless data storage mobnet:gun g{supp:1} run function mobnet:gun/bang with storage mobnet:gun s
 execute if data storage mobnet:gun g{supp:1} run playsound mobnet:gun.suppressed player @a ~ ~ ~ 1
-execute unless data storage mobnet:gun g{supp:1} anchored eyes positioned ^-0.25 ^-0.2 ^1.4 run particle minecraft:small_flame ~ ~ ~ 0.02 0.02 0.02 0.01 2
+execute unless data storage mobnet:gun g{supp:1} unless data storage mobnet:gun s{snow:1} anchored eyes positioned ^-0.25 ^-0.2 ^1.4 run particle minecraft:small_flame ~ ~ ~ 0.02 0.02 0.02 0.01 2
 execute anchored eyes positioned ^-0.25 ^-0.2 ^1.5 run particle minecraft:smoke ~ ~ ~ 0.02 0.02 0.02 0.01 2
 
 tag @s add mobnet.shooter
-execute anchored eyes positioned ^ ^ ^ run function mobnet:gun/pellet
+execute if data storage mobnet:gun s{snow:1} anchored eyes positioned ^ ^ ^ run function mobnet:gun/snow
+execute unless data storage mobnet:gun s{snow:1} anchored eyes positioned ^ ^ ^ run function mobnet:gun/pellet
 tag @s remove mobnet.shooter
 
 # recoil: up by the kick, sideways by up to a third of it

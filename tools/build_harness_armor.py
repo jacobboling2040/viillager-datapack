@@ -67,8 +67,10 @@ def icon(base, stud):
 
 
 def main():
-    for d in (DATA / "recipe/harness", PACK / "items/harness", PACK / "models/harness", PACK / "equipment"):
+    for d in (DATA / "recipe/harness", PACK / "items/harness", PACK / "models/harness"):
         shutil.rmtree(d, ignore_errors=True)
+    for f in (PACK / "equipment").glob("*.json"):  # equipment/xmas belongs to tools/build_xmas.py
+        f.unlink()
     names = []
     for tier, (label, armor, tough, knock, pattern, base, stud) in TIERS.items():
         for path, img in ((f"entity/equipment/happy_ghast_body/{tier}_plating", worn(base, stud)), (f"item/{tier}_plating", icon(base, stud))):

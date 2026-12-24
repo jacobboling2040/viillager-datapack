@@ -1,0 +1,35 @@
+{
+  "type": "minecraft:generic",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:petrified_oak_slab",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": "Gingerbread Slab",
+                "minecraft:item_model": "mobnet:xmas/gingerbread_slab",
+                "minecraft:custom_data": {
+                  "mobnet": {
+                    "treat": "gingerbread_slab"
+                  }
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "Mine it with a pickaxe",
+                    "color": "gray",
+                    "italic": false
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

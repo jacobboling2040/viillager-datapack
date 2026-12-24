@@ -53,5 +53,10 @@
     "sounds": [
       "mobnet:gun/reload_in"
     ]
+  },
+  "gun.snow": {
+    "sounds": [
+      "mobnet:gun/snow"
+    ]
   }
 }

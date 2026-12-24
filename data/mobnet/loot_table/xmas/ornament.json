@@ -1,0 +1,40 @@
+{
+  "type": "minecraft:generic",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:snowball",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": "Throwable Ornament",
+                "minecraft:item_model": "mobnet:xmas/ornament",
+                "minecraft:custom_data": {
+                  "mobnet": {
+                    "ornament": true
+                  }
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "Throw it: bursts into sparkles",
+                    "color": "gray",
+                    "italic": false
+                  },
+                  {
+                    "text": "Hurts nobody",
+                    "color": "gray",
+                    "italic": false
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

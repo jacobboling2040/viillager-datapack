@@ -1,0 +1,34 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:glass_pane",
+    "minecraft:red_dye",
+    "minecraft:gold_nugget"
+  ],
+  "result": {
+    "id": "minecraft:snowball",
+    "count": 8,
+    "components": {
+      "minecraft:item_name": "Throwable Ornament",
+      "minecraft:item_model": "mobnet:xmas/ornament",
+      "minecraft:custom_data": {
+        "mobnet": {
+          "ornament": true
+        }
+      },
+      "minecraft:lore": [
+        {
+          "text": "Throw it: bursts into sparkles",
+          "color": "gray",
+          "italic": false
+        },
+        {
+          "text": "Hurts nobody",
+          "color": "gray",
+          "italic": false
+        }
+      ]
+    }
+  }
+}

@@ -159,8 +159,22 @@ def mammoth():
     return e + rail(12, 4, 14) + irons(12.5, 4.2, 13.4)
 
 
-SHAPES = {"kestrel": kestrel, "hornet": hornet, "vanguard": vanguard, "badger": badger, "longreach": longreach, "mammoth": mammoth}
-SCALES = {"kestrel": .85, "hornet": .85, "vanguard": .85, "badger": .85, "longreach": .85, "mammoth": .9}
+def blizzard():
+    """A snowball launcher: a red and white striped barrel with a hopper full of snow."""
+    e = [mid(3, 7.6, 3, 11, 13.6, "red"), mid(2.6, 11, 3.4, 11.5, 13.2, "silver"), mid(3.2, 8.6, 5, 9.4, 12, "silver")]
+    e += tube(1.7, 9.4, -9, 3, "red")
+    for i in range(4):
+        e += tube(1.78, 9.4, -8.4 + i * 3, -7 + i * 3, "silver")
+    e += tube(2.1, 9.4, -10.4, -9, "teal") + [mid(2.4, 8.2, -10.5, 10.6, -10.4, "hole")]
+    e += [box(6.2, 11.4, 5, 9.8, 12.2, 10, "teal"), box(5.2, 12.2, 4, 10.8, 15, 11, "teal"), box(5.7, 14.4, 4.5, 10.3, 15.6, 10.5, "silver")]
+    e += [box(x - 1, 15, z - 1, x + 1, 16, z + 1, "silver") for x, z in ((7, 6.6), (9.1, 6.6), (7.3, 8.6), (9, 8.8))]
+    e += [mid(1.7, 3, 10.8, 7.8, 13.2, "walnut", tilt=-16, at=(7.8, 12)), mid(1.7, 4.4, -3.4, 7.8, -1.2, "walnut", tilt=6)]
+    e += [mid(.5, 5.4, 8, 5.75, 11, "dark"), mid(.5, 5.4, 7.8, 7.8, 8.15, "dark"), mid(.35, 5.9, 9.4, 7.7, 9.8, "silver", tilt=-12)]
+    return e + [mid(2, 7.4, 13.6, 10.6, 17.5, "walnut"), mid(2.2, 5.4, 17, 11, 21.4, "walnut"), mid(2.3, 5.2, 21.4, 11.2, 22.2, "rubber")] + irons(15.6, 4.7, 10)
+
+
+SHAPES = {"kestrel": kestrel, "hornet": hornet, "vanguard": vanguard, "badger": badger, "longreach": longreach, "mammoth": mammoth, "blizzard": blizzard}
+SCALES = {"kestrel": .85, "hornet": .85, "vanguard": .85, "badger": .85, "longreach": .85, "mammoth": .9, "blizzard": .85}
 MODELS = {g: (f(), SCALES[g]) for g, f in SHAPES.items()}
 
 # height of the optics' mount, its z, the muzzle (y, z, radius) and the grip's spot under the barrel (y, z)
@@ -171,6 +185,7 @@ ATTACHMENTS_AT = {
     "badger": dict(top=11.3, z=8, muzzle=(10.1, -12, 1.2), grip=(7.1, -2.5)),
     "longreach": dict(top=11.5, z=8.5, muzzle=(10, -16, 1), grip=(7.2, -.5)),
     "mammoth": dict(top=12.5, z=8, muzzle=(9.6, -14.5, 1.3), grip=(7.8, -1)),
+    "blizzard": dict(top=15.6, z=8, muzzle=(9.4, -10.4, 2), grip=None),
 }
 OPTIC_LINE = 1.9  # centre of the red dot and scope above the mount
 SIGHT = {g: ((12 if g == "kestrel" else 12.3 if g == "badger" else a["top"] + 1), a["top"] + OPTIC_LINE)
@@ -200,7 +215,7 @@ def scope(y, z):
 
 
 def suppressor(y, z, r):
-    z0 = max(-16, z - 6.5)  # models cannot go past -16, so long barrels get it pulled back over the muzzle
+    z0 = max(-15.99, z - 6.5)  # models cannot go past -16 (the hole sits a hair further), so long barrels get it pulled back over the muzzle
     z1 = z0 + 6.7
     e = tube(r, y, z0, z1, "dark") + [mid(.6, y - .3, z0 - .001, y + .3, z0 + .05, "hole")]
     return e + [b for i in range(3) for b in tube(r + .08, y, z0 + 1 + i * 1.6, z0 + 1.5 + i * 1.6, "polymer")]
@@ -216,6 +231,8 @@ def attachment(kind, gun):
         return [b for i, (x, z) in enumerate(((5.6, 8), (8, 7), (10.4, 8.4))) for b in (
             box(x - .9, 3, z - .9, x + .9, 8.6, z + .9, "brass"), box(x - 1.05, 2.6, z - 1.05, x + 1.05, 3.1, z + 1.05, "amber"),
             box(x - .75, 8.6, z - .75, x + .75, 10.2, z + .75, "walnut"), box(x - .4, 10.2, z - .4, x + .4, 11.4, z + .4, "walnut"))]
+    if kind == "snowballs":
+        return [box(x - r, y - r, z - r, x + r, y + r, z + r, "silver") for x, y, z, r in ((5.6, 5, 9, 2.4), (10.4, 5, 9, 2.4), (8, 5, 5.2, 2.4), (8, 9, 7.8, 2.4))]
     if kind == "shells":
         return [b for x, z in ((5.6, 8), (8.6, 7), (11, 9)) for b in (
             box(x - 1.15, 4.4, z - 1.15, x + 1.15, 10.6, z + 1.15, "paper"), box(x - 1.25, 2.6, z - 1.25, x + 1.25, 4.4, z + 1.25, "brass"))]

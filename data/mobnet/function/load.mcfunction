@@ -32,3 +32,5 @@ scoreboard objectives add mobnet.wait dummy
 execute in minecraft:overworld run forceload add 29998999 29998999 29999026 29999026
 # guns
 function mobnet:gun/load
+# Christmas decorations
+function mobnet:xmas/load

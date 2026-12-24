@@ -211,14 +211,63 @@ The shapes are in `tools/gun_models.py` and the sounds in `tools/build_gun_sound
 ### Bedrock players (Geyser)
 
 Geyser doesn't use the Java resource pack, so Bedrock players need their own files: flat pictures of the guns,
-attachments, ammo, nets, Trade Ledger and Unbreakable Upgrade, plus the gun sounds. Graves show only their name
-there. On the server, copy two files from the release and restart:
+attachments, ammo, nets, Trade Ledger and Unbreakable Upgrade, plus the gun sounds and the 3D gravestone.
+On the server, copy three files from the release and restart:
 
 - `mobnet-bedrock.mcpack` into `plugins/Geyser-Spigot/packs/`
-- `mobnet-geyser-mappings.json` into `plugins/Geyser-Spigot/custom_mappings/`
+- `mobnet-geyser-mappings.json` and `mobnet-geyser-blocks.json` into `plugins/Geyser-Spigot/custom_mappings/`
 
 Bedrock has no swap-hands key: pull the trigger on an empty gun to reload. To fit an attachment, hold it and
-move the gun into the off-hand slot in the inventory screen. Both files come from `tools/build_bedrock.py`.
+move the gun into the off-hand slot in the inventory screen. All three files come from `tools/build_bedrock.py`.
+
+## Christmas
+
+Craftable decorations, treats and toys. Needs the resource pack. Every recipe is in the recipe book from the start;
+operators can run `/function mobnet:xmas/give_all`.
+
+![The Christmas items and the decorated tree](docs/christmas.png)
+
+**Decorations** go where you right-click. Punch one to take it back. You can walk through them, they give light (except
+presents), and one that just stands there runs no commands.
+
+| Item | Recipe (top row / next row) | Notes |
+|---|---|---|
+| Christmas Tree | `. gold ingot .` / 3 spruce saplings / `redstone, spruce log, redstone` | 7 blocks tall, needs a 5-block-wide space. Take it down with shears |
+| Star (gold, silver, red, blue, pink) | gold nuggets around glowstone dust; white, red, blue or pink dye in the top left corner for the others | Right-click a tree with one to change its top, or stand it anywhere |
+| String Lights (2) | 3 string / `glowstone dust, redstone, glowstone dust` | Right-click two spots up to 16 blocks apart; punch either end |
+| Wreath | leaves on four sides of red dye | On a wall |
+| Stocking | `white wool` / `red wool` / 2 red wool | On a wall |
+| Candy Cane Post (2) | `sugar, red dye` / `sugar` / `torch` | |
+| Snow Globe | `. glass .` / `glass, snow block, glass` / 3 planks | Right-click to shake it |
+| Nutcracker | `. red dye .` / `planks, torch, planks` / `planks . planks` | Right-click to crack a nut |
+| Present (2) | `paper, string, paper` / `paper, red dye, paper` | See below |
+| Gingerbread Block (8) | cocoa beans in the corners, wheat on the sides, sugar in the middle | A solid building block; mine it with a pickaxe |
+| Gingerbread Slab (8) | `wheat, sugar, wheat` / `cocoa, wheat, cocoa` | |
+
+**Presents:** put one down and right-click it with items to fill it (9 stacks). Sneak + right-click goes through the
+players who are online, then "everyone". Only that player can open it, by right-clicking. You can punch it to get
+everything back; nobody else can.
+
+**Treats** (shapeless): Hot Cocoa (2) milk bucket + 2 cocoa beans + sugar, Speed for a minute; Eggnog (2) milk bucket + egg + sugar,
+two extra hearts for 2 minutes; Gingerbread Man (4) 2 wheat + sugar + cocoa beans; Candy Cane (3) 2 sugar + red dye.
+
+**To wear and play with:**
+- **Santa Hat:** 3 red wool / `white wool . white wool`. Goes on your head.
+- **Reindeer Antlers:** `stick . stick` / `stick, leather, stick`. Right-click your tamed, grown wolf or cat; shears take them off.
+- **Sleigh Harness:** red harness with a gold ingot on all four sides. Gives a happy ghast a red nose and bells that jingle as it flies.
+- **Throwable Ornament (8):** glass pane + red dye + gold nugget. Bursts into sparkles, hurts nobody.
+- **Blizzard:** a snowball launcher that works like the other guns: `iron, snow block, iron` / `planks, lever, planks`.
+  Its Packed Snowballs (32) are 2 snow blocks. They hurt nobody (blazes excepted) and slow monsters for 3 seconds.
+
+**Bedrock players** see the decorations as 3D blocks, the Santa Hat as a 3D hat, and flat icons for the items. Differences: the tree is
+made of decorated leaf blocks, string lights are separate clusters of bulbs, all stars are gold and all presents red once placed,
+nutcrackers always face south, pets show a green collar instead of antlers, and the sleigh harness is a plain red harness.
+
+How it works: a decoration is an item display with a click box, on top of an invisible `light` block. The light level
+(0 to 15) says which decoration it is, and `mobnet-geyser-blocks.json` tells Geyser which 3D block to show for it. So
+don't place `light` or `structure_void` blocks by hand: Bedrock players would see decorations there. Gingerbread is the
+petrified oak slab with a new look. Models are in `tools/xmas_models.py`; after a change run `tools/build_xmas.py`,
+`tools/build_bedrock.py` and `tools/preview_xmas.py` (the commands are at the top of each file).
 
 ## Happy ghast armour
 
@@ -330,7 +379,8 @@ Only living entities can be caught: no boats, minecarts or item frames.
 - Gravestones: a `deathCount` score spots the death on the same tick. With `keep_inventory`
   on, the dead player still holds everything, so `Inventory`, `equipment` and XP are copied
   into a marker entity and the player is cleared. The grave is an item display showing
-  the `mobnet:gravestone` model, and an interaction entity records the punch; `execute on attacker` finds the player.
+  the `mobnet:gravestone` model (plus, for Bedrock, an invisible armor stand wearing it, because Geyser
+  drops item displays; Java shows nothing for that one), and an interaction entity records the punch; `execute on attacker` finds the player.
   Items go back through a temporary item display with `item replace ... from entity`.
   Grave keys in `mobnet:tmp` all start with `g` (`g`, `gcur`, `gslot`, `gwork`): the Mob Net
   writes a string to `mobnet:tmp slot`, and in v1.6.1 and earlier the grave reused that key,
