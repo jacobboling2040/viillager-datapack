@@ -1,0 +1,10 @@
+name: Shop
+version: 1.0.0
+main: dev.mobnet.shop.ShopPlugin
+api-version: '26.3'
+description: Chest shops where players trade items for items, with forms for Bedrock players.
+softdepend: [floodgate]
+permissions:
+  shop.admin:
+    description: Can remove any shop
+    default: op
