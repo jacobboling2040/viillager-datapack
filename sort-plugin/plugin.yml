@@ -1,0 +1,10 @@
+name: ChestSort
+version: 1.0.0
+main: dev.mobnet.sort.ChestSort
+api-version: '26.3'
+description: Sneak and punch a chest to sort it.
+softdepend: [Shop, GriefPrevention]
+permissions:
+  chestsort.use:
+    description: Can sort chests
+    default: true
