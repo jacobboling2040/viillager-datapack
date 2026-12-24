@@ -22,8 +22,8 @@ Players get the sprites automatically when the server points at the public resou
 In `server.properties`:
 
 ```properties
-resource-pack=https://github.com/jacobboling2040/viillager-datapack/releases/download/v1.9.0/mobnet-resourcepack.zip
-resource-pack-sha1=ff88b6ad81f8d7e232ef516286fdab04bb6750ce
+resource-pack=https://github.com/jacobboling2040/viillager-datapack/releases/download/v1.10.0/mobnet-resourcepack.zip
+resource-pack-sha1=a760ac0a26fd8db42b6942d3efc4f55a921628d3
 require-resource-pack=true
 resource-pack-prompt=Mob Net textures
 ```
@@ -387,6 +387,8 @@ server's `plugins/` folder and restart. It needs no other plugin; with Floodgate
 - **Get paid:** the payment lands in the chest. If you were offline, you're told what sold when you next join.
 - **Change it:** use `/shop create` on your own shop again. **Close it:** `/shop remove`, or break the chest.
 - **Find shops:** `/shop list`, `/shop list 2` for the next page, or `/shop list bread` to search.
+- **With GriefPrevention:** in a claim, buyers can't open the shop until the claim's owner types `/containertrust public`
+  there. That opens every other container in the claim too, so give the shop a claim of its own.
 - **Bedrock:** `/shop` opens a menu to make a shop and browse what's for sale. Tapping a shop opens a form to buy, or to
   stock, change or close your own.
 

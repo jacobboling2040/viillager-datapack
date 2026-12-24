@@ -97,6 +97,8 @@ class Rcon:
         # xp, item... (vanilla has no minecraft: aliases, so leave its commands alone)
         if self.namespaced and ":" not in command.split(" ", 1)[0]:
             command = "minecraft:" + command
+        if self.namespaced:  # the same after `execute ... run`, where EssentialsX also catches kill
+            command = re.sub(r"\brun (?=[a-z_]+(?![a-z_:]))", "run minecraft:", command)
         return self._packet(2, command)
 
 
