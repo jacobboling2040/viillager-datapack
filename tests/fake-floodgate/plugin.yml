@@ -1,0 +1,11 @@
+name: floodgate
+version: 0-test
+main: dev.mobnet.fake.FakeFloodgate
+api-version: '26.3'
+commands:
+  form:
+    permission: fake.console
+  answer: {}
+permissions:
+  fake.console:
+    default: op

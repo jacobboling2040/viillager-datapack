@@ -345,6 +345,58 @@ operators can't. Copy `Priest.jar` into the server's `plugins/` folder and resta
 
 Build it with `python3 priest-plugin/build.py`; test it with `python3 tests/test_priest.py`.
 
+## Bedrock menu (optional plugin, Paper only)
+
+Bedrock players type `/menu`, or use the Menu book from `/menu item`, and tap instead of typing commands. It needs
+Floodgate, and EssentialsX for homes and teleporting. Copy `BedrockMenu.jar` into `plugins/` and restart.
+
+| Who | What they see |
+|---|---|
+| Everyone | Homes (go, set, delete), Teleport (ask to go to a player or bring one), teleport requests to accept or deny, Find my graves |
+| The priest | Also every priest command |
+| Operators | Also teleport now, kick, ban, clear inventory, the net, upgrade and gun PvP functions, and a searchable list of all commands |
+
+A button only shows if the player may use the command, and the command runs as if they had typed it. So regular players
+need the EssentialsX permissions first. In the server console:
+
+```
+lp group default permission set essentials.home true
+lp group default permission set essentials.sethome true
+lp group default permission set essentials.delhome true
+lp group default permission set essentials.tpa true
+lp group default permission set essentials.tpahere true
+lp group default permission set essentials.tpaccept true
+lp group default permission set essentials.tpdeny true
+```
+
+This also lets Java players use those commands. Add `essentials.sethome.multiple` for more than one home each. LuckPerms
+doesn't accept a Bedrock name such as `.Steve` in its commands: use a group, or the player's UUID.
+Operator buttons go by the permission `bedrockmenu.admin`, which operators have.
+
+Build it with `python3 menu-plugin/build.py`; test it with `python3 tests/test_menu.py`.
+
+## Player shops (optional plugin, Paper only)
+
+Players sell items to each other from a chest, for items. It works while the seller is offline. Copy `Shop.jar` into the
+server's `plugins/` folder and restart. It needs no other plugin; with Floodgate, Bedrock players get their own forms.
+
+- **Make a shop:** put down a single empty chest, hold what you're selling, look at the chest and type
+  `/shop create <amount> <price> [currency]`. `/shop create 16 5 diamond` sells 16 for 5 diamonds; without a currency
+  the price is in emeralds. Then right-click the chest to stock it.
+- **Buy:** right-click someone's shop and click the green block. If you can't pay or have no room, nothing is taken.
+- **Get paid:** the payment lands in the chest. If you were offline, you're told what sold when you next join.
+- **Change it:** use `/shop create` on your own shop again. **Close it:** `/shop remove`, or break the chest.
+- **Find shops:** `/shop list`, `/shop list 2` for the next page, or `/shop list bread` to search.
+- **Bedrock:** `/shop` opens a menu to make a shop and browse what's for sale. Tapping a shop opens a form to buy, or to
+  stock, change or close your own.
+
+Only the owner can open or break a shop. Explosions, hoppers and copper golems leave it alone, and a chest on a ghast ship
+can't be one. Operators (permission `shop.admin`) can remove any shop. A shop sells only items identical to the one it was
+made with, so a worn or renamed sword doesn't count as stock for a new one. Only plain items count as payment.
+
+Shops are listed in `plugins/Shop/shops.yml`; the goods and payments are in the chests. Build it with
+`python3 shop-plugin/build.py`; test it with `python3 tests/test_shop.py`.
+
 ## Villager breeding and growing up
 
 Villagers breed again after half the vanilla wait (about 2.5 minutes instead of 5), and baby

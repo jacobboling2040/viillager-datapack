@@ -1,0 +1,11 @@
+name: BedrockMenu
+version: 1.0.0
+main: dev.mobnet.menu.BedrockMenu
+api-version: '26.3'
+description: Tap-through menus that let Bedrock players use commands without typing them.
+depend: [floodgate]
+softdepend: [Essentials, Priest]
+permissions:
+  bedrockmenu.admin:
+    description: Shows the Operator menu and the list of all commands
+    default: op
