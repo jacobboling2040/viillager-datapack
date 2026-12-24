@@ -1,0 +1,6 @@
+# How many waystones one player can have standing (operators have no limit)
+max-per-player: 10
+# How long a traveller has to stand still first
+stand-still-seconds: 3
+# How long after a fight nobody can travel
+combat-seconds: 10

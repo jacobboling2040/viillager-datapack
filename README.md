@@ -356,7 +356,7 @@ Floodgate, and EssentialsX for homes and teleporting. Copy `BedrockMenu.jar` int
 
 | Who | What they see |
 |---|---|
-| Everyone | Homes (go, set, delete), Teleport (ask to go to a player or bring one), teleport requests to accept or deny, Shops (with `Shop.jar`), Find my graves |
+| Everyone | Homes (go, set, delete), Teleport (ask to go to a player or bring one), teleport requests to accept or deny, Shops (with `Shop.jar`), Waystones (with `Waystones.jar`), Find my graves |
 | The priest | Also every priest command |
 | Operators | Also teleport now, kick, ban, clear inventory, the net, upgrade and gun PvP functions, and a searchable list of all commands |
 
@@ -404,6 +404,33 @@ made with, so a worn or renamed sword doesn't count as stock for a new one. Only
 
 Shops are listed in `plugins/Shop/shops.yml`; the goods and payments are in the chests. Build it with
 `python3 shop-plugin/build.py`; test it with `python3 tests/test_shop.py`.
+
+## Waystones (optional plugin, Paper only)
+
+Craftable travel points. Copy `Waystones.jar` into the server's `plugins/` folder and restart. It needs the resource pack, and for
+Bedrock players Floodgate and the three Geyser files (see "Bedrock players" above), all from the same release as the jar.
+
+![A waystone](docs/waystone.png)
+
+- **Craft one:** `. amethyst shard .` / `stone bricks, ender pearl, stone bricks` / 3 stone bricks. It is in the recipe book.
+- **Put it down** and give it a name. Everyone can then travel to it. To name it beforehand, rename the item in an anvil.
+- **Travel:** type `/waystone`, tap Waystones in `/menu` on Bedrock, or right-click any waystone, and choose where to go.
+  `/waystone go <name>` works too. Stand still for 3 seconds. It is free and works from anywhere, to any dimension.
+- **Change yours:** right-click it to rename it or make it private. A private one is listed only for you, and only you can go there.
+- **Take it back:** break it. The item keeps its name. Only its owner and operators can break one; explosions, pistons and mobs can't.
+- **No travelling** while riding, inside a Mob Net or as a spectator, or within 10 seconds of a fight with a player or monster.
+  Moving or getting hurt while you wait cancels the trip. Someone carrying a player in a Mob Net takes them along.
+- **Safe arrival:** you arrive on solid ground right beside the waystone, never in a block, a liquid, fire or a trap, or over a drop.
+  If there is no such spot, you stay where you are and are told why.
+- **With GriefPrevention:** placing or breaking a waystone in a claim needs the same trust as any block. Travelling to one does not.
+
+Each player can have 10. That, the 3 seconds and the 10 seconds are in `plugins/Waystones/config.yml`. Operators (permission
+`waystones.admin`) have no limit, can change and break any waystone, and can use `/waystone give [player]`. No other permissions are needed.
+
+A placed waystone is a mushroom stem with pores on all six sides, a block players have no use for, which the resource pack and Geyser draw
+as a waystone. The list is in `plugins/Waystones/waystones.yml`. The model is in `tools/draw_waystone.py`; after a change run that,
+`tools/build_bedrock.py` and `tools/package.py`. Build the plugin with `python3 waystone-plugin/build.py`; test it with
+`python3 tests/test_waystones.py`.
 
 ## Villager breeding and growing up
 

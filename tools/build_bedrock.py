@@ -2,7 +2,7 @@
 for the guns, nets, Trade Ledger and Unbreakable Upgrade, and the 3D gravestone. Geyser cannot show Java 3D models, so the
 guns' icons are drawn from them; the other items use their Java sprites.
 
-Run after tools/build_guns.py and tools/build_xmas.py: uv run --with pillow --with numpy python3 tools/build_bedrock.py
+Run after tools/build_guns.py, tools/build_xmas.py and tools/draw_waystone.py: uv run --with pillow --with numpy python3 tools/build_bedrock.py
 Writes dist/mobnet-bedrock.mcpack (for Geyser's packs folder) and
 dist/mobnet-geyser-mappings.json and dist/mobnet-geyser-blocks.json (both for its custom_mappings folder).
 """
@@ -14,6 +14,7 @@ from pathlib import Path
 
 from PIL import Image
 
+import waystone_bedrock
 import xmas_bedrock
 from preview_guns import draw
 
@@ -21,7 +22,7 @@ ROOT = Path(__file__).resolve().parent.parent
 DIST = ROOT / "dist"
 PACK = ROOT / "resourcepack/assets/mobnet"
 SOUNDS = PACK / "sounds/gun"
-VERSION = [1, 2, 0]  # raise this when the pack changes, or Bedrock players keep the old one
+VERSION = [1, 3, 0]  # raise this when the pack changes, or Bedrock players keep the old one
 SIZE = 64
 
 
@@ -137,6 +138,7 @@ def main():
     sprites(files, textures, items)
     gravestone(files, textures, items)
     blocks = xmas_bedrock.add(files, textures, items)
+    blocks |= waystone_bedrock.add(files, textures, items)
     files["textures/item_texture.json"] = {"resource_pack_name": "mobnet", "texture_name": "atlas.items", "texture_data": textures}
     sounds = {}
     for ogg in sorted(SOUNDS.glob("*.ogg")):
