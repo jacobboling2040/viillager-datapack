@@ -405,6 +405,25 @@ made with, so a worn or renamed sword doesn't count as stock for a new one. Only
 Shops are listed in `plugins/Shop/shops.yml`; the goods and payments are in the chests. Build it with
 `python3 shop-plugin/build.py`; test it with `python3 tests/test_shop.py`.
 
+## Chest sorting (optional plugin, Paper only)
+
+**Sneak and punch a chest to sort it.** One tap is enough, with anything in your hand. It works on single and double chests,
+trapped chests, copper chests and barrels, for Java and Bedrock. Copy `ChestSort.jar` into the server's `plugins/` folder
+and restart. It needs no other plugin.
+
+- **Order:** the same kind of thing goes together (all logs, all ingots, all swords), then by name, then the least worn first.
+- **Stacks:** only identical items are put together, up to their normal stack limit. Full Mob Nets, guns, and enchanted or
+  named items keep everything they hold.
+- **Breaking:** keep punching and the chest breaks as always. In creative mode, or with a tool that breaks it at once, it
+  isn't sorted first.
+- **Left alone:** a chest someone else has open, player shops (yours too), locked chests, and chests whose loot hasn't been
+  generated yet. The text above your hotbar says why.
+- **With GriefPrevention:** you can sort what you could open, so in someone's claim you need `/containertrust`.
+- To stop someone from sorting, take away the permission `chestsort.use`, which everyone has by default.
+
+It only runs when a block is punched, never every tick. Build it with `python3 sort-plugin/build.py`; test it with
+`python3 tests/test_sort.py`.
+
 ## Villager breeding and growing up
 
 Villagers breed again after half the vanilla wait (about 2.5 minutes instead of 5), and baby
