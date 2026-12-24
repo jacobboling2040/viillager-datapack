@@ -361,7 +361,7 @@ def breaking(c):
     c.expect("gone", f"execute if block 76 {Y} 0 air")
     c.check("from the list too", c.number_of(76) is None and "Breaky" not in c.saved())
     c.expect("and its name", f"execute unless entity @e[type=text_display,x=76,y={Y},z=0,dx=0,dy=3,dz=0]")
-    c.r(f"{c.tp} Ann 76.5 {Y} .5")
+    c.r(f"execute at @e[type=item,x=76,y={Y},z=0,distance=..6,limit=1] run {c.tp} Ann ~ ~ ~")  # it can land out of reach
     named = 'mushroom_stem[custom_name="Breaky",item_model="mobnet:waystone"]'
     c.check("the item comes back", wait_for(lambda: c.count(c.ann, named) == 1, 4), c.r("data get entity Ann Inventory"))
     time.sleep(1)

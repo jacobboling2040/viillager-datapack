@@ -22,8 +22,8 @@ Players get the sprites automatically when the server points at the public resou
 In `server.properties`:
 
 ```properties
-resource-pack=https://github.com/jacobboling2040/viillager-datapack/releases/download/v1.10.0/mobnet-resourcepack.zip
-resource-pack-sha1=a760ac0a26fd8db42b6942d3efc4f55a921628d3
+resource-pack=https://github.com/jacobboling2040/viillager-datapack/releases/download/v1.12.0/mobnet-resourcepack.zip
+resource-pack-sha1=f476a99064e1c6ad388d740d19eb99d992e4dab6
 require-resource-pack=true
 resource-pack-prompt=Mob Net textures
 ```
