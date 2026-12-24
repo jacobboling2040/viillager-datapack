@@ -20,6 +20,7 @@ PROTOCOL = 777
 # play, serverbound
 ACCEPT_TELEPORTATION = 0
 ATTACK = 1
+CHAT_COMMAND = 7
 CLIENT_COMMAND = 12
 CLIENT_TICK_END = 13
 CONTAINER_CLOSE = 19
@@ -38,6 +39,7 @@ USE_ITEM = 67
 # play, clientbound
 ADD_ENTITY = 1
 CHUNK_BATCH_FINISHED = 11
+COMMANDS = 16
 DISCONNECT = 32
 KEEP_ALIVE_IN = 45
 OPEN_SCREEN = 60
@@ -46,6 +48,7 @@ PLAYER_POSITION = 73
 PLAYER_ROTATION = 74
 REMOVE_ENTITIES = 78
 SET_HEALTH = 106
+SYSTEM_CHAT = 124
 
 # minecraft:entity_type protocol ids
 ENTITY_TYPES = {70: "interaction", 143: "villager", 145: "wandering_trader", 101: "pig",
@@ -95,6 +98,8 @@ class Bot:
         self.closed = None
         self.seq = 0
         self.screen = None  # id of the open container, if any
+        self.messages = []  # raw system chat packets
+        self.command_tree = b""  # the commands the server offers this player
         self._loading = True
         self.pos = (0.0, 0.0, 0.0)
         self.rot = (0.0, 0.0)
@@ -217,6 +222,10 @@ class Bot:
                 threading.Timer(1.0, self.respawn).start()
             elif hp > 0:
                 self.alive = True
+        elif pid == SYSTEM_CHAT:
+            self.messages.append(d)
+        elif pid == COMMANDS:
+            self.command_tree = d
         elif pid == OPEN_SCREEN:
             self.screen, _ = read_varint(d, 0)
         elif pid == RESPAWN:  # respawn or dimension change: the client forgets all entities
@@ -226,6 +235,10 @@ class Bot:
             self.closed = d
 
     # --- actions ---
+    def command(self, text):
+        """Type a slash command (without the slash)."""
+        self._send(CHAT_COMMAND, string(text))
+
     def respawn(self):
         self._send(CLIENT_COMMAND, varint(0))
 

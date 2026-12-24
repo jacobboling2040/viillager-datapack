@@ -15,7 +15,7 @@
     "R": "minecraft:redstone"
   },
   "result": {
-    "id": "minecraft:poisonous_potato",
+    "id": "minecraft:trial_key",
     "components": {
       "minecraft:item_name": "Mammoth",
       "minecraft:item_model": "mobnet:gun/mammoth",
@@ -58,7 +58,6 @@
           "italic": false
         }
       ],
-      "!minecraft:food": {},
       "minecraft:max_stack_size": 1,
       "minecraft:rarity": "uncommon",
       "minecraft:consumable": {

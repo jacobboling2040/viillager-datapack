@@ -45,6 +45,18 @@ Targets Minecraft Java Edition **26.3** (data pack format 121.0, resource pack f
 
 The net holds one mob. It works from either hand; the main hand goes first.
 
+### Catching players
+
+Right-click another player with an empty net to catch them too. They become a spectator who
+sees through your eyes and goes wherever you go, other dimensions included. Right-click to put
+them down in front of you: they get their old game mode back and keep their items.
+
+A caught player also gets out by themselves, right where you are, when the net leaves your
+inventory: you drop it, put it in a chest, die or log off. The same happens after 5 minutes in the net, the
+longest a player can be held (time they spend logged off does not count). If that spot is lava or the void,
+they go back to where they last stood safely. A net they got out of still looks full; right-click
+once to empty it.
+
 ## Unbreakable Upgrade
 
 Makes any item with durability unbreakable: tools, swords, spears, armor, elytra, shields,
@@ -157,7 +169,7 @@ installing (new damage type).
 ![The six guns from the side, fitted with attachments, and in first person](docs/guns.png)
 
 - **Shoot:** right-click; hold it for automatic guns. **Aim:** sneak (steadier, zooms in, slower walking).
-- **Reload:** the swap-hands key (F). Switching to another slot cancels it.
+- **Reload:** the swap-hands key (F), or pull the trigger on an empty gun. Switching to another slot cancels it.
 - **Attachments:** hold the gun with an attachment in the other hand and press the swap-hands key.
   With shears in the other hand, the same key takes them all off. A pistol takes no scope or foregrip.
 - **Headshots** do extra damage. Bullets go through wood, wool and glass at 60% strength per wall, and
@@ -187,7 +199,7 @@ R redstone, D diamond, C chest):
 | Longreach | `I B I / R D L / P . I` |
 | Mammoth | `B I I / R B L / P I C` |
 
-Shapeless: **24 Rounds** iron ingot + gunpowder; **10 Shells** iron ingot + gunpowder + paper;
+Shapeless: **24 Rounds** iron ingot + 3 iron nuggets (a 2x2 square, any arrangement); **10 Shells** iron ingot + paper;
 **Red Dot Sight** glass pane + redstone + iron ingot; **Scope** spyglass + iron ingot;
 **Suppressor** 2 iron ingots + any wool; **Foregrip** iron ingot + leather + stick.
 
@@ -195,6 +207,18 @@ To change damage, fire rate or anything else in the table, edit `GUNS` in `tools
 `uv run --with pillow python3 tools/build_guns.py`. Guns players already own get the new stats.
 The shapes are in `tools/gun_models.py` and the sounds in `tools/build_gun_sounds.py`;
 `tools/preview_guns.py` draws them all to a PNG.
+
+### Bedrock players (Geyser)
+
+Geyser doesn't use the Java resource pack, so Bedrock players need their own files: flat pictures of the guns,
+attachments, ammo, nets, Trade Ledger and Unbreakable Upgrade, plus the gun sounds. Graves show only their name
+there. On the server, copy two files from the release and restart:
+
+- `mobnet-bedrock.mcpack` into `plugins/Geyser-Spigot/packs/`
+- `mobnet-geyser-mappings.json` into `plugins/Geyser-Spigot/custom_mappings/`
+
+Bedrock has no swap-hands key: pull the trigger on an empty gun to reload. To fit an attachment, hold it and
+move the gun into the off-hand slot in the inventory screen. Both files come from `tools/build_bedrock.py`.
 
 ## Happy ghast armour
 
@@ -232,6 +256,45 @@ How it works: each ship is a list of block offsets from its ghast's block positi
 into a hangar (an always-loaded empty space at x,z 29999012, y 292 in the Overworld). Then each
 one's new spot is checked, and the blocks are moved there with `clone ... strict` (or put back).
 Ships need ghasts that hover in place when nobody rides them (see "Happy ghasts" above).
+
+## The priest (optional plugin, Paper only)
+
+One player is the server's priest. Only the names in `plugins/Priest/config.yml` can see or use these commands;
+operators can't. Copy `Priest.jar` into the server's `plugins/` folder and restart.
+
+| Command | What it does |
+|---|---|
+| `/bless <player>` | Regeneration II for 30 seconds |
+| `/protection <player>` | Resistance II for 3 minutes |
+| `/absolution <player>` | Removes negative potion effects |
+| `/sanctify <player>` | Fire Resistance and Resistance for 5 minutes |
+| `/divinefavor <player>` * | Luck and Haste for 10 minutes |
+| `/holystrength <player>` * | Strength II for 2 minutes |
+| `/pilgrimage <player>` | Speed II for 5 minutes, Saturation for 10 seconds |
+| `/anoint <player>` | 4 extra absorption hearts for 2 minutes |
+| `/exorcise <player>` | Removes negative effects and pushes undead mobs away for 10 seconds |
+| `/miracle <player>` * | Fully restores health and hunger |
+| `/benediction` | `/bless` for everyone within 15 blocks |
+| `/consecrate` | No hostile mobs spawn within 32 blocks of the priest for 5 minutes |
+| `/last rites <player>` * | One extra life, like a Totem of Undying, for 10 minutes |
+| `/purgatory <player> [add\|remove\|set <points>]` | Shows or changes purgatory points |
+| `/indulgence <player> minor\|greater\|plenary\|papal` | Sells an indulgence |
+| `/church set <radius>`, `/church clear` | Marks the church grounds around the priest |
+
+**Purgatory points** only change when the priest changes them.
+
+| Points | Consequence |
+|---|---|
+| 0–24 | None |
+| 25–49 | Can't receive the blessings marked * |
+| 50–74 | Also Weakness for 2 minutes after respawning |
+| 75–99 | Also kept off the church grounds |
+| 100+ | Also sent to purgatory on death, until the points drop below 100 |
+
+**Indulgences** are paid from the priest's inventory, so the player hands the price over first: Minor, 5 emeralds,
+−5 points; Greater, 2 diamonds, −15; Plenary, 10 diamonds, −50; Papal Pardon, 2 netherite ingots, back to 0.
+
+Build it with `python3 priest-plugin/build.py`; test it with `python3 tests/test_priest.py`.
 
 ## Villager breeding and growing up
 

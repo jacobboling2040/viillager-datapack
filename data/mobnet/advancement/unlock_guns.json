@@ -1,11 +1,11 @@
 {
   "criteria": {
-    "has_gunpowder": {
+    "has_iron": {
       "trigger": "minecraft:inventory_changed",
       "conditions": {
         "items": [
           {
-            "items": "minecraft:gunpowder"
+            "items": "minecraft:iron_ingot"
           }
         ]
       }

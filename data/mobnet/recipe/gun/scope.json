@@ -6,7 +6,7 @@
     "minecraft:iron_ingot"
   ],
   "result": {
-    "id": "minecraft:poisonous_potato",
+    "id": "minecraft:trial_key",
     "components": {
       "minecraft:item_name": "Scope",
       "minecraft:item_model": "mobnet:gun/scope",
@@ -37,8 +37,6 @@
           "italic": false
         }
       ],
-      "!minecraft:food": {},
-      "!minecraft:consumable": {},
       "minecraft:max_stack_size": 16
     }
   }

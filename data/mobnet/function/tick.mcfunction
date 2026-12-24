@@ -1,6 +1,8 @@
 scoreboard players remove @a[scores={mobnet.cooldown=1..}] mobnet.cooldown 1
 execute as @a[scores={mobnet.use=1..}] at @s run function mobnet:used
 execute as @a[scores={mobnet.death=1..}] at @s run function mobnet:grave/died
+# players caught in a net (after deaths, which take the net off its carrier)
+execute as @a[scores={mobnet.caught=1..}] at @s run function mobnet:player/tick
 execute as @e[type=interaction,tag=mobnet.grave] if data entity @s attack at @s run function mobnet:grave/hit
 # once a second, remember where each player last stood safely (for graves after a void death)
 scoreboard players add #safe mobnet.tmp 1
@@ -26,8 +28,9 @@ execute as @e[type=minecraft:happy_ghast,tag=!mobnet.still] unless function mobn
 # happy ghasts cannot suffocate inside blocks
 execute as @e[type=minecraft:happy_ghast,tag=!mobnet.no_suffocation] run function mobnet:ghast/no_suffocation
 
-# happy ghast ships: blocks built on a happy ghast fly with it
-function mobnet:ship/tick
+# happy ghast ships: switched OFF. Blocks already placed stay where they are, but nothing follows a
+# ghast and no click box appears. To turn them back on, remove the # from the next line.
+#function mobnet:ship/tick
 
 # villagers can breed again twice as fast
 scoreboard players add #breed mobnet.tmp 1

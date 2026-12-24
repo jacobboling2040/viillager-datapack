@@ -3,11 +3,10 @@
   "category": "misc",
   "ingredients": [
     "minecraft:iron_ingot",
-    "minecraft:gunpowder",
     "minecraft:paper"
   ],
   "result": {
-    "id": "minecraft:poisonous_potato",
+    "id": "minecraft:trial_key",
     "count": 10,
     "components": {
       "minecraft:item_name": "Shells",
@@ -23,9 +22,7 @@
           "color": "gray",
           "italic": false
         }
-      ],
-      "!minecraft:food": {},
-      "!minecraft:consumable": {}
+      ]
     }
   }
 }

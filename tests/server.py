@@ -127,12 +127,14 @@ class Server:
         end = time.time() + 240
         while time.time() < end:
             text = (self.dir / "out.log").read_text(errors="replace")
-            if "Done (" in text:
+            # Geyser prints its own "Done (" line earlier
+            if re.search(r"Done \([^)]*\)! For help", text):
                 break
             if self.proc.poll() is not None:
                 raise RuntimeError("server exited:\n" + text[-3000:])
             time.sleep(0.5)
         else:
+            self.proc.kill()
             raise RuntimeError("server did not start in time")
         self.rcon = Rcon(namespaced=self.kind == "paper")
         return self

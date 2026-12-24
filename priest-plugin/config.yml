@@ -1,0 +1,5 @@
+# The priest's names. Only these can use any of the commands, operators included.
+# One person, two accounts: Java, and Bedrock through Geyser (which starts with a dot).
+priest:
+  - Lithium68
+  - .Lithium68

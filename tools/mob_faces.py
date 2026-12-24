@@ -104,6 +104,7 @@ MOBS = {
     "trader_llama": ("horse", C(S="#e8dcc0", s="#c8b896", H="#3a5ac8", E="#1a1a1a", N="#f4ecd8", M="#6a5a4a")),
     "tropical_fish": ("fish", C(S="#f08a2a", s="#c86a1a", E="#1a1a1a", A="#f4f4f4")),
     "turtle": ("shell", C(S="#5ab85a", s="#3e8a3e", H="#3a6a2a", E="#1a1a1a")),
+    "player": ("humanoid", C(S="#c8906a", s="#a06e4c", H="#4a3020", W="#f4f4f4", E="#4a3a9a", N="#a06e4c", M="#6a3a2a")),
     "vex": ("flier", C(S="#a8b8c8", s="#8898a8", H="#d0dce8", W="#e8e8e8", E="#3a5ac8", M="#4a5a6a")),
     "villager": ("villager", C(S="#c8906a", s="#a06e4c", H="#5a3a24", W="#f0f0f0", E="#2a8a3a", N="#a06e4c", A="#7a4e34")),
     "vindicator": ("illager", C(S="#9aa0a0", s="#7a8080", H="#2a2a2a", W="#e8e8e8", E="#2a6a3a", N="#7a8080", M="#2a2a2a")),

@@ -5,7 +5,7 @@
     "minecraft:item_model": "mobnet:net",
     "minecraft:item_name": "Mob Net",
     "minecraft:lore": [
-      {"text": "Right-click a mob to catch it", "color": "gray", "italic": false}
+      {"text": "Right-click a mob or player to catch it", "color": "gray", "italic": false}
     ],
     "minecraft:rarity": "uncommon",
     "minecraft:unbreakable": {},

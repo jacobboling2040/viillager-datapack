@@ -591,6 +591,124 @@ def mob_net(c):
     c.r("kill @e[tag=t_pig]")
 
 
+@test
+def mob_net_players(c):
+    x, y, z = 440, -60, 20
+    full = "*[minecraft:custom_data~{mobnet:{full:true}}]"
+    holds = f"execute if items entity Tester weapon.mainhand {full}"
+    near = "execute at Tester if entity @a[name=Other,distance=..3,gamemode=%s]"
+    caught = near % "spectator"
+    free = "execute if entity @a[name=Other,gamemode=%s]"
+    yaw, pitch = look_rotation((x + 0.5, y + EYE, z + 0.5), (x + 2.5, y + 1, z + 0.5))
+
+    def catch(mode="survival"):
+        c.r(f"item replace entity Tester weapon.mainhand with {recipe_item('mob_net')}")
+        c.reset_player("Other", pos=(x + 2.5, y, z + 0.5))
+        c.r(f"gamemode {mode} Other")
+        c.r("give Other minecraft:diamond 3")
+        c.r(f"execute in minecraft:overworld run {c.tp} Tester {x + 0.5} {y} {z + 0.5} {yaw:.3f} {pitch:.3f}")
+        time.sleep(1.2)  # long enough to remember where Other stood safely
+        c.bot.use_item()
+        c.expect(f"a {mode} player is caught", caught)
+        c.expect("the net holds them", holds)
+
+    c.reset_player(pos=(x + 0.5, y, z + 0.5))
+    catch()
+    c.expect("the net is named after them", "execute if items entity Tester weapon.mainhand "
+             "*[minecraft:custom_model_data={strings:[\"minecraft:player\"]}]")
+    c.r(f"{c.tp} Tester {x + 20.5} {y} {z + 0.5}")
+    c.expect("they follow a walk", caught)
+    c.r(f"{c.tp} Tester 100.5 {y} 0.5")
+    c.expect("they follow a long teleport", caught)
+    c.r(f"execute in minecraft:the_nether run {c.tp} Tester 0.5 100 0.5")
+    c.expect("they follow into the Nether", caught)
+    c.other.sneak(True)
+    time.sleep(0.5)
+    c.other.sneak(False)
+    c.expect("sneaking does not get them out", caught)
+    c.r("item replace entity Tester container.20 from entity Tester weapon.mainhand")
+    c.r("item replace entity Tester weapon.mainhand with minecraft:air")
+    c.expect_not("the net can be anywhere in the inventory", free % "survival")
+    c.r("item replace entity Tester weapon.mainhand from entity Tester container.20")
+    c.r("item replace entity Tester container.20 with minecraft:air")
+    c.r(f"execute in minecraft:overworld run {c.tp} Tester {x + 0.5} {y} {z + 0.5} {yaw:.3f} {pitch:.3f}")
+    c.expect("and back", caught)
+    time.sleep(1.5)
+    c.bot.use_item()
+    c.expect("they are released in front", f"execute positioned {x + 5} {y} {z + 0.5} if entity @a[name=Other,distance=..1,gamemode=survival]")
+    c.expect("the net is empty again", f"execute unless items entity Tester weapon.mainhand {full}")
+    c.check("they keep their items", count(c, "minecraft:diamond") == 0 and "3" in c.r("clear Other minecraft:diamond 0"))
+
+    catch()
+    c.r("scoreboard players set Other mobnet.nettime 5920")
+    c.expect("they are still held just before 5 minutes", caught, 1)
+    c.expect("after 5 minutes they get out next to the carrier", near % "survival", 10)
+    c.expect_not("and stay out though the net is still carried", caught)
+    c.expect("the net is still in hand", holds)
+    c.bot.use_item()
+    c.expect("a click empties it", f"execute unless items entity Tester weapon.mainhand {full}")
+    catch()
+    c.expect("the next catch starts a new 5 minutes", "execute if score Other mobnet.nettime matches ..1000")
+    c.r("clear Tester")
+    c.expect("and frees them as usual", free % "survival")
+
+    catch("creative")
+    c.r("clear Tester")
+    c.expect("losing the net frees them in their old game mode", free % "creative")
+
+    catch("adventure")
+    c.r("item replace entity Tester container.20 from entity Tester weapon.mainhand")
+    c.r("item replace entity Tester weapon.mainhand with minecraft:air")
+    c.r(f"setblock {x} {y} {z + 3} minecraft:chest")
+    c.r(f"item replace block {x} {y} {z + 3} container.0 from entity Tester container.20")
+    c.r("item replace entity Tester container.20 with minecraft:air")
+    c.expect("a chest does not hold them", free % "adventure")
+    c.r(f"item replace entity Tester weapon.mainhand from block {x} {y} {z + 3} container.0")
+    c.expect_not("a net they left does not catch them again", caught)
+    c.bot.use_item()
+    c.expect("it is emptied by a click", f"execute unless items entity Tester weapon.mainhand {full}")
+    c.r(f"setblock {x} {y} {z + 3} air")
+
+    catch()
+    c.r("damage Tester 1000 minecraft:generic_kill")
+    c.expect("the carrier dying frees them", free % "survival")
+    c.expect("alive", "execute if entity @a[name=Other,nbt=!{Health:0.0f}]")
+    wait_for(lambda: c.bot.alive, 5)
+    time.sleep(1.5)
+
+    catch()
+    c.r(f"{c.tp} Tester {x + 0.5} -90 {z + 0.5}")
+    c.expect("they follow into the void", caught)
+    c.r("clear Tester")
+    c.expect("out of the void they go back to solid ground",
+             f"execute positioned {x + 2.5} {y} {z + 0.5} if entity @a[name=Other,distance=..2,gamemode=survival]")
+    c.reset_player(pos=(x + 0.5, y, z + 0.5))
+
+    third = Bot("Third", port=PORT)
+    try:
+        c.r(f"item replace entity Tester weapon.mainhand with {recipe_item('mob_net')}")
+        c.reset_player("Other", pos=(x + 30.5, y, z + 0.5))
+        c.reset_player("Third", pos=(x + 2.5, y, z + 0.5))
+        c.r(f"{c.tp} Tester {x + 0.5} {y} {z + 0.5} {yaw:.3f} {pitch:.3f}")
+        time.sleep(0.5)
+        c.bot.use_item()
+        c.expect("a third player is caught", (caught).replace("Other", "Third"))
+        third.close()
+        c.expect("they log off", "execute unless entity @a[name=Third]", 10)
+        c.expect("the net still holds them", holds)
+        c.r(f"{c.tp} Tester {x + 15.5} {y} {z + 0.5}")
+        third = Bot("Third", port=PORT)
+        c.expect("logging back in puts them back in the net", caught.replace("Other", "Third"))
+        time.sleep(1.5)
+        c.r("clear Tester")
+        c.expect("and they still get their game mode back", (free % "survival").replace("Other", "Third"))
+    finally:
+        third.close()
+    c.r("kill @e[type=item]")
+    c.reset_player("Other")
+    c.reset_player()
+
+
 # ---------------------------------------------------------------- happy ghasts
 
 
@@ -986,6 +1104,11 @@ def gun_shooting(c):
     shoot(c)
     c.check("an empty gun does not shoot", lost(c) == 0 and gun_ammo(c) == 0)
 
+    c.r(f"give Tester {recipe_item('gun/rounds')} 20")
+    shoot(c)
+    c.check("pulling the trigger on an empty gun reloads it", wait_for(lambda: gun_ammo(c) == 12, 3), gun_ammo(c))
+    c.check("without shooting", lost(c) == 0)
+
     # shotgun: several pellets, all at once
     gun_range(c, x, dist=2)
     hold_gun(c, gun_item("badger", 6))
@@ -1129,6 +1252,25 @@ def gun_reload_and_attachments(c):
 
 
 @test
+def gun_items_from_potatoes(c):
+    """Up to v1.9.0 gun items were poisonous potatoes underneath, which Bedrock players could eat."""
+    c.reset_player()
+    old = lambda item: item.replace("minecraft:trial_key[", "minecraft:poisonous_potato[!minecraft:food,", 1)
+    c.r(f"item replace entity Tester weapon.mainhand with {old(gun_item('vanguard', 7, scope=1))}")
+    c.r(f"item replace entity Tester container.20 with {old(recipe_item('gun/rounds')).replace('[', '[!minecraft:consumable,', 1)} 30")
+    c.r(f"item replace entity Tester weapon.offhand with {old(recipe_item('gun/grip'))} 2")
+    c.r("item replace entity Tester container.5 with minecraft:poisonous_potato 3")
+    c.expect("a held gun is converted", "execute if items entity Tester weapon.mainhand minecraft:trial_key"
+             "[minecraft:custom_data~{mobnet:{gun:{id:\"vanguard\",ammo:7,scope:1}}}]")
+    c.expect("ammo in the inventory too", "execute if items entity Tester container.20 minecraft:trial_key[minecraft:count=30]")
+    c.expect("and the other hand", "execute if items entity Tester weapon.offhand minecraft:trial_key[minecraft:count=2]")
+    c.expect("real potatoes are left alone", "execute if items entity Tester container.5 minecraft:poisonous_potato[minecraft:count=3]")
+    c.r(f"give Tester {recipe_item('gun/rounds')} 10")
+    c.expect("old and new rounds stack", "execute if items entity Tester container.20 minecraft:trial_key[minecraft:count=40]")
+    c.reset_player()
+
+
+@test
 def gun_recipes(c):
     """A crafter block really crafts each one."""
     x, z = 500, 40
@@ -1160,6 +1302,7 @@ def gun_recipes(c):
 
 def run(kind, only, plugins=()):
     srv = Server(kind, plugins).start()
+    ships_on = "\nfunction mobnet:ship/tick" in (ROOT / "data/mobnet/function/tick.mcfunction").read_text()
     results = []
     try:
         srv.rcon("forceload add -16 -32 480 32")  # every overworld test area stays loaded
@@ -1168,6 +1311,9 @@ def run(kind, only, plugins=()):
         time.sleep(1)
         for fn in TESTS:
             if only and only not in fn.__name__:
+                continue
+            if fn.__name__.startswith("happy_ghast_ship") and not ships_on:
+                print(f"[{kind}] SKIP {fn.__name__}: ships are switched off in tick.mcfunction")
                 continue
             c = Ctx(srv, bot, other)
             err = None

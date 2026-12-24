@@ -3,10 +3,12 @@
   "category": "misc",
   "ingredients": [
     "minecraft:iron_ingot",
-    "minecraft:gunpowder"
+    "minecraft:iron_nugget",
+    "minecraft:iron_nugget",
+    "minecraft:iron_nugget"
   ],
   "result": {
-    "id": "minecraft:poisonous_potato",
+    "id": "minecraft:trial_key",
     "count": 24,
     "components": {
       "minecraft:item_name": "Rounds",
@@ -22,9 +24,7 @@
           "color": "gray",
           "italic": false
         }
-      ],
-      "!minecraft:food": {},
-      "!minecraft:consumable": {}
+      ]
     }
   }
 }

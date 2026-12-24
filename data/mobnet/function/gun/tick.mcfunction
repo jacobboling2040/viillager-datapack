@@ -9,4 +9,6 @@ execute as @a[tag=mobnet.aim] unless function mobnet:gun/aiming run function mob
 # ammo count above the hotbar
 scoreboard players add #show mobnet.gun 1
 execute if score #show mobnet.gun matches 10.. as @a unless score @s mobnet.rl matches 1.. if items entity @s weapon.mainhand *[minecraft:custom_data~{mobnet:{gun:{}}}] run function mobnet:gun/show
+execute if score #show mobnet.gun matches 10.. as @a if items entity @s container.* minecraft:poisonous_potato[minecraft:custom_data~{mobnet:{}}] run function mobnet:gun/convert
+execute if score #show mobnet.gun matches 10.. as @a if items entity @s weapon.offhand minecraft:poisonous_potato[minecraft:custom_data~{mobnet:{}}] run function mobnet:gun/convert
 execute if score #show mobnet.gun matches 10.. run scoreboard players set #show mobnet.gun 0

@@ -1,0 +1,13 @@
+{
+  "providers": [
+    {
+      "type": "bitmap",
+      "file": "mobnet:font/jumpscare.png",
+      "ascent": 60,
+      "height": 120,
+      "chars": [
+        "\ue000"
+      ]
+    }
+  ]
+}

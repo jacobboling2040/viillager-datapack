@@ -59,13 +59,13 @@ def quads(el):
         yield name, face["uv"], p
 
 
-def draw(item, ctx, flags=(0, 0, 0, 0), sneak=False, size=(480, 300), first=False):
+def draw(item, ctx, flags=(0, 0, 0, 0), sneak=False, size=(480, 300), first=False, pose=None):
     W, H = size
     img = np.zeros((H, W, 3)) + (np.array([120, 150, 185]) if first else np.array([198, 198, 198]))
     zb = np.full((H, W), 1e9)
     tree = json.loads((PACK / f"items/gun/{item}.json").read_text())["model"]
     for m in resolve(tree, ctx, flags, sneak):
-        d = m["display"][ctx]
+        d = {**m["display"][ctx], **(pose or {})}
         R = rot("x", d["rotation"][0]) @ rot("y", d["rotation"][1]) @ rot("z", d["rotation"][2])
         for el in m["elements"]:
             for name, uv, p in quads(el):
@@ -79,7 +79,10 @@ def draw(item, ctx, flags=(0, 0, 0, 0), sneak=False, size=(480, 300), first=Fals
                 else:
                     s = np.stack([W / 2 + q[:, 0] * W / 2.0, H / 2 - q[:, 1] * W / 2.0, -q[:, 2]], 1)
                 tri(img, zb, s, uv, SHADE[name], first)
-    return Image.fromarray(np.clip(img, 0, 255).astype("uint8"))
+    out = Image.fromarray(np.clip(img, 0, 255).astype("uint8"))
+    if pose:  # an icon: see-through background
+        out.putalpha(Image.fromarray(np.where(zb < 1e9, 255, 0).astype("uint8")))
+    return out
 
 
 def tri(img, zb, s, uv, shade, persp):

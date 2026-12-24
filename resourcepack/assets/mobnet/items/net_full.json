@@ -348,6 +348,13 @@
         }
       },
       {
+        "when": "minecraft:player",
+        "model": {
+          "type": "minecraft:model",
+          "model": "mobnet:item/net_full/player"
+        }
+      },
+      {
         "when": "minecraft:polar_bear",
         "model": {
           "type": "minecraft:model",

@@ -1,0 +1,5 @@
+name: Priest
+version: 1.0.0
+main: dev.mobnet.priest.Priest
+api-version: '26.3'
+description: Blessings, purgatory points and indulgences for the server's one priest.
