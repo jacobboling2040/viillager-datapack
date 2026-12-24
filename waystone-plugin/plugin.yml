@@ -1,0 +1,10 @@
+name: Waystones
+version: 1.0.0
+main: dev.mobnet.waystone.WaystonePlugin
+api-version: '26.3'
+description: Craftable travel points, with dialogs for Java players and forms for Bedrock players.
+softdepend: [floodgate]
+permissions:
+  waystones.admin:
+    description: Can break, rename and hide any waystone, place any number, and use /waystone give
+    default: op
