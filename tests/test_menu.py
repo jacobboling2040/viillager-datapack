@@ -69,6 +69,7 @@ class Menu(Ctx):
         return got
 
     def open(self, bot):
+        self.srv.rcon(f"floodgate:form {bot.name} close")  # an old unanswered menu would pass for the new one
         self.say("menu", bot)
         return self.form(bot, "Menu")
 
@@ -252,6 +253,7 @@ def the_book(c):
 
 @test
 def losing_permission_with_the_menu_open(c):
+    c.say("delhome home", c.steve)  # left by one_home: with a home set, the menu asks before replacing it
     c.open(c.steve)
     c.tap(c.steve, "Menu", "Homes")
     c.form(c.steve, "Homes")

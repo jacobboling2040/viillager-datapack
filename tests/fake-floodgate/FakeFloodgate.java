@@ -41,6 +41,10 @@ public final class FakeFloodgate extends JavaPlugin {
     @Override
     public boolean onCommand(CommandSender sender, Command command, String label, String[] args) {
         if (command.getName().equals("form")) {
+            if (args.length > 1) { // "form <player> close"
+                open.remove(Bukkit.getPlayerExact(args[0]).getUniqueId());
+                return true;
+            }
             Form form = open.get(Bukkit.getPlayerExact(args[0]).getUniqueId());
             FormCodec<Form, ?> codec = form == null ? null : FormDefinitions.instance().codecFor(form);
             sender.sendMessage(form == null ? "none" : codec.jsonData(form));
