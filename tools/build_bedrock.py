@@ -1,5 +1,5 @@
 """Makes the files Bedrock players need, for the server's Geyser plugin: flat icons, sounds and names
-for the guns, nets, Trade Ledger and Unbreakable Upgrade, and the 3D gravestone. Geyser cannot show Java 3D models, so the
+for the guns, nets, Trade Ledger, Unbreakable Upgrade and backpack, and the 3D gravestone. Geyser cannot show Java 3D models, so the
 guns' icons are drawn from them; the other items use their Java sprites.
 
 Run after tools/build_guns.py and tools/build_xmas.py: uv run --with pillow --with numpy python3 tools/build_bedrock.py
@@ -21,7 +21,7 @@ ROOT = Path(__file__).resolve().parent.parent
 DIST = ROOT / "dist"
 PACK = ROOT / "resourcepack/assets/mobnet"
 SOUNDS = PACK / "sounds/gun"
-VERSION = [1, 2, 0]  # raise this when the pack changes, or Bedrock players keep the old one
+VERSION = [1, 3, 0]  # raise this when the pack changes, or Bedrock players keep the old one
 SIZE = 64
 
 
@@ -69,6 +69,16 @@ def sprites(files, textures, items):
         {k: ledger[k] for k in ("minecraft:max_stack_size", "minecraft:max_damage")})
     add("unbreakable_upgrade", "unbreakable_upgrade", "unbreakable_upgrade", "unbreakable_upgrade", "Unbreakable Upgrade",
         {"minecraft:max_stack_size": 64, "minecraft:enchantment_glint_override": True})
+
+
+def backpack(files, textures, items):
+    """The backpack, which the plugin in backpack-plugin/ makes, so there is no recipe file to read."""
+    textures["mobnet.backpack"] = {"textures": "textures/items/mobnet/backpack"}
+    files["textures/items/mobnet/backpack.png"] = (PACK / "textures/item/backpack.png").read_bytes()
+    items.setdefault("minecraft:trial_key", []).append({
+        "type": "definition", "model": "mobnet:backpack", "bedrock_identifier": "mobnet:backpack", "display_name": "Backpack",
+        "bedrock_options": {"icon": "mobnet.backpack", "creative_category": "items"},
+        "components": {"minecraft:max_stack_size": 1}})
 
 
 def gravestone(files, textures, items):
@@ -136,6 +146,7 @@ def main():
                       "components": use})
     sprites(files, textures, items)
     gravestone(files, textures, items)
+    backpack(files, textures, items)
     blocks = xmas_bedrock.add(files, textures, items)
     files["textures/item_texture.json"] = {"resource_pack_name": "mobnet", "texture_name": "atlas.items", "texture_data": textures}
     sounds = {}

@@ -170,6 +170,31 @@ LEDGER_COLOURS = {
 }
 
 
+BACKPACK = [
+    "......KKKK......",
+    ".....Ks..sK.....",
+    "....KKKKKKKK....",
+    "...KbbbbbbbbK...",
+    "..KbBBBBBBBBdK..",
+    "..KbBBBBBBBBdK..",
+    "..KbBBBggBBBdK..",
+    "..KdddgGGgdddK..",
+    "..KKKKKggKKKKK..",
+    ".KKbBBBBBBBBdKK.",
+    "KbKBKKKKKKKKdKBK",
+    "KBKBKbBBBBdKdKdK",
+    "KBKBKBBBBBdKdKdK",
+    "KdKBKddddddKdKdK",
+    ".KKdKKKKKKKKdKK.",
+    "...KKKKKKKKKK...",
+]
+# Leather with a gold buckle on the flap, a front pocket and one on each side.
+BACKPACK_COLOURS = {
+    "K": "#2a1a10", "b": "#b9814a", "B": "#8b5a30", "d": "#5f3b1f", "s": "#6f4826",
+    "g": "#a8741a", "G": "#fdd835",
+}
+
+
 def draw_pattern(rows, colours) -> Image.Image:
     img = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
     for y, row in enumerate(rows):
@@ -237,6 +262,13 @@ def main():
     write_json(assets / "items/trade_ledger.json",
                {"model": {"type": "minecraft:model", "model": "mobnet:item/trade_ledger"}})
     sprites.insert(3, ("ledger", ledger))
+
+    backpack = draw_pattern(BACKPACK, BACKPACK_COLOURS)
+    backpack.save(tex / "backpack.png")
+    write_json(assets / "models/item/backpack.json",
+               {"parent": "minecraft:item/generated", "textures": {"layer0": "mobnet:item/backpack"}})
+    write_json(assets / "items/backpack.json", {"model": {"type": "minecraft:model", "model": "mobnet:item/backpack"}})
+    sprites.insert(4, ("backpack", backpack))
 
     if preview_dir:
         contact_sheet(sprites).save(preview_dir / "contact_sheet.png")

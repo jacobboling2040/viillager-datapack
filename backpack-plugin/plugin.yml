@@ -1,0 +1,9 @@
+name: Backpack
+version: 1.0.0
+main: dev.mobnet.backpack.BackpackPlugin
+api-version: '26.3'
+description: Portable storage that keeps its contents in the item, so graves, chests and restarts carry them along.
+permissions:
+  backpack.give:
+    description: Can use /backpack give
+    default: op

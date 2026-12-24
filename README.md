@@ -211,7 +211,7 @@ The shapes are in `tools/gun_models.py` and the sounds in `tools/build_gun_sound
 ### Bedrock players (Geyser)
 
 Geyser doesn't use the Java resource pack, so Bedrock players need their own files: flat pictures of the guns,
-attachments, ammo, nets, Trade Ledger and Unbreakable Upgrade, plus the gun sounds and the 3D gravestone.
+attachments, ammo, nets, Trade Ledger, Unbreakable Upgrade and backpack, plus the gun sounds and the 3D gravestone.
 On the server, copy three files from the release and restart:
 
 - `mobnet-bedrock.mcpack` into `plugins/Geyser-Spigot/packs/`
@@ -423,6 +423,33 @@ and restart. It needs no other plugin.
 
 It only runs when a block is punched, never every tick. Build it with `python3 sort-plugin/build.py`; test it with
 `python3 tests/test_sort.py`.
+
+## Backpacks (optional plugin, Paper only)
+
+A backpack holds 27 stacks and stays in your inventory. Copy `Backpack.jar` into the server's `plugins/` folder and
+restart. The icon needs the resource pack (and, for Bedrock, the new files for Geyser).
+
+```
+L S L
+L C L      L = leather, S = string, C = chest
+L L L
+```
+
+- **Open:** hold it and right-click, or type `/backpack` to open one from anywhere in your inventory. On chests, doors and
+  other blocks you can use, sneak and right-click. In the off hand it opens when the main hand is empty.
+- **When you die** it goes into your gravestone with everything in it, and comes back the same.
+- **On the ground** fire, lava and explosions don't hurt it, and a full one never despawns. The void still takes it.
+- **What doesn't fit:** backpacks, shulker boxes and bundles, or a Mob Net whose mob carries one. A backpack doesn't go in
+  a shulker box or bundle either. Without this, one item could hold endless data. Items with an enormous amount of data
+  (over 64,000 characters, such as a book with every page full) are refused too.
+- Rename it in an anvil to tell several apart. They don't stack, and you can't move one while it is open.
+- Operators: `/backpack give [player]` (permission `backpack.give`).
+
+How it works: the contents are in the item itself, like a shulker box's, so chests, graves and restarts carry them along
+and there is no file to keep or back up. Every change is written to the item within a tick, while the window is still open.
+If you remove the plugin, backpacks keep their contents but can't be opened until it is back.
+
+Build it with `python3 backpack-plugin/build.py`; test it with `python3 tests/test_backpack.py`.
 
 ## Villager breeding and growing up
 
