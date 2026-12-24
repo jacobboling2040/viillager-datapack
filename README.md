@@ -356,9 +356,9 @@ Floodgate, and EssentialsX for homes and teleporting. Copy `BedrockMenu.jar` int
 
 | Who | What they see |
 |---|---|
-| Everyone | Homes (go, set, delete), Teleport (ask to go to a player or bring one), teleport requests to accept or deny, Shops (with `Shop.jar`), Waystones (with `Waystones.jar`), Find my graves |
+| Everyone | Homes (go, set, delete), Teleport (ask to go to a player or bring one), teleport requests to accept or deny, Shops (with `Shop.jar`), Waystones (with `Waystones.jar`), Find my graves, Report a bug or idea (with `Feedback.jar`) |
 | The priest | Also every priest command |
-| Operators | Also teleport now, kick, ban, clear inventory, the net, upgrade and gun PvP functions, and a searchable list of all commands |
+| Operators | Also teleport now, reports from players (with `Feedback.jar`), kick, ban, clear inventory, the net, upgrade and gun PvP functions, and a searchable list of all commands |
 
 A button only shows if the player may use the command, and the command runs as if they had typed it. So regular players
 need the EssentialsX permissions first. In the server console:
@@ -477,6 +477,26 @@ A placed waystone is a mushroom stem with pores on all six sides, a block player
 as a waystone. The list is in `plugins/Waystones/waystones.yml`. The model is in `tools/draw_waystone.py`; after a change run that,
 `tools/build_bedrock.py` and `tools/package.py`. Build the plugin with `python3 waystone-plugin/build.py`; test it with
 `python3 tests/test_waystones.py`.
+
+## Bug reports and ideas (optional plugin, Paper only)
+
+Players report bugs and ask for features in the game, and each report becomes a GitHub issue. Copy `Feedback.jar` into the
+server's `plugins/` folder and restart.
+
+- **Send one:** type `/report`, or tap Report a bug or idea in `/menu` on Bedrock. `/report bug <text>` and `/report idea <text>`
+  work too. The player gets a number, and a message in the game when it is closed.
+- **Read them:** as issues, labelled `bug` or `enhancement`. In the game, operators (permission `feedback.admin`) type `/reports` to see
+  the open ones, go to where one was made, or close it. Closing works both ways: the issue closes with it, and closing the
+  issue on GitHub closes the report within 10 minutes. Close an issue as "not planned" and the player isn't told it was done.
+- **What is public:** the text, Java or Bedrock, the dimension, the held item and this project's plugin versions. The player's name and
+  coordinates stay on the server, in `plugins/Feedback/reports.json`. Players are told that what they write is public.
+- **Limits:** one report every 2 minutes and 10 a day for each player. Take away `feedback.report` to stop someone.
+
+**Token:** make a [fine-grained token](https://github.com/settings/personal-access-tokens/new) for this repository only, with read and
+write access to Issues, and put it in `plugins/Feedback/token.txt`. It works without a restart. Without a token, or while GitHub can't be
+reached, reports wait on the server and are sent later. The repository and the limits are in `plugins/Feedback/config.yml`.
+
+Build it with `python3 feedback-plugin/build.py`; test it with `python3 tests/test_feedback.py`, which posts nothing.
 
 ## Villager breeding and growing up
 

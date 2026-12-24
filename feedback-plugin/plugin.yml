@@ -1,0 +1,13 @@
+name: Feedback
+version: 1.0.0
+main: dev.mobnet.feedback.FeedbackPlugin
+api-version: '26.3'
+description: Lets players report bugs and ask for features, which become GitHub issues.
+softdepend: [floodgate]
+permissions:
+  feedback.report:
+    description: Can use /report
+    default: true
+  feedback.admin:
+    description: Can see reports with /reports, go to where they were made and close them
+    default: op

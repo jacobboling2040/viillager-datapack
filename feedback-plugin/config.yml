@@ -1,0 +1,11 @@
+# Reports become issues in this GitHub repository. The token goes in token.txt beside this file (no restart needed):
+# a fine-grained one, for this repository only, with read and write access to Issues.
+repository: jacobboling2040/viillager-datapack
+# For each player
+minutes-between-reports: 2
+reports-per-day: 10
+# How often to look for issues that were closed on GitHub
+check-minutes: 10
+# After GitHub could not be reached. Doubles each time, up to an hour.
+retry-seconds: 60
+api: https://api.github.com

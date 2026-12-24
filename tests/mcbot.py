@@ -36,6 +36,7 @@ PLAYER_LOADED = 44
 SET_CARRIED_ITEM = 54
 USE_ITEM_ON = 66
 USE_ITEM = 67
+CUSTOM_CLICK_ACTION = 68
 # play, clientbound
 ADD_ENTITY = 1
 CHUNK_BATCH_FINISHED = 11
@@ -242,6 +243,15 @@ class Bot:
     def command(self, text):
         """Type a slash command (without the slash)."""
         self._send(CHAT_COMMAND, string(text))
+
+    def answer_dialog(self, key, **texts):
+        """Click a dialog button that sends its text inputs to the server."""
+        def utf(t):  # like Java, which writes an emoji as two halves
+            units = t.encode("utf-16-be")
+            data = b"".join(chr(int.from_bytes(units[i:i + 2])).encode("utf-8", "surrogatepass") for i in range(0, len(units), 2))
+            return struct.pack(">H", len(data)) + data
+        nbt = b"\x0a" + b"".join(b"\x08" + utf(k) + utf(v) for k, v in texts.items()) + b"\0"
+        self._send(CUSTOM_CLICK_ACTION, string(key) + varint(len(nbt)) + nbt)
 
     def respawn(self):
         self._send(CLIENT_COMMAND, varint(0))

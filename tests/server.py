@@ -103,9 +103,10 @@ class Rcon:
 
 
 class Server:
-    def __init__(self, kind="vanilla", plugins=()):
+    def __init__(self, kind="vanilla", plugins=(), files=None):
         self.kind = kind
         self.plugins = [Path(p) for p in plugins]  # Paper plugin jars to install
+        self.files = files or {}  # path in the server's folder: text
         self.dir = CACHE / (f"run-{kind}" + (f"-{OFFSET}" if OFFSET else ""))
         self.proc = None
 
@@ -122,6 +123,9 @@ class Server:
             (self.dir / "plugins").mkdir()
             for plugin in self.plugins:
                 shutil.copy(plugin, self.dir / "plugins")
+        for path, text in self.files.items():
+            (self.dir / path).parent.mkdir(parents=True, exist_ok=True)
+            (self.dir / path).write_text(text)
         (self.dir / "server.properties").write_text("".join(f"{k}={v}\n" for k, v in PROPERTIES.items()))
         self.log = open(self.dir / "out.log", "w")
         self.proc = subprocess.Popen(["java", "-Xmx2G", "-jar", str(jar), "nogui"], cwd=self.dir,

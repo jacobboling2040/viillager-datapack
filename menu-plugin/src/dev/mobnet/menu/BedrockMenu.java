@@ -145,6 +145,9 @@ public final class BedrockMenu extends JavaPlugin implements Listener {
             menu.add("Waystones", () -> run(p, "waystone"));
         }
         menu.add("Find my graves", () -> run(p, "minecraft:trigger mobnet.graves"));
+        if (getServer().getPluginManager().isPluginEnabled("Feedback") && p.hasPermission("feedback.report")) {
+            menu.add("Report a bug or idea", () -> run(p, "report"));
+        }
         if (isPriest(p)) {
             menu.add("Priest", () -> priest(p));
         }
@@ -297,6 +300,9 @@ public final class BedrockMenu extends JavaPlugin implements Listener {
                 name -> run(p, "minecraft:tp " + name)));
         menu.add("Bring a player here now", () -> pickPlayer(p, "Bring here now", "", visibleOthers(p),
                 name -> run(p, "minecraft:tp " + name + " " + p.getName())));
+        if (getServer().getPluginManager().isPluginEnabled("Feedback") && p.hasPermission("feedback.admin")) {
+            menu.add("Reports from players", () -> run(p, "reports"));
+        }
         menu.add("Kick a player", () -> withReason(p, "Kick", "kick"));
         menu.add("Ban a player", () -> withReason(p, "Ban", "ban"));
         menu.add("Clear a player's inventory", () -> pickPlayer(p, "Clear inventory", "", everyone(p),

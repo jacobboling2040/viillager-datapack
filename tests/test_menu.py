@@ -3,7 +3,7 @@
 There is no Bedrock client to test with, so fake-floodgate/ stands in for Floodgate: it treats players whose name
 starts with a dot as Bedrock players, and lets them read and answer the same form data a Bedrock client gets.
 
-    python3 priest-plugin/build.py && python3 menu-plugin/build.py && python3 shop-plugin/build.py && python3 waystone-plugin/build.py && python3 tests/test_menu.py [--plugins DIR]
+    python3 priest-plugin/build.py && python3 menu-plugin/build.py && python3 shop-plugin/build.py && python3 waystone-plugin/build.py && python3 feedback-plugin/build.py && python3 tests/test_menu.py [--plugins DIR]
 
 DIR holds the Floodgate, EssentialsX and LuckPerms jars (tests/.cache/plugins unless you give another).
 """
@@ -97,8 +97,8 @@ def java_players_are_told(c):
 
 @test
 def a_regular_player_sees_only_their_commands(c):
-    c.check("no buttons without permission", c.labels(c.open(c.dave)) == ["Shops", "Waystones", "Find my graves"], c.raw(c.dave))
-    c.check("homes, teleport, graves", c.labels(c.open(c.steve)) == ["Homes", "Teleport", "Shops", "Waystones", "Find my graves"], c.raw(c.steve))
+    c.check("no buttons without permission", c.labels(c.open(c.dave)) == ["Shops", "Waystones", "Find my graves", "Report a bug or idea"], c.raw(c.dave))
+    c.check("homes, teleport, graves", c.labels(c.open(c.steve)) == ["Homes", "Teleport", "Shops", "Waystones", "Find my graves", "Report a bug or idea"], c.raw(c.steve))
 
 
 @test
@@ -190,6 +190,17 @@ def waystones(c):
     c.open(c.steve)
     c.tap(c.steve, "Menu", "Waystones")
     c.check("the list of waystones", "no waystones yet" in c.form(c.steve, "Waystones")["content"])
+
+
+@test
+def reports(c):
+    c.open(c.steve)
+    c.tap(c.steve, "Menu", "Report a bug or idea")
+    c.form(c.steve, "Tell us")
+    c.open(c.op)
+    c.tap(c.op, "Menu", "Operator")
+    c.tap(c.op, "Operator", "Reports from players")
+    c.check("the list of reports", "no open reports" in c.form(c.op, "Reports")["content"])
 
 
 @test
@@ -302,7 +313,7 @@ def main():
         fake = Path(tmp) / "FakeFloodgate.jar"
         fake_floodgate(a.plugins, fake)
         others = [p for n in ("EssentialsX", "LuckPerms") for p in sorted(Path(a.plugins).glob(f"{n}*.jar"))[:1]]
-        srv = Server("paper", [fake, ROOT / "dist/Priest.jar", ROOT / "dist/BedrockMenu.jar", ROOT / "dist/Shop.jar", ROOT / "dist/Waystones.jar", *others])
+        srv = Server("paper", [fake, ROOT / "dist/Priest.jar", ROOT / "dist/BedrockMenu.jar", ROOT / "dist/Shop.jar", ROOT / "dist/Waystones.jar", ROOT / "dist/Feedback.jar", *others])
         try:
             srv.start()
             for command in ("forceload add -16 -16 80 80", "gamerule spawn_mobs false", "op .Boss", "lp creategroup mobile",
