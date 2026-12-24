@@ -391,8 +391,8 @@ server's `plugins/` folder and restart. It needs no other plugin; with Floodgate
 - **Get paid:** the payment lands in the chest. If you were offline, you're told what sold when you next join.
 - **Change it:** use `/shop create` on your own shop again. **Close it:** `/shop remove`, or break the chest.
 - **Find shops:** `/shop list`, `/shop list 2` for the next page, or `/shop list bread` to search.
-- **With GriefPrevention:** in a claim, buyers can't open the shop until the claim's owner types `/containertrust public`
-  there. That opens every other container in the claim too, so give the shop a claim of its own.
+- **With GriefPrevention:** anyone can buy at a shop inside a claim, without any trust. Making a shop there needs the
+  same trust as breaking the chest.
 - **Bedrock:** `/shop` opens a menu to make a shop and browse what's for sale. Tapping a shop opens a form to buy, or to
   stock, change or close your own.
 

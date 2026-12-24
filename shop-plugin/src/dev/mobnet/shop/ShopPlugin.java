@@ -8,6 +8,7 @@ import io.papermc.paper.event.entity.ItemTransportingEntityValidateTargetEvent;
 import io.papermc.paper.plugin.lifecycle.event.types.LifecycleEvents;
 import java.io.File;
 import java.io.IOException;
+import java.lang.reflect.Method;
 import java.nio.file.Files;
 import java.nio.file.StandardCopyOption;
 import java.util.ArrayList;
@@ -20,6 +21,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.UUID;
+import java.util.function.Supplier;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 import net.kyori.adventure.text.Component;
@@ -45,6 +47,7 @@ import org.bukkit.entity.Item;
 import org.bukkit.entity.Player;
 import org.bukkit.entity.TextDisplay;
 import org.bukkit.event.Event;
+import org.bukkit.event.EventException;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
@@ -92,6 +95,9 @@ public final class ShopPlugin extends JavaPlugin implements Listener {
             forms = new Forms(this);
         }
         getServer().getPluginManager().registerEvents(this, this);
+        if (getServer().getPluginManager().isPluginEnabled("GriefPrevention")) {
+            letStrangersClickShopsInClaims();
+        }
         getLifecycleManager().registerEventHandler(LifecycleEvents.COMMANDS, event ->
                 event.registrar().register("shop", "Sell items from a chest, or see what others sell", new ShopCommand()));
         List.copyOf(shops.values()).forEach(this::refresh);
@@ -105,6 +111,27 @@ public final class ShopPlugin extends JavaPlugin implements Listener {
             }
         }
         shops.values().forEach(this::removeDecoration);
+    }
+
+    /** GriefPrevention refuses strangers any chest in a claim. By reflection, so that building needs no GriefPrevention jar. */
+    private void letStrangersClickShopsInClaims() {
+        try {
+            Class<? extends Event> check = Class.forName("me.ryanhamshire.GriefPrevention.events.ClaimPermissionCheckEvent").asSubclass(Event.class);
+            Method cause = check.getMethod("getTriggeringEvent");
+            Method refuse = check.getMethod("setDenialReason", Supplier.class);
+            getServer().getPluginManager().registerEvent(check, this, EventPriority.NORMAL, (listener, event) -> {
+                try {
+                    if (cause.invoke(event) instanceof PlayerInteractEvent click && click.getAction() == Action.RIGHT_CLICK_BLOCK
+                            && at(click.getClickedBlock()) != null) {
+                        refuse.invoke(event, (Object) null); // onInteract shows them the shop, not the chest
+                    }
+                } catch (ReflectiveOperationException e) {
+                    throw new EventException(e);
+                }
+            }, this);
+        } catch (ReflectiveOperationException e) {
+            getSLF4JLogger().warn("This GriefPrevention is not supported: shops in claims only work for trusted players", e);
+        }
     }
 
     // ---------------------------------------------------------------- the shops
@@ -175,6 +202,10 @@ public final class ShopPlugin extends JavaPlugin implements Listener {
             }
             if (onShip(block)) {
                 return "This chest is part of a flying ship. Put the shop on the ground.";
+            }
+            // whoever may not break the chest, such as a stranger in a land claim, may not lock it either
+            if (!new BlockBreakEvent(block, p).callEvent()) {
+                return "You can't make a shop here.";
             }
             shop = new Shop(Pos.of(block), p.getUniqueId(), p.getName(), terms);
             shops.put(shop.pos, shop);

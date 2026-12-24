@@ -4,7 +4,7 @@ fake-floodgate/ stands in for Floodgate (see test_menu.py): players whose name s
 
     python3 shop-plugin/build.py && python3 tests/test_shop.py [-k name] [--plugins DIR]
 
-DIR holds the Floodgate, EssentialsX and LuckPerms jars (tests/.cache/plugins unless you give another).
+DIR holds the Floodgate, EssentialsX and LuckPerms jars, and GriefPrevention if you use it (tests/.cache/plugins unless you give another).
 """
 import argparse
 import json
@@ -263,7 +263,10 @@ def protected(c):
     c.r(f"{c.tp} Seller 22.5 {Y} -12")
     c.r(f"setblock 24 {Y} 0 dirt")
     c.r(f"summon tnt 23.5 {Y} 0.5 {{fuse:1}}")
-    c.expect("the blast breaks other blocks", f"execute if block 24 {Y} 0 air", 4)
+    if "GriefPrevention" in c.srv.rcon("bukkit:plugins"):  # which lets no blast break blocks
+        time.sleep(2)
+    else:
+        c.expect("the blast breaks other blocks", f"execute if block 24 {Y} 0 air", 4)
     c.check("but not the shop", c.passes(here))
     c.check("nor its goods", c.in_chest(22, "oak_log") == 64)
     c.r(f"setblock 22 {Y - 1} 0 hopper")
@@ -442,6 +445,39 @@ def sales_while_away_and_a_restart(c):
     c.told("it still sells", "You bought", c.buyer)
 
 
+@test
+def grief_prevention(c):
+    """Shops inside a claim: open to every buyer, but only players trusted there can make one."""
+    if "GriefPrevention" not in c.srv.rcon("bukkit:plugins"):
+        print("  (GriefPrevention is not installed: --plugins has no jar)")
+        return
+    x = 54
+    c.chest(x)
+    c.stand(c.seller, x)
+    c.srv.rcon("griefprevention:adjustbonusclaimblocks Seller 1000")
+    c.hold(c.seller, "golden_shovel")
+    c.say("claim 5", c.seller)
+    c.told("the land is claimed", "laim", c.seller)
+    c.check("by the seller", wait_for(lambda: list((c.srv.dir / "plugins/GriefPreventionData/ClaimData").glob("[0-9]*.yml")), 5), c.seller.messages)
+    c.hold(c.buyer, "oak_log")
+    c.stand(c.buyer, x)
+    c.say("shop create 1 1", c.buyer)
+    c.told("no shop in someone else's claim", "You can't make a shop here", c.buyer)
+    c.make(x, stock=(64,))
+    c.r("clear Buyer")
+    c.r("give Buyer diamond 5")
+    c.buyer.messages.clear()
+    c.open(c.buyer, x)
+    c.check("no complaint about permission", not c.buyer.messages, c.buyer.messages)
+    c.click(c.buyer, BUY)
+    c.told("a stranger can buy", "You bought", c.buyer)
+    c.make(x + 1, stock=(64,))
+    c.r("clear .Bed")
+    c.stand(c.bed, x + 1)
+    c.click_chest(c.bed, x + 1)
+    c.form(c.bed, "Seller's shop")
+
+
 def restart(srv):
     srv.stop()
     log = srv.dir / "out.log"
@@ -458,15 +494,16 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("-k", default="", help="only tests whose name contains one of these, separated by commas")
     ap.add_argument("--plugins", default=ROOT / "tests/.cache/plugins", help="folder of Floodgate, EssentialsX and LuckPerms jars")
+    ap.add_argument("--jar", default=ROOT / "dist/Shop.jar", help="the shop plugin to test")
     ap.add_argument("--no-floodgate", action="store_true", help="leave the stand-in out: the Java tests must pass without it")
     a = ap.parse_args()
     failed = 0
     with tempfile.TemporaryDirectory() as tmp:
-        plugins = [ROOT / "dist/Shop.jar"]
+        plugins = [a.jar]
         if not a.no_floodgate:
             plugins.append(Path(tmp) / "FakeFloodgate.jar")
             fake_floodgate(a.plugins, plugins[-1])
-        plugins += [p for n in ("EssentialsX", "LuckPerms") for p in sorted(Path(a.plugins).glob(f"{n}*.jar"))[:1]]
+        plugins += [p for n in ("EssentialsX", "LuckPerms", "GriefPrevention") for p in sorted(Path(a.plugins).glob(f"{n}*.jar"))[:1]]
         srv = Server("paper", plugins)
         try:
             srv.start()
