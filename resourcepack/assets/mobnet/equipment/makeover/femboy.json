@@ -1,0 +1,14 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "mobnet:femboy"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "mobnet:femboy"
+      }
+    ]
+  }
+}

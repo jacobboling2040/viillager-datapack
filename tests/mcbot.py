@@ -54,7 +54,7 @@ SYSTEM_CHAT = 124
 
 # minecraft:entity_type protocol ids
 ENTITY_TYPES = {70: "interaction", 143: "villager", 145: "wandering_trader", 101: "pig",
-                32: "creeper", 72: "item", 154: "zombie", 59: "happy_ghast"}
+                32: "creeper", 72: "item", 154: "zombie", 59: "happy_ghast", 159: "player"}
 
 DIRECTIONS = {"down": 0, "up": 1, "north": 2, "south": 3, "west": 4, "east": 5}
 

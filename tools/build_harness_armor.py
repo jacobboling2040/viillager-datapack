@@ -69,7 +69,7 @@ def icon(base, stud):
 def main():
     for d in (DATA / "recipe/harness", PACK / "items/harness", PACK / "models/harness"):
         shutil.rmtree(d, ignore_errors=True)
-    for f in (PACK / "equipment").glob("*.json"):  # equipment/xmas belongs to tools/build_xmas.py
+    for f in (PACK / "equipment").glob("*.json"):  # the folders in there belong to build_xmas.py and build_makeover.py
         f.unlink()
     names = []
     for tier, (label, armor, tough, knock, pattern, base, stud) in TIERS.items():

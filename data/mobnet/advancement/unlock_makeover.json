@@ -1,0 +1,12 @@
+{
+  "criteria": {
+    "now": {
+      "trigger": "minecraft:tick"
+    }
+  },
+  "rewards": {
+    "recipes": [
+      "mobnet:femboy_kit"
+    ]
+  }
+}

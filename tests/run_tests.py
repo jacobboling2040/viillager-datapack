@@ -1302,7 +1302,8 @@ def crafting_gun_and_xmas_recipes(c):
     c.r(f"forceload add {x - 16} {z - 16} {x + 16} {z + 16}")
     c.r("kill @e[type=item]")
     example = {"#minecraft:planks": "minecraft:birch_planks", "#minecraft:wool": "minecraft:red_wool", "#minecraft:leaves": "minecraft:spruce_leaves", "#minecraft:eggs": "minecraft:egg"}
-    for f in sorted([*(ROOT / "data/mobnet/recipe/gun").glob("*.json"), *(ROOT / "data/mobnet/recipe/xmas").glob("*.json")]):
+    for f in sorted([*(ROOT / "data/mobnet/recipe/gun").glob("*.json"), *(ROOT / "data/mobnet/recipe/xmas").glob("*.json"),
+                     ROOT / "data/mobnet/recipe/femboy_kit.json"]):
         r = json.loads(f.read_text())
         if "pattern" in r:
             grid = [(row * 3 + col, r["key"][ch]) for row, line in enumerate(r["pattern"]) for col, ch in enumerate(line) if ch != " "]
@@ -1683,6 +1684,77 @@ def gun_blizzard(c):
     c.check("but not hurt", lost(c) == 0, lost(c))
     c.expect("snow is used up", "execute unless items entity Tester weapon.mainhand *[custom_data~{mobnet:{gun:{ammo:20}}}]")
     c.r("kill @e[tag=t_target]")
+    c.reset_player()
+
+
+# ---------------------------------------------------------------- Femboy Kit
+
+
+@test
+def femboy_kit(c):
+    x, y, z = 440, -60, 20
+    outfit = {"head": "cat_ears", "chest": "hoodie", "legs": "skirt"}
+    kit = lambda n: f"execute if items entity Tester weapon.mainhand *[count={n},custom_data~{{mobnet:{{makeover:true}}}}]"
+    wears = lambda who, slot: f'execute if items entity {who} armor.{slot} *[item_model="mobnet:makeover/{outfit[slot]}"]'
+    yaw, pitch = look_rotation((x + .5, y + EYE, z + .5), (x + 2.5, y + 1, z + .5))
+
+    def ready(n=3, away=False):
+        c.reset_player("Other", pos=(x + 2.5, y, z + .5))
+        c.reset_player(pos=(x + .5, y, z + .5), rot=(yaw + (180 if away else 0), pitch))
+        c.r(f"item replace entity Tester weapon.mainhand with {recipe_item('femboy_kit')} {n}")
+        time.sleep(.3)
+
+    # a friend in armour: it moves to their inventory, untouched
+    ready()
+    c.r('item replace entity Other armor.head with minecraft:diamond_helmet[enchantments={"minecraft:protection":4},damage=7]')
+    c.r("item replace entity Other armor.legs with minecraft:iron_leggings")
+    c.r("item replace entity Other armor.feet with minecraft:iron_boots")
+    c.bot.use_item()
+    for slot in outfit:
+        c.expect(f"Other wears the {outfit[slot]}", wears("Other", slot))
+        c.check(f"Tester's {slot} is left alone", not c.passes(f"execute if items entity Tester armor.{slot} *"))
+    c.expect("the helmet is kept as it was", 'execute if items entity Other container.* minecraft:diamond_helmet[enchantments={"minecraft:protection":4},damage=7]')
+    c.expect("the leggings too", "execute if items entity Other container.* minecraft:iron_leggings")
+    c.expect("boots stay on", "execute if items entity Other armor.feet minecraft:iron_boots")
+    c.expect("one kit is used", kit(2))
+    time.sleep(.5)
+    c.bot.use_item()
+    c.expect_not("a second go uses nothing", kit(1))
+
+    # clicking the player themselves, which sends an interaction before the item use
+    ready()
+    eid = wait_for(lambda: c.bot.find("player", (x + 2.5, y, z + .5), 1000), 3)
+    c.check("Tester sees Other", eid is not None)
+    c.bot.interact(eid)
+    c.bot.use_item()
+    c.expect("clicking them works", wears("Other", "chest"))
+    c.expect("and uses one kit", kit(2))
+
+    # no room, and Curse of Binding: armour stays on
+    ready()
+    for n in range(36):
+        c.r(f"item replace entity Other container.{n} with minecraft:stone")
+    c.r("item replace entity Other armor.head with minecraft:diamond_helmet")
+    c.r('item replace entity Other armor.chest with minecraft:iron_chestplate[enchantments={"minecraft:binding_curse":1}]')
+    c.bot.use_item()
+    c.expect("a free slot is filled", wears("Other", "legs"))
+    c.expect("with no room the helmet stays on", "execute if items entity Other armor.head minecraft:diamond_helmet")
+    c.expect("a cursed chestplate stays on", "execute if items entity Other armor.chest minecraft:iron_chestplate")
+
+    # nobody there: nothing happens, unless sneaking
+    ready(away=True)
+    c.bot.use_item()
+    c.expect_not("nobody is dressed", "execute if items entity Other armor.chest *")
+    c.check("the kit is kept", c.passes(kit(3)))
+    c.check("Tester is not dressed", not c.passes("execute if items entity Tester armor.chest *"))
+    c.bot.sneak(True)
+    time.sleep(.4)
+    c.bot.use_item()
+    c.expect("sneaking dresses yourself", wears("Tester", "chest"))
+    c.bot.sneak(False)
+    c.check("not Other", not c.passes("execute if items entity Other armor.chest *"))
+    c.expect("no tags are left behind", "execute unless entity @a[tag=mobnet.target] unless entity @a[tag=mobnet.user]")
+    c.reset_player("Other")
     c.reset_player()
 
 
