@@ -124,14 +124,14 @@ def write(path, data):
     path.write_text(json.dumps(data, indent=2) + "\n")
 
 
-def blockstate():
-    """The vanilla mushroom stem, except where all six sides are "false"."""
+def blockstate(block="mushroom_stem", special="waystone"):
+    """The vanilla mushroom block, except where all six sides are "false"."""
     turns = {"north": {}, "east": {"y": 90}, "south": {"y": 180}, "west": {"y": 270}, "up": {"x": 270}, "down": {"x": 90}}
-    parts = [{"when": {side: "true"}, "apply": {"model": "minecraft:block/mushroom_stem", **({"uvlock": True} if t else {}), **t}} for side, t in turns.items()]
+    parts = [{"when": {side: "true"}, "apply": {"model": f"minecraft:block/{block}", **({"uvlock": True} if t else {}), **t}} for side, t in turns.items()]
     for side, t in turns.items():
         others = {"OR": [{o: "true"} for o in turns if o != side]}
         parts.append({"when": {"AND": [{side: "false"}, others]}, "apply": {"model": "minecraft:block/mushroom_block_inside", **t}})
-    return {"multipart": [*parts, {"when": {s: "false" for s in turns}, "apply": {"model": "mobnet:block/waystone"}}]}
+    return {"multipart": [*parts, {"when": {s: "false" for s in turns}, "apply": {"model": f"mobnet:block/{special}"}}]}
 
 
 def main():

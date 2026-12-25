@@ -1,8 +1,8 @@
 """Makes the files Bedrock players need, for the server's Geyser plugin: flat icons, sounds and names
-for the guns, nets, Trade Ledger, Unbreakable Upgrade and backpack, and the 3D gravestone. Geyser cannot show Java 3D models, so the
+for the guns, nets, Trade Ledger, Unbreakable Upgrade, backpack and Storage Remote, and the 3D gravestone. Geyser cannot show Java 3D models, so the
 guns' icons are drawn from them; the other items use their Java sprites.
 
-Run after tools/build_guns.py, tools/build_xmas.py, tools/build_makeover.py and tools/draw_waystone.py: uv run --with pillow --with numpy python3 tools/build_bedrock.py
+Run after tools/build_guns.py, tools/build_xmas.py, tools/build_makeover.py, tools/draw_waystone.py and tools/draw_storage.py: uv run --with pillow --with numpy python3 tools/build_bedrock.py
 Writes dist/mobnet-bedrock.mcpack (for Geyser's packs folder) and
 dist/mobnet-geyser-mappings.json and dist/mobnet-geyser-blocks.json (both for its custom_mappings folder).
 """
@@ -23,7 +23,7 @@ ROOT = Path(__file__).resolve().parent.parent
 DIST = ROOT / "dist"
 PACK = ROOT / "resourcepack/assets/mobnet"
 SOUNDS = PACK / "sounds/gun"
-VERSION = [1, 4, 0]  # raise this when the pack changes, or Bedrock players keep the old one
+VERSION = [1, 5, 0]  # raise this when the pack changes, or Bedrock players keep the old one
 SIZE = 64
 
 
@@ -73,13 +73,13 @@ def sprites(files, textures, items):
         {"minecraft:max_stack_size": 64, "minecraft:enchantment_glint_override": True})
 
 
-def backpack(files, textures, items):
-    """The backpack, which the plugin in backpack-plugin/ makes, so there is no recipe file to read."""
-    textures["mobnet.backpack"] = {"textures": "textures/items/mobnet/backpack"}
-    files["textures/items/mobnet/backpack.png"] = (PACK / "textures/item/backpack.png").read_bytes()
+def key_item(files, textures, items, name, title):
+    """The backpack or the Storage Remote, which plugins make, so there is no recipe file to read."""
+    textures[f"mobnet.{name}"] = {"textures": f"textures/items/mobnet/{name}"}
+    files[f"textures/items/mobnet/{name}.png"] = (PACK / f"textures/item/{name}.png").read_bytes()
     items.setdefault("minecraft:trial_key", []).append({
-        "type": "definition", "model": "mobnet:backpack", "bedrock_identifier": "mobnet:backpack", "display_name": "Backpack",
-        "bedrock_options": {"icon": "mobnet.backpack", "creative_category": "items"},
+        "type": "definition", "model": f"mobnet:{name}", "bedrock_identifier": f"mobnet:{name}", "display_name": title,
+        "bedrock_options": {"icon": f"mobnet.{name}", "creative_category": "items"},
         "components": {"minecraft:max_stack_size": 1}})
 
 
@@ -148,9 +148,11 @@ def main():
                       "components": use})
     sprites(files, textures, items)
     gravestone(files, textures, items)
-    backpack(files, textures, items)
+    key_item(files, textures, items, "backpack", "Backpack")
+    key_item(files, textures, items, "storage_remote", "Storage Remote")
     blocks = xmas_bedrock.add(files, textures, items)
     blocks |= waystone_bedrock.add(files, textures, items)
+    blocks |= waystone_bedrock.add(files, textures, items, "storage_heart", "Storage Heart", "minecraft:brown_mushroom_block")
     makeover_bedrock.add(files, textures, items)
     files["textures/item_texture.json"] = {"resource_pack_name": "mobnet", "texture_name": "atlas.items", "texture_data": textures}
     sounds = {}

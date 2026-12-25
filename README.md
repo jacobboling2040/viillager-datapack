@@ -22,8 +22,8 @@ Players get the sprites automatically when the server points at the public resou
 In `server.properties`:
 
 ```properties
-resource-pack=https://github.com/jacobboling2040/viillager-datapack/releases/download/v1.14.0/mobnet-resourcepack.zip
-resource-pack-sha1=39215bf7653ee73734bc482fe2d18fb9037cf5bc
+resource-pack=https://github.com/jacobboling2040/viillager-datapack/releases/download/v1.15.0/mobnet-resourcepack.zip
+resource-pack-sha1=058fcb2847171a75553ac6ffe6e050e1f304f03c
 require-resource-pack=true
 resource-pack-prompt=Mob Net textures
 ```
@@ -211,7 +211,7 @@ The shapes are in `tools/gun_models.py` and the sounds in `tools/build_gun_sound
 ### Bedrock players (Geyser)
 
 Geyser doesn't use the Java resource pack, so Bedrock players need their own files: flat pictures of the guns,
-attachments, ammo, nets, Trade Ledger, Unbreakable Upgrade and backpack, plus the gun sounds and the 3D gravestone.
+attachments, ammo, nets, Trade Ledger, Unbreakable Upgrade, backpack and Storage Remote, plus the gun sounds and the 3D gravestone.
 On the server, copy three files from the release and restart:
 
 - `mobnet-bedrock.mcpack` into `plugins/Geyser-Spigot/packs/`
@@ -491,6 +491,41 @@ A placed waystone is a mushroom stem with pores on all six sides, a block player
 as a waystone. The list is in `plugins/Waystones/waystones.yml`. The model is in `tools/draw_waystone.py`; after a change run that,
 `tools/build_bedrock.py` and `tools/package.py`. Build the plugin with `python3 waystone-plugin/build.py`; test it with
 `python3 tests/test_waystones.py`.
+
+## Storage Heart (optional plugin, Paper only)
+
+One searchable window for your whole storage room, with crafting, like Terraria's Magic Storage mod. Copy `Storage.jar` into the
+server's `plugins/` folder and restart. It needs the resource pack, and for Bedrock players Floodgate and the three Geyser files (see
+"Bedrock players" above), all from the same release as the jar.
+
+![The Storage Heart and the Storage Remote](docs/storage.png)
+
+```
+I C I                       . E .
+C D C   Storage Heart       S C S   Storage Remote
+I C I                       . B .
+I = iron ingot, C = chest,  E = eye of ender, S = echo shard,
+D = diamond                 C = compass, B = diamond block
+```
+
+- **Set it up:** put the Heart down and chests or barrels against it. Everything that touches those joins too, up to 128 (each half of
+  a double chest counts; `max-containers` in `plugins/Storage/config.yml`). Ender chests and shulker boxes don't join.
+- **Open it:** right-click the Heart. Equal items are added together. Click to take a stack, right-click for half.
+- **Store:** shift-click your items, or use the hopper button to store everything except your hotbar, armour, backpacks and Mob Nets.
+- **Find:** the spyglass searches names and enchantments; right-click it to see everything again. The comparator sorts by name or amount.
+- **Craft:** the crafting table button shows what the stored items can make. Click to make it once, shift-click for a stack. Named,
+  enchanted, damaged and other special items are never used up. Smelting, dyeing shulker boxes and the like are not in it.
+- **Storage Remote:** right-click a Heart with it to link it, then right-click anywhere, in any dimension, or type `/storage`.
+- **Who can use it:** anyone who can reach it, like a chest. Player shops, locked chests, loot chests nobody has opened, and chests in a
+  claim you have no access to are left out.
+- Operators: `/storage give [player] [heart|remote]` (permission `storage.give`).
+
+The items stay in the chests: hoppers and opening a chest yourself work as always, and breaking the Heart or removing the plugin loses
+nothing. Explosions, pistons and mobs can't break a Heart, but they can still break the chests. It does no work while nobody has it open.
+
+A placed Heart is a brown mushroom block with pores on all six sides, drawn by the resource pack and Geyser. The models are in
+`tools/draw_storage.py`; after a change run that, `tools/build_bedrock.py` and `tools/package.py`. Build the plugin with
+`python3 storage-plugin/build.py`; test it with `python3 tests/test_storage.py`.
 
 ## Bug reports and ideas (optional plugin, Paper only)
 
